@@ -38,9 +38,7 @@ correctness, simplification, what promotes to the template or the libraries — 
 audit. The pass rules from the extracted record if marathon-extraction has landed, and its
 findings are the extraction ledger's first entries either way. It runs the validation-first
 enforcement pass. Then the closing coordinated releases (purging any -dev.N tags
-cut for cross-module resolution) and the layer's docs/ page. It also decides whether
-go-web-sdk-template's package-main test of the config-load failure moves to its integration
-tier, as go-web-service's TestStartup_ConfigLoadFailure did.
+cut for cross-module resolution) and the layer's docs/ page.
 '''
 repos = ["go-web-service", "go-web-sdk-template", "go-database", "go-web-sdk"]
 context = ["claude-plugins/context/marathon-extraction.md"]

@@ -33,7 +33,8 @@ summary = '''
 Evaluate promoting the workspace's references catalog (references.toml/local/md, whose
 mechanics references.md states) to a marathon extension owning the three-file artifact; the
 proposal and its open questions — facet, hooks, artifact location — are the linked note.
-extraction's references append is its first concrete consumer.
+extraction's references append is its first concrete consumer, and `harness.layout`'s `archive`
+command, which updates the catalog, its first piece.
 '''
 repos = ["claude-plugins"]
 context = ["claude-plugins/context/marathon-references-extension.md"]

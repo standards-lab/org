@@ -6,7 +6,7 @@ analyses, lineage, and a live view of every signal crossing the architecture. It
 behind a `web/` boundary shaped to graduate. Builds the resumable upload, the SSE codec and
 writer, and go-ai's reading through the codec in the libraries.
 '''
-repos = ["capstone-mikoshi", "capstone-data-intelligence", "web-app-sdk", "go-core", "go-web-sdk", "go-ai", "sqlate"]
+repos = ["capstone-mikoshi", "capstone-data-intelligence", "web-app-sdk", "go-core", "go-web-sdk", "go-ai", "sqlate", "ai-hosting"]
 root = "capstone-mikoshi"
 remote = "https://github.com/JaimeStill/capstone-mikoshi.git"
 path = "~/capstones/capstone-mikoshi"

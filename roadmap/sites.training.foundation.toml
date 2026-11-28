@@ -4,7 +4,7 @@ The training repository and the first curriculum's foundation. Starts after v1.c
 `foundation` task, ahead of wave C: its setup and syllabus finish before the capstone, and its
 writing tasks run beside it in wave D. It locks no library.
 '''
-repos = ["training", "standards-lab"]
+repos = ["training"]
 root = "training"
 remote = "https://github.com/standards-lab/training.git"
 path = "~/architecture/training"

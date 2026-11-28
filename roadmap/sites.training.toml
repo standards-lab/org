@@ -6,6 +6,7 @@ curriculum lays a short foundation for working through the Standards Lab archite
 guided path validating each layer the organization adopts. Each unit is a short sub-goal,
 `sites.training.<layer>`, listing the libraries it builds against, so it holds them only while
 active, fixes what it finds, and runs their currency maintenance. The prose is the architect's;
-agents suggest revisions through the editor and make the supplements and components.
+agents suggest revisions through the editor and make the supplements and components. Units
+build on the libraries' examples (`examples`).
 '''
 repos = []
