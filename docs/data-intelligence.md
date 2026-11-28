@@ -168,7 +168,8 @@ the exec runner.
 
 ## Data contexts
 
-For the `contexts`, `items`, `hybrid-search`, `context-tools`, and `standing-analyses` tasks.
+For the `contexts`, `items`, `hybrid-search`, `context-chat`, `analyses`, `bound-analyses`,
+`context-history`, `agent-prompt`, and `standing-analyses` tasks.
 
 
 The capstone's centerpiece, and the base of its AI story: a context is a node in a tree, as a
@@ -183,8 +184,10 @@ session.
 - **Hybrid search** fuses tsvector and pgvector rankings by reciprocal rank fusion inside the
   selected context, narrowed by facet filters; no reranker, since set A serves none.
 - **Chat** is a tool-calling loop on go-ai's agent alias whose tools (search, list, read, run an
-  extraction, read the event history) see only the selected context. It needs no harness, and it
-  is design input for experiment.harness.spike-go-harness.
+  extraction, read the event history) see only the selected context, in sessions Mikoshi stores.
+  Only a person's request crosses a context boundary: the model may propose an analysis bound to
+  another context, which runs on the person's approval. It needs no harness, and it is design
+  input for experiment.harness.spike-go-harness.
 - **Analyses** are saved as items with provenance (context, prompt or schema, model identity,
   cited items), searchable and citable later; **standing analyses** rerun when events say their
   context changed. They are the primitive of a later artifact system of dynamic applications.
