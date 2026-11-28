@@ -85,7 +85,9 @@ name = "marathon adopts the layout"
 summary = '''
 The session brief's Verify bars agent harnesses and internal test commands, with a good and bad
 example; `init` writes the `.agent/state/` ignore, `mise.agent.toml`, and `MISE_ENV=agent` in the
-settings `env`; claude-plugins takes the layout itself. Releases marathon.
+settings `env`; a session that ships ends its last message with the prompt that starts the next
+session, fenced as code (the goal's next task, or after a sync the staged goal); claude-plugins
+takes the layout itself. Releases marathon.
 '''
 repos = ["claude-plugins"]
 
