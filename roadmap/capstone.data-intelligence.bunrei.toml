@@ -21,6 +21,7 @@ order = [
   "api",
   "profiles",
   "messaging-follow",
+  "docproc-settings",
   "jobs",
   "prompts",
   "event-stream",
@@ -126,12 +127,26 @@ running job through it.
 '''
 repos = ["go-messaging"]
 
+[tasks.docproc-settings]
+name = "docproc's run settings"
+summary = '''
+A docproc package holding a dispatch's run settings as JSON: the stage bounds, the PDF, frame,
+Magick, and audio requests, the dispatch caps, the puts in flight, and the claim release, each
+required key refused by name, assembled into `stages.Options`, `dispatch.Limits`, and the release
+bound; cmd/docproc reads its `DOCPROC_` variables into it; released as docproc v0.11.0 for
+Bunrei's `jobs`.
+'''
+repos = ["docproc"]
+
 [tasks.jobs]
 name = "Jobs"
 summary = '''
-A job's run: the work queue's delivery, docproc's dispatch and the profile's docinfer pipeline,
-the result cache's replay, the checkpoint, and cancellation, one job per input as the unit of
-retry; fencing through `Journal.Follow`; a configured number of workers per replica.
+Requires docproc v0.11.0. A job's run: the work queue's delivery, docproc's dispatch under a
+`docproc` settings block in Bunrei's configuration, which may omit the four optional keys, and the
+profile's docinfer pipeline through `job.Runner`; the result cache's replay, the checkpoint, and
+cancellation of a started job; one job per input as the unit of retry; fencing through
+`Journal.Follow`; `attempt.failed`, and `failed` from the dead-letter worker; docproc's working
+directory emptied at startup; a configured number of workers per replica.
 '''
 
 [tasks.prompts]
