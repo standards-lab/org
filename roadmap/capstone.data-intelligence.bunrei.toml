@@ -5,7 +5,7 @@ extracted text, inferences, chunks, and embeddings out as ordered events closed 
 Builds its stream-backed root and work queue in go-messaging, and fixes docproc or docinfer where
 a task needs it.
 '''
-repos = ["capstone-bunrei", "docproc", "docinfer", "go-messaging"]
+repos = ["capstone-bunrei", "docproc", "docinfer", "go-messaging", "ai-hosting"]
 root = "capstone-bunrei"
 remote = "https://github.com/JaimeStill/capstone-bunrei.git"
 path = "~/capstones/capstone-bunrei"
@@ -19,6 +19,8 @@ order = [
   "state",
   "document-extraction",
   "api",
+  "profiles",
+  "messaging-follow",
   "jobs",
   "prompts",
   "event-stream",
@@ -104,12 +106,32 @@ handler mounted over Bunrei's blob storage, CompleteUpload its one upload Comman
 `client` module, wrapping go-web-sdk's upload client, released as `client/v0.1.0` for Mikoshi.
 '''
 
+[tasks.profiles]
+name = "Processing profiles"
+summary = '''
+Bunrei's named profiles, each built into one docinfer pipeline at startup through docinfer's new
+exported `profile` package, which cmd/docinfer also moves onto; served models resolved from
+Torii's listing; ListProfiles; the unknown-profile refusal, released as `client/v0.2.0`; Bunrei's
+`fnox.toml` and its bulk Torii key, issued with `hosting key issue` and rendered on gb10-2.
+'''
+repos = ["capstone-bunrei", "docinfer", "ai-hosting"]
+
+[tasks.messaging-follow]
+name = "Following a journal subject"
+summary = '''
+go-messaging's `Journal.Follow`: each event stored on a subject after a given sequence, as it is
+stored, until the context ends, headers only on request; a headers-only ordered consumer on nats,
+a wake on append in memory, both under the Journal conformance suite. Bunrei's `jobs` fences a
+running job through it.
+'''
+repos = ["go-messaging"]
+
 [tasks.jobs]
 name = "Jobs"
 summary = '''
-A job's run: the work queue's delivery, docproc's dispatch and docinfer's job under the profile's
-settings, the result cache's replay, the checkpoint, and cancellation, one job per input as the
-unit of retry. Adds Bunrei's `fnox.toml` and issues its bulk Torii key with `hosting key issue`.
+A job's run: the work queue's delivery, docproc's dispatch and the profile's docinfer pipeline,
+the result cache's replay, the checkpoint, and cancellation, one job per input as the unit of
+retry; fencing through `Journal.Follow`; a configured number of workers per replica.
 '''
 
 [tasks.prompts]
