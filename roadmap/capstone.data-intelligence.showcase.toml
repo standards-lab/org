@@ -16,7 +16,8 @@ summary = '''
 Waits on: `.bunrei` `tool-packaging` and `.mikoshi` `image`, for the services' images. Bunrei, at
 two replicas, and Mikoshi join the root's compose stack (context/stack.md) against its NATS, their
 PostgreSQL servers, and SeaweedFS, each with its Torii key, so `acceptance` runs the whole stack in
-compose.
+compose. Mikoshi sits behind a TLS ingress that speaks HTTP/2 to the browser, with no buffering of
+`text/event-stream` and an idle timeout above 15 s.
 '''
 
 [tasks.demo-load]

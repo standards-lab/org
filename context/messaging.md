@@ -93,6 +93,9 @@ emits none.
   admin reset hook, ahead of its seed events. Its CloudEvents subject is the state's name, and its
   data is the name as a JSON string. A reset loses unpublished events, since its revert drops the
   outbox. The schema verbs emit nothing.
+- **An activity event** records activity in a domain, not a change to it, such as Mikoshi's
+  `mikoshi.chat.turn.committed` for each committed model call; a consumer that reacts to changes
+  ignores it.
 
 ## Where the primitives live
 

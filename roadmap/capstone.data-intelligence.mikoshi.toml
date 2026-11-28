@@ -23,7 +23,11 @@ order = [
   "sse-writer",
   "go-ai-sse",
   "hybrid-search",
-  "context-tools",
+  "context-chat",
+  "analyses",
+  "bound-analyses",
+  "context-history",
+  "agent-prompt",
   "pgvector-types",
   "ingest",
   "space-switch",
@@ -96,7 +100,7 @@ Files and API-authored records as items: upload into blob storage through go-web
 upload handler, records through the API, and references into contexts. The item projection
 declares `route`, `kind` (docproc's sniffed content type), and `duration` as filter fields, which
 the contexts domain checks a query context's field names against (the root's `dataset` note).
-`context-events` adds its events, `context-tools` the analysis item type, and `items-client` the
+`context-events` adds its events, `analyses` the analysis item type, and `items-client` the
 browser's upload.
 '''
 
@@ -159,16 +163,46 @@ embedding space; shaped to graduate into `retrieval`. Adds Mikoshi's `fnox.toml`
 interactive Torii key with `hosting key issue`.
 '''
 
-[tasks.context-tools]
-name = "Context tools and chat"
+[tasks.context-chat]
+name = "Context chat"
 summary = '''
-A tool-calling chat on go-ai's agent alias, on `sse-writer` and `go-ai-sse`, whose tools (search,
-list, read, run an extraction, read the event history) refuse anything outside the selected
-context, its answer streamed as SSE through go-web-sdk's writer inside the request, one event per
-committed turn or analysis, with citations, served over the API with no client view. Analyses are
-saved as items with provenance, under an `analysis` item type a migration adds by widening
-`item`'s type check. The agent's system prompt is a default that an active override stored in
-Mikoshi replaces, as Bunrei's profile prompts are.
+A tool-calling chat on go-ai's agent alias, its loop, tool contract, and session store in
+Mikoshi's `sdk/`, shaped to graduate into go-ai. Sessions are stored in PostgreSQL and served by
+any replica under a lease, idle ones expiring unless saved, with messages queued during an
+answer. Its tools (search, list, read) refuse anything outside the selected context; the answer
+streams as SSE ending in `done` or `error`, with citations, and each model call emits
+`mikoshi.chat.turn.committed`. The default system prompt is configuration's. No client view.
+'''
+
+[tasks.analyses]
+name = "Analyses as items"
+summary = '''
+The `analysis` item type, by a migration widening `item`'s type check; its provenance (context,
+prompt or schema, served model, cited occurrences); saving a chat answer as an analysis; and the
+extraction tool, a structured model call saved as an analysis.
+'''
+
+[tasks.bound-analyses]
+name = "Analyses bound to another context"
+summary = '''
+The approval primitive and the tool permission policy (allow, deny, or ask per tool and argument,
+with pre-authorized and denied target contexts) in `sdk/`, and an analysis the model proposes,
+bound to another context, that runs only on the person's approval, its provenance naming both
+boundaries and the approver.
+'''
+
+[tasks.context-history]
+name = "The event-history tool"
+summary = '''
+The chat's tool that reads a context's events from Mikoshi's stream, scoped to its subtree and
+covered items.
+'''
+
+[tasks.agent-prompt]
+name = "The agent's prompt override"
+summary = '''
+The agent's stored system prompt override, at most one active, its API, and its resolution over
+the `agent` block's default, as Bunrei's profile prompts are.
 '''
 
 [tasks.pgvector-types]
@@ -261,9 +295,9 @@ name = "Search, chat, and lineage in the client"
 summary = '''
 The retrieval views on `client-design`'s layout: hybrid search inside the selected context with its
 facet filters, through `sl-search-results`; the chat through `sl-chat-thread` and `sl-composer`, its
-answer read from `context-tools`' SSE stream with web-app-sdk's `Client.stream`, its tool calls
+answer read from `context-chat`'s SSE stream with web-app-sdk's `Client.stream`, its tool calls
 shown and Escape cancelling it, its citations linked to their items; saving an answer as an
-analysis; and a citation's or a match's lineage walked back to the source bytes. The citations,
+analysis (`analyses`); and a citation's or a match's lineage walked back to the source bytes. The citations,
 facet filters, and lineage walk are `web/src/components` elements shaped to graduate.
 '''
 repos = ["capstone-mikoshi"]
@@ -275,7 +309,7 @@ summary = '''
 Waits on: `.bunrei` `prompts`. An admin overlay editor opened from the client's header, as
 web-components' `sl-settings` is in the Settings and Help pattern: prompt tuning over Bunrei's
 prompt override Queries and Commands through its `client` module, per profile and stage, and over
-Mikoshi's agent system prompt override (`context-tools`), each showing the default and the active
+Mikoshi's agent system prompt override (`agent-prompt`), each showing the default and the active
 override; and the embedding spaces' status, activation, and rollback (`space-switch`).
 '''
 repos = ["capstone-mikoshi"]
