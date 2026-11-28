@@ -4,6 +4,7 @@ active = [
   "capstone.data-intelligence.bunrei",
   "capstone.data-intelligence.mikoshi",
   "capstone.data-intelligence.showcase",
+  "harness.layout",
 ]
 
 planned = [
@@ -60,4 +61,5 @@ backlog = [
   "context-connectors",
   "mikoshi-web-graduation",
   "upload-store-graduation",
+  "examples",
 ]

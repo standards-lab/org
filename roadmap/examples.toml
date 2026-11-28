@@ -1,0 +1,9 @@
+name = "Library examples"
+summary = '''
+Each Go infrastructure library and web package shows its major features in isolation and its
+integrations in scenarios: Go `Example` functions in `example_test.go` and a nested `examples/`
+module of small `main` packages, and web `demo/` pages and README snippets, as the standards'
+examples pages describe. After the capstone; `sites.training` units build on them, and a status
+report surveys them.
+'''
+repos = []

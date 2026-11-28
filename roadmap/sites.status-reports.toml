@@ -8,7 +8,7 @@ editor and make the supplements and components. Each report ends with "Explore i
 report-scoped guide prompt built from a shared base guide. Starts after v1.client.stack's
 `foundation` task; the first reports backfill the end of wave C and the start of wave D.
 '''
-repos = ["status-reports", "standards-lab"]
+repos = ["status-reports"]
 root = "status-reports"
 remote = "https://github.com/standards-lab/status-reports.git"
 path = "~/architecture/status-reports"
