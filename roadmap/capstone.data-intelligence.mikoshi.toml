@@ -26,6 +26,7 @@ order = [
   "context-chat",
   "analyses",
   "bound-analyses",
+  "subagent-orchestration",
   "context-history",
   "agent-prompt",
   "pgvector-types",
@@ -191,6 +192,20 @@ bound to another context, that runs only on the person's approval, its provenanc
 boundaries and the approver.
 '''
 
+[tasks.subagent-orchestration]
+name = "Sub-agent orchestration"
+summary = '''
+Concurrent sub-agents for the chat. A message goes to the main agent unless its `to` names a
+sub-agent; the main agent reacts, or relays. `start_subagent` (renamed from `bound_analysis`)
+answers at once and its child session runs in the background, at most `agent.max_subagents` at
+a time, its result delivered at the next model-call boundary; `relay_to_subagent` messages or
+resumes a child and `stop_subagent` cancels one. A child's ask pauses only that child, its events
+stream tagged by agent, and a resumed answer saves a new analysis whose origin names the child
+and what it continues. The background-task primitive is `sdk/`'s.
+'''
+repos = ["capstone-mikoshi", "capstone-data-intelligence"]
+proof = "Through the agent alias, one message runs two sub-agents at once, each saving an analysis in its target, and the answer ends with done."
+
 [tasks.context-history]
 name = "The event-history tool"
 summary = '''
@@ -294,11 +309,13 @@ proof = "In the browser tier against a running Mikoshi, the dataset's live steps
 name = "Search, chat, and lineage in the client"
 summary = '''
 The retrieval views on `client-design`'s layout: hybrid search inside the selected context with its
-facet filters, through `sl-search-results`; the chat through `sl-chat-thread` and `sl-composer`, its
-answer read from `context-chat`'s SSE stream with web-app-sdk's `Client.stream`, its tool calls
-shown and Escape cancelling it, its citations linked to their items; saving an answer as an
-analysis (`analyses`); and a citation's or a match's lineage walked back to the source bytes. The citations,
-facet filters, and lineage walk are `web/src/components` elements shaped to graduate.
+facet filters, through `sl-search-results`; the chat through `sl-chat-thread` and `sl-composer`,
+read from `context-chat`'s SSE stream with web-app-sdk's `Client.stream`, its tool calls and each
+sub-agent's tagged events shown, its citations linked to items, a message sent with
+`interrupt` or `to` a sub-agent, Escape cancelling it, and `interaction_required` and the
+session's `pending` decided with "always allow"; saving an answer as an analysis;
+and a citation's or a match's lineage walked to the source bytes. The citations, facet
+filters, and lineage walk are `web/src/components` elements shaped to graduate.
 '''
 repos = ["capstone-mikoshi"]
 proof = "In the browser tier, a search shows only the selected context's matches under a facet, a streamed answer cites items in that context, and a citation's walk reaches its upload."
