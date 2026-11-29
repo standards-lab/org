@@ -6,7 +6,7 @@ analyses, lineage, and a live view of every signal crossing the architecture. It
 behind a `web/` boundary shaped to graduate. Builds the resumable upload, the SSE codec and
 writer, and go-ai's reading through the codec in the libraries.
 '''
-repos = ["capstone-mikoshi", "capstone-data-intelligence", "web-app-sdk", "go-core", "go-web-sdk", "go-ai", "sqlate", "ai-hosting"]
+repos = ["capstone-mikoshi", "capstone-data-intelligence", "web-app-sdk", "go-core", "go-web-sdk", "go-ai", "go-messaging", "sqlate", "ai-hosting"]
 root = "capstone-mikoshi"
 remote = "https://github.com/JaimeStill/capstone-mikoshi.git"
 path = "~/capstones/capstone-mikoshi"
@@ -28,19 +28,18 @@ order = [
   "bound-analyses",
   "subagent-orchestration",
   "context-history",
-  "agent-prompt",
-  "pgvector-types",
   "ingest",
-  "space-switch",
-  "standing-analyses",
-  "lineage",
-  "sse-event-sequence",
-  "event-relay",
   "client-design",
   "items-client",
   "chat-client",
-  "admin-overlay",
+  "event-relay",
   "signal-flow",
+  "agent-prompt",
+  "pgvector-types",
+  "space-switch",
+  "standing-analyses",
+  "lineage",
+  "admin-overlay",
   "image",
   "foundation-notes",
 ]
@@ -212,6 +211,8 @@ summary = '''
 The chat's tool that reads a context's events from Mikoshi's stream, scoped to its subtree and
 covered items.
 '''
+repos = ["capstone-mikoshi", "capstone-data-intelligence", "go-messaging"]
+proof = "Through the agent alias, the history tool returns a reference placed in its subtree, not one outside it."
 
 [tasks.agent-prompt]
 name = "The agent's prompt override"
@@ -234,7 +235,8 @@ summary = '''
 Waits on: `.foundation` `events`, `.bunrei` `api`'s `client/v0.1.0`, and `.bunrei` `event-stream`.
 Submitting items to Bunrei and committing each result batch in one transaction with its outbox
 events, de-duplicated through the inbox and checked against the manifest, into the registered
-embedding space.
+embedding space. Its committed-batch event's subject is an id the chat's history scope resolves,
+such as the item's.
 '''
 
 [tasks.space-switch]
@@ -249,40 +251,35 @@ migration (the root's `chunks` and `athena` notes).
 name = "Standing analyses"
 summary = '''
 Analyses that rerun when a context's events say it changed, query contexts checked against each
-new item, and the result saved as a new version of the analysis item.
+new item, and the result saved as a new version of the analysis item. An item event's subject is
+an item id, so a change lies in the subtree by `context-history`'s covered-item rule. The client's
+item view shows an analysis's versions.
 '''
 
 [tasks.lineage]
 name = "Lineage"
 summary = '''
 Waits on: `.bunrei` `event-stream`. A citation walked back through chunk, embedding, model identity,
-inference, docproc stage, and upload to the source bytes, from the events' causation ids.
+inference, docproc stage, and upload to the source bytes, from the events' causation ids. The
+client walks a citation's or a search match's lineage to the source bytes, as a
+`web/src/components` element shaped to graduate.
 '''
-
-[tasks.sse-event-sequence]
-name = "The browser's SSE event sequence"
-summary = '''
-web-app-sdk's SSE `EventSequence` adapter on its event-stream parser, for `event-relay`'s client,
-which settles a connection lost for good, a gap spike-html-apps left to the capstone. Released as
-web-app-sdk's next minor.
-'''
-repos = ["web-app-sdk"]
 
 [tasks.event-relay]
 name = "The event relay"
 summary = '''
-Waits on: `.bunrei` `event-stream`. Mikoshi's SSE relay to the browser through `sse-writer`,
+Waits on: `.bunrei` `event-stream` and `.stream-follow` `follow`. Mikoshi's SSE relay to the browser through `sse-writer`,
 stateless per replica: its own JetStream stream, and the job subjects of the jobs Mikoshi
 submitted, read from Bunrei's job stream, so the live views see Bunrei's stages while the browser
-reaches only Mikoshi; its cursor the streams' sequences. A recreated stream, as a database reset or
-the root's `stack:reset` makes, is detected rather than resumed partway in, a gap spike-html-apps
-left to the capstone.
+reaches only Mikoshi; its cursor the streams' sequences. A stream the root's `stack:reset`
+recreates is detected rather than resumed partway in, a gap spike-html-apps left to the capstone;
+the chat's history cursors go stale with it.
 '''
 
 [tasks.client-design]
 name = "The client's design"
 summary = '''
-A holistic evaluation of the client's UI/UX and layout once the services it shows are built, from
+A holistic evaluation of the client's UI/UX and layout, from
 spike-html-apps' pipeline app, web-components' elements, web-foundation's layout and profiles, and
 the presentation's walk through the demo dataset. The context-tree browser is the side pane every
 view shares, its selection the context the item, search, chat, and live views read. It builds the
@@ -299,26 +296,25 @@ The context workspace on `client-design`'s layout: the context-tree browser firs
 where explicit and query contexts (a filter editor over `route`, `kind`, and `duration`) are
 created, renamed, moved, and deleted, as the root's `dataset` note's live steps need; the upload
 through web-app-sdk's `./upload.js` and `sl-upload-dropzone`, resumed after a reload; and the item
-views: a file or record through `sl-artifact-viewer`, and an analysis with its provenance and
-versions. New elements live in `web/src/components`, shaped to graduate.
+views: a file or record through `sl-artifact-viewer`, and an analysis with its provenance. New
+elements live in `web/src/components`, shaped to graduate.
 '''
 repos = ["capstone-mikoshi"]
-proof = "In the browser tier against a running Mikoshi, the dataset's live steps and two live uploads succeed, an upload resumes after a reload, and an analysis shows its provenance and versions."
+proof = "In the browser tier against a running Mikoshi, the dataset's live steps and two live uploads succeed, an upload resumes after a reload, and an analysis shows its provenance."
 
 [tasks.chat-client]
-name = "Search, chat, and lineage in the client"
+name = "Search and chat in the client"
 summary = '''
 The retrieval views on `client-design`'s layout: hybrid search inside the selected context with its
 facet filters, through `sl-search-results`; the chat through `sl-chat-thread` and `sl-composer`,
 read from `context-chat`'s SSE stream with web-app-sdk's `Client.stream`, its tool calls and each
 sub-agent's tagged events shown, its citations linked to items, a message sent with
 `interrupt` or `to` a sub-agent, Escape cancelling it, and `interaction_required` and the
-session's `pending` decided with "always allow"; saving an answer as an analysis;
-and a citation's or a match's lineage walked to the source bytes. The citations, facet
-filters, and lineage walk are `web/src/components` elements shaped to graduate.
+session's `pending` decided with "always allow"; and saving an answer as an analysis. The
+citations and facet filters are `web/src/components` elements shaped to graduate.
 '''
 repos = ["capstone-mikoshi"]
-proof = "In the browser tier, a search shows only the selected context's matches under a facet, a streamed answer cites items in that context, and a citation's walk reaches its upload."
+proof = "In the browser tier, a search shows only the selected context's matches under a facet, and a streamed answer cites items in that context."
 
 [tasks.admin-overlay]
 name = "The admin overlay"
@@ -335,7 +331,7 @@ proof = "From the overlay, activating a prompt override changes the next chat an
 [tasks.signal-flow]
 name = "The live views"
 summary = '''
-Waits on: `.bunrei` `event-stream`. Every view that reads `event-relay`'s stream, on
+Waits on: `.bunrei` `event-stream` and `.event-sequence` `sse-event-sequence`. Every view that reads `event-relay`'s stream, on
 `client-design`'s layout: the signal-flow view, each event crossing its layer live (upload, blob,
 Bunrei job, docproc, docinfer, go-ai, Torii, result batches, pgvector commit, browser), with the
 per-layer latency waterfall and queue and retry pressure; an item's stage timeline in its item

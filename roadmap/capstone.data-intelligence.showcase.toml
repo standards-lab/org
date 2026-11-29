@@ -7,7 +7,7 @@ repos = ["capstone-data-intelligence"]
 root = "capstone-data-intelligence"
 remote = "https://github.com/JaimeStill/capstone-data-intelligence.git"
 path = "~/capstones/capstone-data-intelligence"
-order = ["services", "demo-load", "acceptance", "presentation"]
+order = ["demo-load", "presentation", "services", "acceptance"]
 context = ["standards-lab/context/data-intelligence.md", "standards-lab/docs/data-intelligence.md"]
 
 [tasks.services]
@@ -44,5 +44,6 @@ A presenterm deck in `presentation/` directing a live run through Mikoshi: the s
 by layer, the merits of an elemental architecture, and each layer's expansion points, live sources
 (srt, rtmp, http, udp read as they arrive) among the future capabilities. Diagrams
 from ~/tau/diagrams/ingredients, laid out as ~/presentations/open-inference-stack. Accepted by a
-rehearsed run that includes the recovery scenario.
+rehearsed run. It starts once `demo-load` has run and presents what exists then, waiting on no
+Mikoshi task beyond `demo-load`'s.
 '''

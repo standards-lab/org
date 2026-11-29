@@ -2,8 +2,10 @@
 
 active = [
   "capstone.data-intelligence.bunrei",
+  "capstone.data-intelligence.event-sequence",
   "capstone.data-intelligence.mikoshi",
   "capstone.data-intelligence.showcase",
+  "capstone.data-intelligence.stream-follow",
   "harness.layout",
 ]
 
