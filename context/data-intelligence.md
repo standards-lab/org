@@ -147,9 +147,11 @@ The goal is a container; its layer sub-goals run side by side, each design-first
 | Sub-goal | Root | Holds |
 |---|---|---|
 | `.foundation` | capstone-data-intelligence | the shared contracts (chunks, protocol, events), the stack, athena-mapping, the demo dataset |
-| `.bunrei` | capstone-bunrei | metadata, text-layer, vision, go-messaging's tasks, then the service |
-| `.mikoshi` | capstone-mikoshi | the web shell, the database, contexts, the upload and SSE tasks, items, ingest, hybrid search, chat, standing analyses, lineage, signal flow |
+| `.bunrei` | capstone-bunrei | metadata, text-layer, vision, go-messaging, then the service |
+| `.mikoshi` | capstone-mikoshi | the service and its web client |
 | `.showcase` | capstone-data-intelligence | the acceptance run and the presentation |
+| `.event-sequence` | web-app-sdk | the browser's SSE sequence |
+| `.stream-follow` | go-messaging | a follow across event types |
 
 Each blocked task's summary opens with "Waits on":
 
