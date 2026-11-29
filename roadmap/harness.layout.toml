@@ -44,6 +44,7 @@ order = [
   "marathon-layout",
   "archive",
   "templates",
+  "architecture",
   "capstones",
   "core",
   "docproc",
@@ -105,6 +106,14 @@ repos = ["claude-plugins"]
 name = "The templates"
 summary = "Both templates take the whole layout and their currency, and release."
 repos = ["go-web-sdk-template", "go-cli-sdk-template"]
+
+[tasks.architecture]
+name = "The architecture repository"
+summary = '''
+The architecture repository takes the layout: the `.agent/state/` ignore line in place of
+`.claude/briefs/`, `mise.agent.toml`, and `MISE_ENV=agent` in the Claude settings `env`.
+'''
+repos = ["architecture"]
 
 [tasks.capstones]
 name = "The capstones"
