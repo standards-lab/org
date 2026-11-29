@@ -5,7 +5,8 @@ calls, skills, and MCP, reach Pi's fidelity on the self-hosted stack? Measured b
 spike-harness-driver's conform; reads spike-model-hosting's harness-fit profiles' failed cells and
 reasons (forcing the tool call, reasoning round-trip, no blind resend on a parse 500, image drop)
 as its design input, with Mikoshi's `sdk/` agent loop, sessions, queued messages
-(capstone.data-intelligence.mikoshi, `context-chat`), and approval policy (`bound-analyses`).
+(capstone.data-intelligence.mikoshi, `context-chat`), approval policy (`bound-analyses`), and
+concurrent sub-agents (`subagent-orchestration`).
 Decides whether go-ai carries its own agent loop and what replacing the process-backed drivers
 costs. Its Go layout is settled at its setup.
 '''
