@@ -46,19 +46,25 @@ The service's settled shape:
 
 The detail for the `protocol`, `state`, and `events` tasks:
 
-- **State.** PostgreSQL holds docproc's index and docinfer's cache, and go-messaging's outbox and
-  inbox through `go-messaging/postgres` for Bunrei's events other than a job's; blob storage holds
-  large content (outputs, staged inputs, upload chunks, content by SHA-256); JetStream on file
-  storage holds the work queue and the job stream: one shared BUNREI_JOBS stream with a subject
-  per job, `bunrei.job.<job>`, for the job's gap-free sequence (and BUNREI_UPLOADS if the upload
-  keeps one). `messaging.md`'s subject and stream conventions govern a web service's events for
-  committed command mutations, not a job's progress and result stream. Bunrei holds no state for
-  an external service.
-- **API.** The Commands are Submit, CompleteUpload, and CancelJob, the Queries GetJob, GetOutput,
-  and ListProfiles ([protocol](https://github.com/JaimeStill/capstone-data-intelligence/blob/main/context/protocol.md)). The upload itself is go-web-sdk's handler,
-  mounted with a chunk store over Bunrei's blob storage, so any replica takes any chunk; its
-  browser client is web-app-sdk's ([upload](https://github.com/JaimeStill/capstone-data-intelligence/blob/main/context/upload.md)). The nested `client` module is tagged
-  `client/vX`; consumers import it, and Bunrei imports none of them.
+- **State.** PostgreSQL holds docproc's index, docinfer's cache, and go-messaging's outbox and
+  inbox, through `go-messaging/postgres`, for Bunrei's events other than a job's. Blob storage
+  holds docproc's content by SHA-256 under `content/`, each job's staged input under `input/`, and
+  the upload chunks under `upload/`. JetStream on file storage holds two streams: BUNREI_JOBS, a
+  subject per job, `bunrei.job.<job>`, for the job's gap-free sequence, kept 30 days; and
+  BUNREI_WORK, the work queue, with no maximum age. There is no BUNREI_UPLOADS stream. A sweep
+  reactor deletes each store's entries past its age, blobs by prefix: `content/` at 67 days (a put
+  rewrites an object older than 7), `input/` at 30, `upload/` at twice the 24-hour upload
+  lifetime, docproc's index at 30, and the outbox and inbox at 7 (Bunrei's
+  [`docs/configuration.md`](https://github.com/JaimeStill/capstone-bunrei/blob/main/docs/configuration.md#objects-submissions-uploads-and-sweep)).
+  `messaging.md`'s subject and stream conventions govern a web service's events for committed
+  command mutations, not a job's progress and result stream. Bunrei holds no state for an
+  external service.
+- **API.** Bunrei serves its routes under `/api`. The Commands are Submit, CompleteUpload, and
+  CancelJob, the Queries GetJob, GetOutput, and ListProfiles ([protocol](https://github.com/JaimeStill/capstone-data-intelligence/blob/main/context/protocol.md)). The upload itself is
+  go-web-sdk's handler, mounted with a store that keeps each upload as a PostgreSQL row over
+  chunks in Bunrei's blob storage, so any replica takes any chunk; its browser client is
+  web-app-sdk's ([upload](https://github.com/JaimeStill/capstone-data-intelligence/blob/main/context/upload.md)). The nested `client` module is tagged `client/vX`, from
+  `client/v0.1.0`; consumers import it, and Bunrei imports none of them.
 - **Results.** ~/docs' 28,937 chunk lines came to about 200 MB, sized with granite's
   768-dimension vectors; e5's have 1,024. Each result-batch event carries chunk records and
   vectors; the final event's manifest carries counts, a digest, and the sequence range. The
@@ -68,8 +74,11 @@ The detail for the `protocol`, `state`, and `events` tasks:
   (docinfer's [`docs/no-defaults.md`](https://github.com/standards-lab/docinfer/blob/main/docs/no-defaults.md)),
   so Bunrei sets the starting values of `Bounds`, `Pending`, `BatchBytes`, and
   `join.Request.WordsPerSecond` from spike-model-layout's capacity targets, and of
-  `job.Config.CheckpointEvery`, which sets how much work a crash repeats. A crash recovers through
-  the result cache and the job's checkpoint (docinfer's `job`).
+  `job.Config.CheckpointEvery`, which sets how much work a crash repeats. Each replica's `Bounds`
+  cap the requests it sends on Bunrei's `bulk`-class gateway key: vision 4, transcription 32,
+  extraction 4, and embeddings 4. Each replica runs `workers` work workers and one dead-letter
+  worker. When a replica is killed, another finishes its job from the job's checkpoint or from the
+  result cache (docinfer's `job`).
 - **Caching.** docproc's dispatch index keys by content SHA-256 and stage identity, docinfer's
   cache by capability, model, settings, and content (docinfer's root
   [`doc.go`](https://github.com/standards-lab/docinfer/blob/main/doc.go)); the content they name is
@@ -77,7 +86,10 @@ The detail for the `protocol`, `state`, and `events` tasks:
 - **Models and stages.** Profiles live in Bunrei's configuration; the resolved identity names the
   models, dimensions, and chunker version. Bunrei calls the gateway with its own consumer key.
   Stages: inspect, extract, vision, transcribe, chunk, embed, and an extraction stage driven by a
-  caller's prompt and JSON schema, whose hash joins the cache key.
+  caller's prompt and JSON schema, whose hash joins the cache key. An active prompt override
+  replaces a stage's default instructions; each attempt resolves the overrides at its start
+  (Bunrei's [`docs/prompt-overrides.md`](https://github.com/JaimeStill/capstone-bunrei/blob/main/docs/prompt-overrides.md)),
+  and its `started` event records the profile with the composed prompts.
 
 ### docinfer's configuration
 
@@ -97,17 +109,28 @@ Bunrei's docinfer configuration starts from the settings docinfer's acceptance s
 - **Vision.** Vision sends Gemma 4's card sampling `{"temperature":1.0,"top_p":0.95,"top_k":64}` at
   concurrency 4, with `max_pixels` 2,580,480 and a 600 s `response_header_timeout`, since a
   non-streaming reply's header waits for up to 2,048 tokens.
+- **Text layer.** `vision.layer_words` is 100 in cmd/docinfer and Bunrei, so a page whose text
+  layer holds at least 100 words skips vision (docinfer's `docs/acceptance.md`,
+  ["The layer-word threshold"](https://github.com/standards-lab/docinfer/blob/main/docs/acceptance.md#the-layer-word-threshold)).
+- **Prompts.** A stage's prompt is its instructions, a blank line, then its specification. The
+  settings' `prompt` holds a stage's default instructions, and the profile fixes each stage's
+  specification in configuration. `standard@v1` names no specification, so it sends its vision
+  prompt unchanged. A vision specification needs `standard@v2` and a new acceptance run.
 - **Transcription.** Chat transcription sends `{"temperature":0}` with `max_tokens` 512 at
   concurrency 32.
+- **Extraction.** Bunrei's `Extraction.WindowRunes` is 100,000.
+- **Profile assembly.** cmd/docinfer and Bunrei build their pipelines through docinfer's `profile`
+  package.
 - **Hosting rows.** The hosting rows are tuned as general endpoints, never to docinfer's
   requests, so Bunrei shapes its requests to each row's measured limits.
 
 ### Open items
 
-Questions the layers leave to the capstone's tasks: `state` (the stores', streams', and keys'
-names and retentions, and how a job whose last delivery died is found and failed), `metadata`
-(typed metadata shapes, a message's threading keys on its output event), `text-layer` (OCR text
-read from the Markdown's image text), and go-ai (transcription retry).
+go-ai's transcription retry is the one question the layers leave open. The others are settled:
+go-messaging v0.5.0's work queue dead-letters a job whose last delivery died, docproc v0.10.0
+types each format's metadata record and adds a message's threading keys to its meta, and
+docinfer v0.5.0's layer-word skip settles `text-layer` ("Text layer and vision"). A OneNote
+picture is an image and goes to vision.
 
 ## Athena onto Bunrei
 
@@ -115,18 +138,23 @@ The mapping of `~/s2va/athena` onto Bunrei is the root's [athena](https://github
 
 ## Text layer and vision
 
-For the `text-layer` and `vision` tasks. spike-ai-pipeline's
+For the `text-layer` and `vision` tasks. docinfer's acceptance ran over
+[docs-corpus v0.2.0](https://github.com/standards-lab/docs-corpus/blob/main/docs/baseline.md),
+then again with the text-layer skip (docinfer's
+[`docs/acceptance.md`](https://github.com/standards-lab/docinfer/blob/main/docs/acceptance.md#docs-corpus-v020-with-the-text-layer-skip)).
+spike-ai-pipeline's
 [docinfer finding](https://github.com/JaimeStill/spike-ai-pipeline/blob/main/docs/findings/docinfer.md)
-ran the spike's commands over all of ~/docs through set A on gb10-2: 3,470 images, 1,254 audio
-windows, and 28,937 chunk lines in 6.0 h, with 0 failures.
+set the rules for thin and described pages.
 
-- **text-layer.** The finding's text-layer comparison is the evidence for a skip rule: where a
-  layer holds the page, vision repeats it (median word recall 0.91 to 1.00); vision rescued 49
-  pages with a thin layer and 61 with none; two-column text layers interleave their columns; and
-  24 of 1,289 text-heavy pages came back described instead of transcribed.
-- **vision.** The finding recommends a stricter prompt ("Transcribe all the text in this picture,
-  word for word, in reading order. Do not summarize or describe text…") and a lower temperature
-  against described pages.
+- **text-layer.** docinfer v0.5.0 skips vision for a page whose text layer holds at least 100
+  words. Where a layer holds the page, vision repeats it. pdftotext reads a two-column page column
+  by column, and the finding's misses are mostly hyphenation and words split across the columns.
+  At 100, vision skips 1,234 page images and loses the words of 3 thin pages.
+- **vision.** docinfer keeps its starting prompt and card sampling, rejecting the finding's
+  stricter prompt and lower temperature: 2 of the 1,234 pages with at least 100 layer words come
+  back described, both one unreadable table (docinfer's `docs/acceptance.md`,
+  ["Described pages"](https://github.com/standards-lab/docinfer/blob/main/docs/acceptance.md#described-pages)).
+  "docinfer's configuration", "Prompts", says what adding a vision specification takes.
 
 ## Gateway load
 
@@ -149,22 +177,33 @@ v1.ai.inference's.
 
 ## Tool packaging
 
-For the `tool-packaging` task: what Bunrei's image holds for docproc's tools, which run through
-the exec runner.
+For the `tool-packaging` task: what Bunrei's image holds for docproc's tools, which all run
+through the exec runner. Bunrei's
+[`docs/image.md`](https://github.com/JaimeStill/capstone-bunrei/blob/main/docs/image.md) lists
+each tool and where it comes from.
 
-- **Versions.** The image pins 7zz at 24.07 or later, the floor docproc's README names. It fetches
-  each docproc-* tool by its `tools/<format>/v*` tag, never as `latest`, which docproc's tool and
-  Go module tags share. docproc builds on 64-bit platforms only.
-- **docproc-ooxml.** It links glibc, with its floor in its README. Whether to publish a static musl
-  build instead is this task's call.
-- **Environment.** The tools run under this task's user with a minimal environment. The image sets
-  `TMPDIR` to its scratch volume, since each tool run's temporary files go under docproc's
-  `TMPDIR`.
-- **Memory.** Replicas are sized from each tool's stated memory bound (docproc's `docs/limits.md`).
-  Whenever a memory bound is set, the image bundles util-linux's `prlimit`, since the exec runner
-  applies `RLIMIT_AS` through it before exec. docproc's `docs/acceptance.md` gives each tool's
-  peak memory, measured on v0.4.0's tool versions ("Peak memory"), under the 2 GiB starting bound,
-  which stood, and the bytes cap that bounds what a stage writes ("Bombs").
+- **Base.** The image builds on `debian:13.8-slim`, a glibc base, and an apt pin takes only
+  LibreOffice and liborcus from trixie-backports. Alpine with a static musl docproc-ooxml, Ubuntu
+  26.04, and Debian 13's LibreOffice 25.2 were rejected.
+- **Versions.** The image pins 7zz at 26.06 and fetches each docproc-* tool by its
+  `tools/<format>/v*` tag, never as `latest`, which docproc's tool and Go module tags share.
+  docproc builds on 64-bit platforms only.
+- **soffice.** soffice runs through the exec runner, through docproc v0.12.0's
+  `stages.Options.LibreOfficeExec`, so the image needs no docker socket.
+- **SVG.** docproc renders SVG through rsvg-convert, at least 2.58, from Debian's `librsvg2-bin`,
+  because Debian's ImageMagick lacks librsvg. ImageMagick's own MSVG renderer, which follows
+  hrefs, was rejected.
+- **Environment.** The tools run as the image's user, `bunrei`, with a minimal environment. The
+  image sets `TMPDIR` and `work_dir` to its work volume, since each tool run's temporary files go
+  under docproc's `TMPDIR`.
+- **Memory.** Whenever a memory bound is set, the image bundles util-linux's `prlimit`, since the
+  exec runner applies `RLIMIT_AS` through it before exec. `tool_memory` bounds each tool but soffice
+  at 2 GiB, and docproc's `soffice_memory` key bounds soffice at 8 GiB, since soffice failed under
+  4 GiB on the host. docproc's `docs/acceptance.md` gives each tool's peak memory
+  ("Peak memory") and the bytes cap that bounds what a stage writes ("Bombs").
+- **Routes.** Startup requires every docproc route not in `jobs.exclude`.
+- **Publishing.** The image is built from its Dockerfile, not published, and showcase `services`
+  builds it.
 
 ## Data contexts
 

@@ -1,16 +1,15 @@
 # Roadmap index: the three arrays, in the format of marathon's roadmap manifest.
 
 active = [
-  "capstone.data-intelligence.bunrei",
   "capstone.data-intelligence.event-sequence",
   "capstone.data-intelligence.mikoshi",
   "capstone.data-intelligence.showcase",
   "capstone.data-intelligence.stream-follow",
   "harness.layout",
+  "sites.status-reports",
 ]
 
 planned = [
-  "sites.status-reports",
   "sites.training.foundation",
   "v1.client.reference",
   "experiment.ocr.spike-scanned-documents",
@@ -64,4 +63,5 @@ backlog = [
   "mikoshi-web-graduation",
   "upload-store-graduation",
   "examples",
+  "bunrei-backlog",
 ]

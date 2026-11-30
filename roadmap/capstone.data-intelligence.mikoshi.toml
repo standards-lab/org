@@ -217,8 +217,9 @@ proof = "Through the agent alias, the history tool returns a reference placed in
 [tasks.agent-prompt]
 name = "The agent's prompt override"
 summary = '''
-The agent's stored system prompt override, at most one active, its API, and its resolution over
-the `agent` block's default, as Bunrei's profile prompts are.
+The agent's stored system prompt override in Mikoshi's own store, at most one active, its API, and
+its resolution over the `agent` block's default, as Bunrei's profile prompts are: overridable
+instructions apart from a fixed specification, and an override immutable once a resolution uses it.
 '''
 
 [tasks.pgvector-types]
@@ -235,7 +236,7 @@ summary = '''
 Waits on: `.foundation` `events`, `.bunrei` `api`'s `client/v0.1.0`, and `.bunrei` `event-stream`.
 Submitting items to Bunrei and committing each result batch in one transaction with its outbox
 events, de-duplicated through the inbox and checked against the manifest, into the registered
-embedding space. Its committed-batch event's subject is an id the chat's history scope resolves,
+embedding space. It follows each submitted job's subject through Bunrei's `client` module. Its committed-batch event's subject is an id the chat's history scope resolves,
 such as the item's.
 '''
 
@@ -321,7 +322,8 @@ name = "The admin overlay"
 summary = '''
 Waits on: `.bunrei` `prompts`. An admin overlay editor opened from the client's header, as
 web-components' `sl-settings` is in the Settings and Help pattern: prompt tuning over Bunrei's
-prompt override Queries and Commands through its `client` module, per profile and stage, and over
+prompt override Queries and Commands through its `client` module, per profile and stage, each pair
+read through GetCurrentPrompt, and over
 Mikoshi's agent system prompt override (`agent-prompt`), each showing the default and the active
 override; and the embedding spaces' status, activation, and rollback (`space-switch`).
 '''
@@ -352,5 +354,6 @@ name = "Notes from .foundation"
 summary = '''
 The goal record takes `.foundation`'s edits: the evidence-15 Decision points at the root's
 `events` note (Mikoshi's SSE relay), and a Decision for `items`: Mikoshi's blob storage is
-go-storage's `s3` provider against the root stack's SeaweedFS, its bucket created on start.
+go-storage's `s3` provider against the root stack's SeaweedFS, its bucket created on start. It
+also drops the override-library sharing question: Bunrei's `prompts` chose its own store.
 '''

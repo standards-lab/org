@@ -7,7 +7,7 @@ repos = ["capstone-data-intelligence"]
 root = "capstone-data-intelligence"
 remote = "https://github.com/JaimeStill/capstone-data-intelligence.git"
 path = "~/capstones/capstone-data-intelligence"
-order = ["demo-load", "presentation", "services", "acceptance"]
+order = ["bunrei-notes", "demo-load", "presentation", "services", "acceptance"]
 context = ["standards-lab/context/data-intelligence.md", "standards-lab/docs/data-intelligence.md"]
 
 [tasks.services]
@@ -46,4 +46,13 @@ by layer, the merits of an elemental architecture, and each layer's expansion po
 from ~/tau/diagrams/ingredients, laid out as ~/presentations/open-inference-stack. Accepted by a
 rehearsed run. It starts once `demo-load` has run and presents what exists then, waiting on no
 Mikoshi task beyond `demo-load`'s.
+'''
+
+[tasks.bunrei-notes]
+name = "Notes from Bunrei"
+summary = '''
+The root's notes take Bunrei's synced edits, as the last version of capstone-bunrei's
+`context/goals/capstone.data-intelligence.bunrei.md` lists them: `chunks` (a source's text SHA-256
+and metadata sources), `protocol` and `events` (client ownership, versions, and wire version; three
+extracts; `failed` lineage; `batch_bytes`; problem URNs; prompts), `upload` and `athena`.
 '''
