@@ -32,6 +32,7 @@ order = [
   "client-design",
   "items-client",
   "chat-client",
+  "rules-client",
   "event-relay",
   "signal-flow",
   "agent-prompt",
@@ -265,6 +266,18 @@ inference, docproc stage, and upload to the source bytes, from the events' causa
 client walks a citation's or a search match's lineage to the source bytes, as a
 `web/src/components` element shaped to graduate.
 '''
+
+[tasks.rules-client]
+name = "The tool-rules dialog in the client"
+summary = '''
+The tool-rules dialog in the client, opened from the selected context as web-components'
+`sl-settings` opens Settings: the context's own rules from `/api/contexts/{id}/rules`, each
+removable, its inherited rules shown read-only nearest first, and a new rule added by tool,
+effect, and, where the tool declares one, an argument and its values, `start_subagent`'s target
+picked from the context tree. An "always allow" decided in `chat-client` shows as a rule.
+'''
+repos = ["capstone-mikoshi"]
+proof = "In the browser tier, a rule added from the dialog decides the next chat call, and an ancestor's rule shows as inherited."
 
 [tasks.event-relay]
 name = "The event relay"
