@@ -98,8 +98,8 @@ Each goal beneath the capstone designs around Bunrei:
   and no budget, chat responsive during a run over docs-corpus v0.2.0. The capstone tunes each
   client's concurrency per alias live; clients transcribe in chat mode (design page, "Gateway
   load").
-- **go-messaging:** the expected-sequence append, work queue, and subject follow, built by the
-  capstone.
+- **go-messaging:** the expected-sequence append, work queue, subject follow, and stream follow
+  (`History.FollowStream`), built by the capstone.
 - **go-core, go-web-sdk, go-ai:** the SSE codec, its writer, and go-ai reading through it, by
   `.mikoshi`'s SSE tasks.
 - **go-web-sdk, web-app-sdk:** the resumable upload, by `.mikoshi` `upload` and `browser-upload`.
@@ -151,7 +151,6 @@ The goal is a container; its layer sub-goals run side by side, each design-first
 | `.mikoshi` | capstone-mikoshi | the service and its web client |
 | `.showcase` | capstone-data-intelligence | the acceptance run and the presentation |
 | `.event-sequence` | web-app-sdk | the browser's SSE sequence |
-| `.stream-follow` | go-messaging | a follow across event types |
 
 Each blocked task's summary opens with "Waits on":
 

@@ -269,7 +269,7 @@ client walks a citation's or a search match's lineage to the source bytes, as a
 [tasks.event-relay]
 name = "The event relay"
 summary = '''
-Waits on: `.bunrei` `event-stream` and `.stream-follow` `follow`. Mikoshi's SSE relay to the browser through `sse-writer`,
+Waits on: `.bunrei` `event-stream`. Mikoshi's SSE relay to the browser through `sse-writer`,
 stateless per replica: its own JetStream stream, and the job subjects of the jobs Mikoshi
 submitted, read from Bunrei's job stream, so the live views see Bunrei's stages while the browser
 reaches only Mikoshi; its cursor the streams' sequences. A stream the root's `stack:reset`
