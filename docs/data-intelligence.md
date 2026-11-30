@@ -202,8 +202,8 @@ each tool and where it comes from.
   4 GiB on the host. docproc's `docs/acceptance.md` gives each tool's peak memory
   ("Peak memory") and the bytes cap that bounds what a stage writes ("Bombs").
 - **Routes.** Startup requires every docproc route not in `jobs.exclude`.
-- **Publishing.** The image is built from its Dockerfile, not published, and showcase `services`
-  builds it.
+- **Publishing.** The image is built from its Dockerfile, not published, and showcase
+  `bunrei-service` builds it.
 
 ## Data contexts
 

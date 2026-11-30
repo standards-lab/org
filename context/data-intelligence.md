@@ -58,8 +58,8 @@ workspace.
 
 **capstone-data-intelligence** is the integration root: the goal record, the compose stack
 (NATS with JetStream, a PostgreSQL with pgvector per service, and SeaweedFS), against Torii on
-gb10-2, which Bunrei and Mikoshi join in `.showcase` `services`, and the acceptance run over
-docs-corpus v0.2.0 (299 files), measured against
+gb10-2, which Bunrei joins in `.showcase` `bunrei-service` and Mikoshi in `mikoshi-service`, and
+the acceptance run over docs-corpus v0.2.0 (299 files), measured against
 [its baseline](https://github.com/standards-lab/docs-corpus/blob/main/docs/baseline.md): docproc's
 run took 123.5 s, docinfer's 8,330.5 s (2.3 h), and docinfer's cached rerun 1.4 s.
 
@@ -159,8 +159,8 @@ Each blocked task's summary opens with "Waits on":
   `.mikoshi` `upload`'s release; `event-stream` on `.mikoshi` `event-extensions`.
 - `.mikoshi` `store` and `contexts` wait on `.foundation` `chunks`; `ingest` on `events` and on
   `.bunrei` `api`'s release of `client/v0.1.0`.
-- `.showcase` `acceptance` waits on `.bunrei` and `.mikoshi` having synced; `.torii` synced on
-  2026-11-27, with the gateway running as Torii on gb10-2.
+- `.showcase` `acceptance` waits on `.mikoshi` having synced; `.bunrei` has synced, and `.torii`
+  synced on 2026-11-27, with the gateway running as Torii on gb10-2.
 
 ## Carried notes
 
