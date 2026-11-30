@@ -359,7 +359,7 @@ proof = "During a demo-dataset run, an upload's stages advance live in its item 
 name = "Mikoshi's service image"
 summary = '''
 Mikoshi's service image with its web client embedded, built from its own Dockerfile under its
-own currency, so the root's compose stack can run Mikoshi in `.showcase` `services`.
+own currency, so the root's compose stack can run Mikoshi in `.showcase` `mikoshi-service`.
 '''
 
 [tasks.foundation-notes]
