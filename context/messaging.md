@@ -64,9 +64,10 @@ elements"): it defines emission only, and delivery guarantees belong to the mess
   workers fence through `Journal.Follow` ([design](../docs/messaging.md#a-stream-backed-root)).
 - **Work-queue workers run through `messaging.Runtime.Work`**, which ends a handler's context with
   its delivery, since go-core's reactor detaches handlers from their source's cancellation.
-- **`Journal.Follow` retries consumer re-creation until its context ends**, then ends without an
-  error; a job whose stream is gone fails at its next `Append`. Rejected: a bounded
-  `MaxResetAttempts`.
+- **`Journal.Follow` and `History.FollowStream` retry consumer re-creation until cancelled**,
+  then end without error; a job whose stream is gone fails at its next `Append`.
+  Rejected: a bounded `MaxResetAttempts`; for the stream follow, `Broker.Subscribe`, which can't
+  start after a sequence.
 
 ## Outbox sequencing
 
