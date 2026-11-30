@@ -1,0 +1,15 @@
+name = "Bunrei's backlog"
+summary = '''
+Left from capstone.data-intelligence.bunrei: picture metadata
+beyond EXIF (IPTC, maker notes); Skype conversation records
+(`MediaMailConversation`) as metadata text; docinfer's transcription cache key omitting go-ai's
+default instruction; docinfer cache retention; a Mikoshi prompt-tuning view of Bunrei's overrides;
+atomic multi-event appends (JetStream batch publish); a Postgres
+`SKIP LOCKED` provider of go-messaging's work-queue contract; go-messaging's nats `Read` outliving
+its context during ordered-consumer re-creation; consuming `bunrei.work.dead.parked`; honoring the
+gateway's `RetryAfter`; go-core's `processtest.Process` exposing Kill or a PID, and a reactor group
+as one lifecycle participant; go-core's lifecycle doubling error prefixes; publishing Bunrei's image.
+'''
+repos = ["capstone-bunrei", "docinfer", "go-messaging", "go-core", "capstone-mikoshi"]
+root = "capstone-bunrei"
+context = ["standards-lab/context/data-intelligence.md", "docproc/context/bunrei.md"]

@@ -58,6 +58,15 @@ elements"): it defines emission only, and delivery guarantees belong to the mess
 - **The scope is the standard tier plus one native use**: request and reply through the `nats`
   provider's `Conn()`, in the composition root alone. The rest of the capability ledger is not
   built.
+- **A Bunrei job is a stream-backed root**, folded from the events on its own subject, so a guarded
+  append through `messaging.Journal` is the transaction that makes the Command's change true
+  (`architecture/architecture.md`, "The elements", asks for that atomicity, not for SQL). Its
+  workers fence through `Journal.Follow` ([design](../docs/messaging.md#a-stream-backed-root)).
+- **Work-queue workers run through `messaging.Runtime.Work`**, which ends a handler's context with
+  its delivery, since go-core's reactor detaches handlers from their source's cancellation.
+- **`Journal.Follow` retries consumer re-creation until its context ends**, then ends without an
+  error; a job whose stream is gone fails at its next `Append`. Rejected: a bounded
+  `MaxResetAttempts`.
 
 ## Outbox sequencing
 
@@ -129,17 +138,14 @@ drains first and the database and the broker last.
   server.
 - Whether go-messaging names the change-only event pattern: an event that carries its producer's
   whole state and a monotonic sequence, so a consumer that skips stale input loses nothing.
-- A dead-letter stream, deferred until a consumer needs replay.
-- **A stream-backed root** (planned). In capstone.data-intelligence's Bunrei, each job is a root
-  Entity folded from the events on its own subject, so a guarded append is the transaction that
-  makes the Command's change true (`architecture/architecture.md`, "The elements", asks for that
-  atomicity, not for SQL). go-messaging gains an expected-sequence append beside the outbox and a
-  work-queue package ([design](../docs/messaging.md#a-stream-backed-root)).
+- Whether a stale repeated append should conflict: a replicated stream deduplicates before the
+  expected-sequence check, so a repeat still in the deduplication window gets the original's
+  sequence, not `ErrConflict`.
 
 ## Assumptions
 
 - Assumes JetStream's deduplication window covers the relay's retry interval.
 - Assumes every event a service emits reports a mutation in its own database, so an outbox table
   in that database suffices. Bunrei breaks it on purpose: a job's events are its root Entity,
-  appended to a JetStream subject outside any outbox ("A stream-backed root", under Open).
+  appended through `messaging.Journal` outside any outbox (Decisions).
 - Assumes the service stays on `database/sql`-shaped sessions (sqlate's `Session`).

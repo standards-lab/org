@@ -98,8 +98,8 @@ Each goal beneath the capstone designs around Bunrei:
   and no budget, chat responsive during a run over docs-corpus v0.2.0. The capstone tunes each
   client's concurrency per alias live; clients transcribe in chat mode (design page, "Gateway
   load").
-- **go-messaging:** the expected-sequence append and the work-queue package, which the capstone
-  builds itself.
+- **go-messaging:** the expected-sequence append, work queue, and subject follow, built by the
+  capstone.
 - **go-core, go-web-sdk, go-ai:** the SSE codec, its writer, and go-ai reading through it, by
   `.mikoshi`'s SSE tasks.
 - **go-web-sdk, web-app-sdk:** the resumable upload, by `.mikoshi` `upload` and `browser-upload`.
