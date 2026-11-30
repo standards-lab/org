@@ -104,6 +104,7 @@ Each goal beneath the capstone designs around Bunrei:
   `.mikoshi`'s SSE tasks.
 - **go-web-sdk, web-app-sdk:** the resumable upload, by `.mikoshi` `upload` and `browser-upload`.
   The capstone builds a stage timeline fed by events, and chat citations.
+- **web-app-sdk:** the SSE event sequence (`./events/sse.js`, v0.3.0), built by the capstone.
 - **go-core's graph API:** both composition roots are written against it.
 
 ## Gates
@@ -150,7 +151,6 @@ The goal is a container; its layer sub-goals run side by side, each design-first
 | `.bunrei` | capstone-bunrei | metadata, text-layer, vision, go-messaging, then the service |
 | `.mikoshi` | capstone-mikoshi | the service and its web client |
 | `.showcase` | capstone-data-intelligence | the acceptance run and the presentation |
-| `.event-sequence` | web-app-sdk | the browser's SSE sequence |
 
 Each blocked task's summary opens with "Waits on":
 

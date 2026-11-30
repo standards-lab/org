@@ -28,7 +28,8 @@ go-web-sdk. Each repository's README documents its interface.
   internal element becomes a component once a second application needs it.
 - **web-app-sdk**: the application SDK, beside the components on no layer, peering only the
   optional @nats-io packages: the router, the API client, whose failure is go-web-sdk's RFC 9457
-  problem, the token provider, the domain-service pattern, and the event sequence.
+  problem, the token provider, the domain-service pattern, and the event sequence over NATS or
+  SSE.
 - **webappgen**: a Go CLI, a binary release rather than an @standards-lab package, that writes a
   client project for each kind of app. `new standalone <dir>` writes a static app that reads a
   `config.json` placed beside its build, with `--install` to install it. `new service-app` writes
