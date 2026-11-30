@@ -129,8 +129,8 @@ design is `ai-hosting/context/hosting-suite.md`.
 
 A particular host's state stays out of tracked files, so the specification and instance split of
 `claude-plugins/context/tool-based-skills.md` has no instance half here: a survey report is host
-state, kept untracked in ai-hosting's `.state/upgrades/<host>/<UTC date>T<HHMM>Z.md`. A
-measurement is a findings cell in `docs/findings/`, which the profiles' reasons cite.
+state, kept untracked in ai-hosting's `.agent/state/upgrades/<host>/<UTC date>T<HHMM>Z.md`.
+A measurement is a findings cell in `docs/findings/`, which the profiles' reasons cite.
 
 Architecture's `principles/model-cards.md` and `principles/tool-call-reliability.md` cover reading
 a model card and tool-call reliability; sizing and placing rows stay in ai-hosting's

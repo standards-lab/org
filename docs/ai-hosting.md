@@ -58,8 +58,8 @@ ConnectX-7 carries about 185 Gb/s of RDMA. Three host behaviours shape the setup
   which repository that is and how its `docs/` is initialized there (the architect's decision).
   The plugin initializes the project's `docs/` with the convention (`docs/upgrades.md`), the
   policy (`docs/policy.md`), and the host descriptors (`docs/hosts/`). Reports go untracked to
-  `.state/upgrades/<host>/<UTC date>T<HHMM>Z.md`, measurements are findings cells, the watch
-  register (`docs/watch.md`) replaces the blocker register, and there is no research cache.
+  `.agent/state/upgrades/<host>/<UTC date>T<HHMM>Z.md`, measurements are findings cells, the
+  watch register (`docs/watch.md`) replaces the blocker register, and there is no research cache.
 - **Model evaluation at scale** (model-evaluation), from spike-hosting-upgrades' and
   spike-model-engines' answers:
   - The candidate backlog, which one screen a session can't clear: the Framework's second survey

@@ -40,6 +40,8 @@ concept; a marathon proposal waits until the first capstone ships.
   `https://github.com/JaimeStill/<repo>`.
 - **The checkout** is `~/capstones/<repo>`, listed in `[workspace.paths]` in
   `.claude/marathon.toml`, outside `order` and the references catalog.
+- **The coordinator**: a capstone's own `.claude/marathon.toml` names it under `[project]`, as
+  `coordinator = "~/architecture/standards-lab"`.
 
 The first is data-intelligence (`data-intelligence.md`): capstone-data-intelligence,
 capstone-bunrei, and capstone-mikoshi.

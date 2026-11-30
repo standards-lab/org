@@ -2,11 +2,12 @@ name = "The web client stack's backlog"
 summary = '''
 What remains from v1.client.stack, with no tasks: native Windows webappgen, which waits on written
 projects' bash tasks, web-tooling's POSIX process groups, and a Windows chrome-headless-shell pin;
-go-web-sdk-template's `gofmt -l .`, which walks a nested client's `node_modules/.pnpm`; webappgen rejecting a `--base`
-that overlaps an API mount, such as `/api/`, which panics at `Router.Mount`; Web Elemental pages
-for what every web STANDARDS.md repeats (layer direction, `.ts` specifiers, type-stripping
-tests); a pin for web-foundation's frozen `flexoki.css` fixture; and
-web-foundation exporting sl-shortcuts' screen-reader `NOTE`.
+go-web-sdk-template's `gofmt -l .`, which walks a nested client's `node_modules/.pnpm`; webappgen
+rejecting a `--base` that overlaps an API mount, such as `/api/`, which panics at `Router.Mount`;
+Web Elemental pages for what every web STANDARDS.md repeats (layer direction, `.ts` specifiers,
+type-stripping tests); a pin for web-foundation's frozen `flexoki.css` fixture; web-foundation
+exporting sl-shortcuts' screen-reader `NOTE`; and webappgen's missing `upgrade` task, which
+release-and-ci.md, "Tasks", lists among a person's tasks (harness.layout, 2026-11-30).
 '''
 repos = [
   "web-tooling",
