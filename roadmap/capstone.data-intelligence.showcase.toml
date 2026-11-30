@@ -7,7 +7,7 @@ repos = ["capstone-data-intelligence"]
 root = "capstone-data-intelligence"
 remote = "https://github.com/JaimeStill/capstone-data-intelligence.git"
 path = "~/capstones/capstone-data-intelligence"
-order = ["bunrei-notes", "demo-load", "presentation", "services", "acceptance"]
+order = ["bunrei-notes", "event-sequence-notes", "demo-load", "presentation", "services", "acceptance"]
 context = ["standards-lab/context/data-intelligence.md", "standards-lab/docs/data-intelligence.md"]
 
 [tasks.services]
@@ -55,4 +55,14 @@ The root's notes take Bunrei's synced edits, as the last version of capstone-bun
 `context/goals/capstone.data-intelligence.bunrei.md` lists them: `chunks` (a source's text SHA-256
 and metadata sources), `protocol` and `events` (client ownership, versions, and wire version; three
 extracts; `failed` lineage; `batch_bytes`; problem URNs; prompts), `upload` and `athena`.
+'''
+
+[tasks.event-sequence-notes]
+name = "Notes from the event sequence"
+summary = '''
+The root's `context/events.md`, "The browser's transport", takes `.event-sequence`'s synced edits:
+it links the relay's wire contract at web-app-sdk `v0.3.0`'s `docs/events.md#wire-contract` and
+`sseSequence` at `v0.3.0` in place of stating the contract, and says that `event-relay` writes each
+event's CloudEvents JSON-format document itself and that its client builds its `sseSequence` with
+`attempts` 10 and `delay` 2000.
 '''

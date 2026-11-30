@@ -333,7 +333,7 @@ proof = "From the overlay, activating a prompt override changes the next chat an
 [tasks.signal-flow]
 name = "The live views"
 summary = '''
-Waits on: `.bunrei` `event-stream` and `.event-sequence` `sse-event-sequence`. Every view that reads `event-relay`'s stream, on
+Waits on: `.bunrei` `event-stream`. Every view that reads `event-relay`'s stream, on
 `client-design`'s layout: the signal-flow view, each event crossing its layer live (upload, blob,
 Bunrei job, docproc, docinfer, go-ai, Torii, result batches, pgvector commit, browser), with the
 per-layer latency waterfall and queue and retry pressure; an item's stage timeline in its item
