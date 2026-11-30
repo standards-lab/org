@@ -4,11 +4,11 @@ active = [
   "capstone.data-intelligence.mikoshi",
   "capstone.data-intelligence.showcase",
   "harness.layout",
-  "sites.status-reports",
-  "sites.training.foundation",
 ]
 
 planned = [
+  "sites.training.foundation",
+  "sites.status-reports",
   "v1.client.reference",
   "experiment.ocr.spike-scanned-documents",
   "experiment.admin.spike-host-admin",
