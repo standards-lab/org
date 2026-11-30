@@ -1,0 +1,23 @@
+name = "harness.layout's backlog"
+summary = '''
+Left from harness.layout, with no tasks: whether a repository may add a second mise profile, as
+claude-plugins' `mise.ci.toml` and ai-hosting's `mise.bench.toml` do, and the defects the linked
+note lists, in CI waits, task groups, cross-module test data, docproc's coverage and currency,
+stale branches, PATH order, bash 3.2, and docs-corpus's fixtures note and probe minimums.
+'''
+repos = [
+  "claude-plugins",
+  "ai-hosting",
+  "go-core",
+  "sqlate",
+  "go-storage",
+  "go-messaging",
+  "go-ai",
+  "docinfer",
+  "docproc",
+  "go-web-service",
+  "capstone-mikoshi",
+  "webappgen",
+  "docs-corpus",
+]
+context = ["standards-lab/context/agent-layout.md"]

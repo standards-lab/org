@@ -1,0 +1,9 @@
+name = "A lint for the agent-separation layout"
+summary = '''
+A lint holds each repository to the layout harness.layout set up: the ignore lines,
+`mise.agent.toml`, the settings `env`, and Go test placement. Until the linked note's question on
+second mise profiles is settled, the lint allows a tool's `.state/` beside `.agent/state/`, and
+claude-plugins' `mise.ci.toml` and ai-hosting's `mise.bench.toml`.
+'''
+repos = ["claude-plugins"]
+context = ["standards-lab/context/agent-layout.md"]

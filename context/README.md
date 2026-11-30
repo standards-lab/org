@@ -104,5 +104,6 @@ Beyond the roadmap's goal tree, the ecosystem grows toward:
 - `cli-applications.md` — the CLI application type: why it leaves cobra, where the cobra-era tools
   differ, and the role interfaces across the stack.
 - `waves.md` — the plan to the capstone.
+- `agent-layout.md` — the agent-separation layout's open question and defects.
 - `middleware.md` — v1.middleware's remaining adoptions: CORS's fired trigger and its
   findings, and what real client IP and compression wait for.
