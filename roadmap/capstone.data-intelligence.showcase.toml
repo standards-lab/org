@@ -47,6 +47,7 @@ from ~/tau/diagrams/ingredients, laid out as ~/presentations/open-inference-stac
 rehearsed run. It starts once `demo-load` has run and presents what exists then, waiting on no
 Mikoshi task beyond `demo-load`'s.
 '''
+context = ["capstone-data-intelligence/context/presentation.md"]
 
 [tasks.bunrei-notes]
 name = "Notes from Bunrei"
