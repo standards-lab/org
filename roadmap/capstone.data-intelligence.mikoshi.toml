@@ -35,6 +35,7 @@ order = [
   "web-regions",
   "scroll-regions",
   "search-client",
+  "bunrei-dev",
   "rules-client",
   "relay-race",
   "event-relay",
@@ -274,6 +275,20 @@ inference, docproc stage, and upload to the source bytes, from the events' causa
 client walks a citation's or a search match's lineage to the source bytes, as a
 `web/src/components` element shaped to graduate.
 '''
+
+[tasks.bunrei-dev]
+name = "Bunrei in Mikoshi's dev stack"
+summary = '''
+Waits on: `.showcase` `bunrei-image`. Bunrei joins Mikoshi's dev stack from
+`ghcr.io/jaimestill/capstone-bunrei`, pinned by the `FROM` of `compose/bunrei/Dockerfile`, on
+Mikoshi's NATS (4228), SeaweedFS (bucket `bunrei`), and PostgreSQL (database and role `bunrei` by
+an init script, Mikoshi keeping `app`; existing volumes take one `db:reset`), with a bulk Torii key
+issued to consumer `mikoshi` in Mikoshi's fnox under its own name, published on 127.0.0.1:8082.
+`config.local.json` turns ingest on: `bunrei.base_url` `http://127.0.0.1:8082/api`,
+`bunrei.nats.url` 4228.
+'''
+repos = ["capstone-mikoshi"]
+proof = "After `db:up`, an item created on a `mise run serve` Mikoshi ends its ingest `completed`."
 
 [tasks.rules-client]
 name = "The tool-rules dialog in the client"
