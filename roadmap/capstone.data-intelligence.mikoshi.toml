@@ -379,15 +379,17 @@ repos = ["capstone-mikoshi"]
 proof = "In the browser tier, a search shows only the selected context's matches under a facet, and a file uploaded from the header's Upload dialog lands in the context it targets."
 
 [tasks.relay-race]
-name = "The sub-agent relay race"
+name = "The sub-agent races"
 summary = '''
 A relay queued to a running sub-agent before its first model call reads its input joins that
 call; the race behind the flaky
 `TestChat_AMessageToARunningSubAgentReachesItsNextModelCallAndOneToAFinishedSubAgentIsRedirected`
-is fixed so a relay always reaches the sub-agent's next model call.
+is fixed so a relay always reaches the sub-agent's next model call. `sdk/agent`'s `Loop.Run`
+returns `context.Canceled` whenever its context ends while background tasks wait, so
+`TestCancellingTheRunCancelsEveryTask`, which got nil on main's CI at `7655a71`, never flakes.
 '''
 repos = ["capstone-mikoshi"]
-proof = "The integration test passes in 20 consecutive runs."
+proof = "The relay integration test and `TestCancellingTheRunCancelsEveryTask` each pass in 20 consecutive runs."
 
 [tasks.chat-usage]
 name = "Context usage in the chat"
