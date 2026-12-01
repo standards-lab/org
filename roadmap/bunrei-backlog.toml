@@ -8,7 +8,8 @@ atomic multi-event appends (JetStream batch publish); a Postgres
 `SKIP LOCKED` provider of go-messaging's work-queue contract; go-messaging's nats `Read` outliving
 its context during ordered-consumer re-creation; consuming `bunrei.work.dead.parked`; honoring the
 gateway's `RetryAfter`; go-core's `processtest.Process` exposing Kill or a PID, and a reactor group
-as one lifecycle participant; go-core's lifecycle doubling error prefixes; publishing Bunrei's image.
+as one lifecycle participant; go-core's lifecycle doubling error prefixes; an arm64 build of
+Bunrei's published image.
 '''
 repos = ["capstone-bunrei", "docinfer", "go-messaging", "go-core", "capstone-mikoshi"]
 root = "capstone-bunrei"

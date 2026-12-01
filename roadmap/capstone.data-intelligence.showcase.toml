@@ -3,11 +3,11 @@ summary = '''
 The acceptance run over docs-corpus v0.2.0 measured against its baseline, and the live
 presentation that walks the signal flow layer by layer and argues for elemental architecture.
 '''
-repos = ["capstone-data-intelligence"]
+repos = ["capstone-data-intelligence", "capstone-bunrei"]
 root = "capstone-data-intelligence"
 remote = "https://github.com/JaimeStill/capstone-data-intelligence.git"
 path = "~/capstones/capstone-data-intelligence"
-order = ["bunrei-notes", "event-sequence-notes", "bunrei-service", "demo-load", "presentation", "mikoshi-service", "acceptance"]
+order = ["bunrei-notes", "event-sequence-notes", "bunrei-service", "bunrei-image", "demo-load", "presentation", "mikoshi-service", "acceptance"]
 context = ["standards-lab/context/data-intelligence.md", "standards-lab/docs/data-intelligence.md"]
 
 [tasks.bunrei-service]
@@ -22,12 +22,25 @@ default stack or under a compose profile.
 '''
 proof = "With the stack up, Bunrei reports ready, and an item a host-run Mikoshi creates ends its ingest `completed`."
 
+[tasks.bunrei-image]
+name = "Bunrei's published image"
+summary = '''
+capstone-bunrei's one release workflow routes `image/v*` tags to an amd64 image at
+`ghcr.io/jaimestill/capstone-bunrei` (`<version>`, `<major>.<minor>`, `latest`), public, with
+`image/CHANGELOG.md`; `client/v*` releases as before. The root's Bunrei builds from
+`compose/bunrei/Dockerfile`, its `FROM` pinning the tag and carrying the HEALTHCHECK, replacing the
+git context. The root's two PostgreSQL servers fold into one `postgres` (5439) with databases and
+roles `bunrei` and `mikoshi`. At ship, the Mikoshi agent gets `.mikoshi` `bunrei-dev`'s details.
+'''
+repos = ["capstone-bunrei", "capstone-data-intelligence"]
+proof = "After `stack:reset` and `stack:bunrei`, Bunrei reports ready from the pulled `image/v0.1.0` image, and `ingest:live` through a host-run Mikoshi ends `completed`."
+
 [tasks.demo-load]
 name = "The demo dataset in Mikoshi"
 summary = '''
 Loads the demo dataset's items, authored records, and references into the context tree that
 `.foundation` `demo-dataset` builds (the root's `dataset` note), with ingest on: Mikoshi on the
-host, its `bunrei.base_url` at `bunrei-service`'s Bunrei. The load skips the live files (Ghost
+host, its `bunrei.base_url` at `bunrei-image`'s Bunrei. The load skips the live files (Ghost
 Tape No. 10 and OPORD v2), which the presenter adds in the client; it uploads through a draft-16
 Go command on go-web-sdk's `upload.Client` (rejected: draft-16 in bash and curl); and `tree reset`
 also deletes the items that match the definition's entries. Reviews the share, tour, and
@@ -38,7 +51,7 @@ authored lists.
 name = "Mikoshi in the compose stack"
 summary = '''
 Waits on: `.mikoshi` `image`, for Mikoshi's image. Mikoshi joins the root's compose stack beside
-`bunrei-service`'s Bunrei, against its NATS, `postgres-mikoshi`, and SeaweedFS, with its Torii key,
+`bunrei-image`'s Bunrei, against its NATS, the shared `postgres`'s `mikoshi` database, and SeaweedFS, with its Torii key,
 so `acceptance` runs the whole stack in compose. Mikoshi sits behind a TLS ingress that speaks
 HTTP/2 to the browser, with no buffering of `text/event-stream` and an idle timeout above 15 s.
 '''
