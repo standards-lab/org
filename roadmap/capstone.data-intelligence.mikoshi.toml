@@ -4,9 +4,9 @@ Mikoshi, the knowledge service people work in: a hierarchy of data contexts over
 and analyses, with hybrid search, a chat whose tools see only the selected context, standing
 analyses, lineage, and a live view of every signal crossing the architecture. Its web pieces sit
 behind a `web/` boundary shaped to graduate. Builds the resumable upload, the SSE codec and
-writer, and go-ai's reading through the codec in the libraries.
+writer, go-ai's reading through the codec, and the web stack's scroll regions in the libraries.
 '''
-repos = ["capstone-mikoshi", "capstone-data-intelligence", "web-app-sdk", "go-core", "go-web-sdk", "go-ai", "go-messaging", "sqlate", "ai-hosting"]
+repos = ["capstone-mikoshi", "capstone-data-intelligence", "web-app-sdk", "go-core", "go-web-sdk", "go-ai", "go-messaging", "sqlate", "ai-hosting", "web-components", "web-foundation", "webappgen"]
 root = "capstone-mikoshi"
 remote = "https://github.com/JaimeStill/capstone-mikoshi.git"
 path = "~/capstones/capstone-mikoshi"
@@ -32,9 +32,15 @@ order = [
   "client-design",
   "items-client",
   "chat-client",
+  "web-regions",
+  "scroll-regions",
+  "search-client",
   "rules-client",
+  "relay-race",
   "event-relay",
   "signal-flow",
+  "chat-usage",
+  "narrow-layout",
   "agent-prompt",
   "pgvector-types",
   "space-switch",
@@ -116,14 +122,14 @@ repos = ["go-core"]
 [tasks.context-events]
 name = "Mikoshi's events"
 summary = '''
-go-messaging v0.4.0's outbox, inbox, and relay in Mikoshi, publishing to Mikoshi's own stream on
+go-messaging v0.6.0's (nats/v0.6.0, postgres/v0.5.0) outbox, inbox, and relay with `Setup.Recorder` in Mikoshi, publishing to Mikoshi's own stream on
 the root stack's NATS, with the outbox and inbox retentions run as reclaimers. Each public
 command of contexts (create, rename, move, delete) and of items (a file or record created, an
 item deleted, a reference placed or withdrawn) emits its one event in its transaction, and the
 database admin's reset emits `mikoshi.database.reset` (`messaging.md`, "Which commands emit
 events"; the root's `events` note).
 '''
-repos = ["capstone-mikoshi", "capstone-data-intelligence"]
+repos = ["capstone-mikoshi", "capstone-data-intelligence", "go-messaging"]
 proof = "A context created over HTTP publishes `mikoshi.context.created` on Mikoshi's stream once its transaction commits, and a reset publishes `mikoshi.database.reset`."
 
 [tasks.sse-codec]
@@ -131,8 +137,7 @@ name = "The SSE codec"
 summary = '''
 go-core's `text/event-stream` codec beside `event`: events read and written to the WHATWG rules
 (type, data, and id; comments and retry parsed), with no HTTP or model concerns, so go-web-sdk
-writes through it and go-ai reads through it. Released as go-core's next minor, which carries its
-unreleased main.
+writes through it and go-ai reads through it. Released as go-core v0.14.0.
 '''
 repos = ["go-core"]
 
@@ -159,8 +164,8 @@ repos = ["go-ai"]
 name = "Hybrid search"
 summary = '''
 tsvector and pgvector rankings fused by reciprocal rank fusion inside a context, narrowed by facet
-filters (item kind, content type, metadata, dates), with no reranker, reading the active
-embedding space; shaped to graduate into `retrieval`. Adds Mikoshi's `fnox.toml` and issues its
+filters (item kind, content type, source kind, dates), with no reranker, reading the active
+embedding space by its active marker; shaped to graduate into `retrieval`. Adds Mikoshi's `fnox.toml` and issues its
 interactive Torii key with `hosting key issue`.
 '''
 
@@ -178,7 +183,7 @@ streams as SSE ending in `done` or `error`, with citations, and each model call 
 [tasks.analyses]
 name = "Analyses as items"
 summary = '''
-The `analysis` item type, by a migration widening `item`'s type check; its provenance (context,
+The `analysis` item type, by a migration widening `item`'s type check; its origin (context,
 prompt or schema, served model, cited occurrences); saving a chat answer as an analysis; and the
 extraction tool, a structured model call saved as an analysis.
 '''
@@ -188,7 +193,7 @@ name = "Analyses bound to another context"
 summary = '''
 The approval primitive and the tool permission policy (allow, deny, or ask per tool and argument,
 with pre-authorized and denied target contexts) in `sdk/`, and an analysis the model proposes,
-bound to another context, that runs only on the person's approval, its provenance naming both
+bound to another context, that runs only on the person's approval, its origin naming both
 boundaries and the approver.
 '''
 
@@ -234,19 +239,21 @@ repos = ["sqlate"]
 [tasks.ingest]
 name = "Committing Bunrei's batches"
 summary = '''
-Waits on: `.foundation` `events`, `.bunrei` `api`'s `client/v0.1.0`, and `.bunrei` `event-stream`.
+Waits on: `.foundation` `events`, `.bunrei` `api`'s `client/v0.4.0`, and `.bunrei` `event-stream`.
 Submitting items to Bunrei and committing each result batch in one transaction with its outbox
 events, de-duplicated through the inbox and checked against the manifest, into the registered
 embedding space. It follows each submitted job's subject through Bunrei's `client` module. Its committed-batch event's subject is an id the chat's history scope resolves,
 such as the item's.
 '''
+repos = ["capstone-mikoshi", "capstone-data-intelligence"]
 
 [tasks.space-switch]
 name = "Switching embedding spaces"
 summary = '''
-Waits on: `pgvector-types`. A space's status and the active marker, a re-embed by resubmitting
-the items through Bunrei while the active space serves, rollback, and the per-space type
-migration (the root's `chunks` and `athena` notes).
+Waits on: `pgvector-types`. A space's status, a re-embed by resubmitting the items through Bunrei
+while the active space serves, rollback, and the per-space type migration (the root's `chunks`
+and `athena` notes); it settles which chunker search reads, since a re-chunk leaves both. A small
+space may scan sequentially, so the index proof runs at depth 10.
 '''
 
 [tasks.standing-analyses]
@@ -254,7 +261,8 @@ name = "Standing analyses"
 summary = '''
 Analyses that rerun when a context's events say it changed, query contexts checked against each
 new item, and the result saved as a new version of the analysis item. An item event's subject is
-an item id, so a change lies in the subtree by `context-history`'s covered-item rule. The client's
+an item id, so a change lies in the subtree by `context-history`'s covered-item rule, and a
+content event's SHA-256 resolves through the covered items'. The client's
 item view shows an analysis's versions.
 '''
 
@@ -282,7 +290,7 @@ proof = "In the browser tier, a rule added from the dialog decides the next chat
 [tasks.event-relay]
 name = "The event relay"
 summary = '''
-Waits on: `.bunrei` `event-stream`. Mikoshi's SSE relay to the browser through `sse-writer`,
+Mikoshi's SSE relay to the browser through `sse-writer`,
 stateless per replica: its own JetStream stream, and the job subjects of the jobs Mikoshi
 submitted, read from Bunrei's job stream, so the live views see Bunrei's stages while the browser
 reaches only Mikoshi; its cursor the streams' sequences. A stream the root's `stack:reset`
@@ -317,18 +325,91 @@ repos = ["capstone-mikoshi"]
 proof = "In the browser tier against a running Mikoshi, the dataset's live steps and two live uploads succeed, an upload resumes after a reload, and an analysis shows its provenance."
 
 [tasks.chat-client]
-name = "Search and chat in the client"
+name = "Chat in the client"
 summary = '''
-The retrieval views on `client-design`'s layout: hybrid search inside the selected context with its
-facet filters, through `sl-search-results`; the chat through `sl-chat-thread` and `sl-composer`,
-read from `context-chat`'s SSE stream with web-app-sdk's `Client.stream`, its tool calls and each
-sub-agent's tagged events shown, its citations linked to items, a message sent with
-`interrupt` or `to` a sub-agent, Escape cancelling it, and `interaction_required` and the
-session's `pending` decided with "always allow"; and saving an answer as an analysis. The
-citations and facet filters are `web/src/components` elements shaped to graduate.
+The chat on `client-design`'s layout through `sl-chat-thread` and `sl-composer`, read from
+`context-chat`'s SSE stream with web-app-sdk's `Client.stream`: tool calls, each sub-agent's tagged
+events and its result, a child's transcript, citations linked to items, a message sent with
+`interrupt` or `to` a sub-agent, Escape cancelling, decisions with "always allow", page notices,
+answers saved from the Answers dialog or by the agent's `save_analysis`, and the flush side pane
+on `t` (`c` freed). Released web-components v0.3.0.
+'''
+repos = ["capstone-mikoshi", "web-components"]
+proof = "In the browser tier, a streamed answer cites items in the selected context."
+
+[tasks.web-regions]
+name = "Scroll regions in the web stack"
+summary = '''
+web-foundation v0.5.0 holds `page-app` to the viewport, `main` its scroll region, `page-prose`
+keeping the document's scroll; adds a fixed-rows view class around scroll regions; lays out every
+dialog as header, scrolling body, and fixed action row, opening on its first editing or
+choosing control by `autofocus`, else its heading. web-components v0.4.0 (peer `^0.5.0`) gives
+`sl-pagination`, `sl-document-list`, and `sl-search-results` inner scroll regions, fixes
+`sl-document-list`'s pagination overflow and `sl-composer`'s unwrapped row at 320px, and adds a
+dialog-focus test and a comment-width lint. webappgen's starter takes both; its dev loop drops
+`vite build --watch`. Writes web-elemental's `scroll-regions` page; web-icons moves by its currency.
+'''
+repos = ["web-foundation", "web-components", "webappgen"]
+proof = "In web-foundation's and web-components' browser tiers, a `page-app` page never scrolls, a long dialog body scrolls between its fixed header and action row, and a long `sl-search-results` scrolls inside its own region."
+
+[tasks.scroll-regions]
+name = "Scroll regions in the client"
+summary = '''
+Mikoshi's client on `web-regions`' releases: content that scrolls sits in its own region so the
+tools beside it stay in view, and the page never scrolls, at 320px included; each view's fixed
+rows sit around its regions; all eight dialogs take the header, scrolling body, and fixed action
+row, each opening on its first editing or choosing control by `autofocus`, else its heading; a
+layout test per view at 320px and 1280px and a dialog-focus test; a comment-width lint; the dev
+loop drops `vite build --watch`; STANDARDS.md gains a Design section and pointers to the
+web-elemental pages.
 '''
 repos = ["capstone-mikoshi"]
-proof = "In the browser tier, a search shows only the selected context's matches under a facet, and a streamed answer cites items in that context."
+proof = "In the browser tier, at 1280px and at 320px, the page never scrolls, a long list scrolls inside its region with its toolbar in view, and each dialog opens on the control its kind names."
+
+[tasks.search-client]
+name = "Search in the client"
+summary = '''
+Search as a `role="search"` field in the header between the title and the actions, bound to `/`,
+the tab row left Context and Chat; results at `/contexts/{context}/search`, `q` and the facets in
+the URL query, scoped to the context's subtree, one `sl-search-results` match per hit and item;
+facets written in `sl-filter-editor`, extended with a time type and per-field operators and
+values; a global Upload dialog in the header targets the selected context, else the root,
+changeable in the dialog.
+'''
+repos = ["capstone-mikoshi"]
+proof = "In the browser tier, a search shows only the selected context's matches under a facet, and a file uploaded from the header's Upload dialog lands in the context it targets."
+
+[tasks.relay-race]
+name = "The sub-agent relay race"
+summary = '''
+A relay queued to a running sub-agent before its first model call reads its input joins that
+call; the race behind the flaky
+`TestChat_AMessageToARunningSubAgentReachesItsNextModelCallAndOneToAFinishedSubAgentIsRedirected`
+is fixed so a relay always reaches the sub-agent's next model call.
+'''
+repos = ["capstone-mikoshi"]
+proof = "The integration test passes in 20 consecutive runs."
+
+[tasks.chat-usage]
+name = "Context usage in the chat"
+summary = '''
+Each committed turn's token usage stored with the turn and sent in the session read and its
+stream, and the session's context usage against the served model's `max_model_len`, read through
+go-ai's `Models`, shown in the status bar's end slot.
+'''
+repos = ["capstone-mikoshi"]
+proof = "In the browser tier, a streamed answer updates the status bar's usage against the model's context length, and a reload shows the same figure."
+
+[tasks.narrow-layout]
+name = "The narrow layout"
+summary = '''
+The client at narrow widths as one workspace with a mobile app's feel: one view at a time, the
+side pane and each view's tools consolidated in one place, every view and dialog usable at 320px
+(WCAG Reflow's floor) with nothing scrolling sideways; writes the `review-widths` web-elemental
+page (320px and 1280px) and adds the narrow-width half to `focused-workspaces`.
+'''
+repos = ["capstone-mikoshi"]
+proof = "In the browser tier at 320px, every view and dialog works with nothing scrolling sideways, and a view's tools open from one place."
 
 [tasks.admin-overlay]
 name = "The admin overlay"
@@ -346,11 +427,11 @@ proof = "From the overlay, activating a prompt override changes the next chat an
 [tasks.signal-flow]
 name = "The live views"
 summary = '''
-Waits on: `.bunrei` `event-stream`. Every view that reads `event-relay`'s stream, on
+Every view that reads `event-relay`'s stream, on
 `client-design`'s layout: the signal-flow view, each event crossing its layer live (upload, blob,
 Bunrei job, docproc, docinfer, go-ai, Torii, result batches, pgvector commit, browser), with the
 per-layer latency waterfall and queue and retry pressure; an item's stage timeline in its item
-view through `sl-stage-timeline` (evidence 7); and a context's activity in its context view. It
+view through `sl-stage-timeline` (evidence 7); and a context's activity log, its design settled here, in its context view. It
 measures the relay's latency for evidence 15.
 '''
 proof = "During a demo-dataset run, an upload's stages advance live in its item view, the waterfall shows each layer's latency, and a killed Bunrei replica shows as retry pressure."
