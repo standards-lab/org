@@ -1,0 +1,9 @@
+name = "Bash cases back in marathon's gated eval suite"
+summary = '''
+Return `lint-references-nested-package` from claude-plugins' `plugins/marathon/evals-bash/` to the
+gated suite once `claude plugin eval` lets a run's Bash write its working directory and run git.
+Under Claude Code 2.1.333 neither works: Bash can't write the run's cwd or `$TMPDIR`, and eval
+maps git to a null device by design, reproduced with a bare one-case plugin. From
+marathon-nested-references (claude-plugins #111).
+'''
+repos = ["claude-plugins"]

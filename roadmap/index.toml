@@ -3,11 +3,10 @@
 active = [
   "capstone.data-intelligence.mikoshi",
   "capstone.data-intelligence.showcase",
-  "marathon-nested-references",
+  "sites.training.foundation",
 ]
 
 planned = [
-  "sites.training.foundation",
   "sites.status-reports",
   "v1.client.reference",
   "experiment.ocr.spike-scanned-documents",
@@ -68,4 +67,5 @@ backlog = [
   "harness-layout-backlog",
   "default-accent",
   "ci-economy",
+  "eval-bash-cases",
 ]
