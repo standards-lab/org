@@ -65,4 +65,5 @@ backlog = [
   "fixed-sleep-waits",
   "layout-lint",
   "harness-layout-backlog",
+  "default-accent",
 ]

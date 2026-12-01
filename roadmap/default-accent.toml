@@ -1,0 +1,7 @@
+name = "Cyan as web-foundation's default accent"
+summary = '''
+At capstone.data-intelligence's end, web-foundation's default accent becomes each palette's cyan
+if it reads well in Mikoshi, where it is set as `--color-accent`. From
+capstone.data-intelligence.mikoshi (plan, 2026-12-01).
+'''
+repos = ["web-foundation"]
