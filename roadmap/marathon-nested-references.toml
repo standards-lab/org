@@ -1,0 +1,23 @@
+name = "Nested-package references and marathon v0.26.0"
+summary = '''
+marathon's lint-references resolves a reference comment in a nested package, such as a web client
+under `web/` citing `../../docs/chat.md`, against the enclosing repository's `docs/` instead of
+skipping it, and reports one that doesn't resolve. The chat-client retro's design rules move into
+a reference read only for a task that changes a client's interface, and the Unreleased changes
+ship as marathon v0.26.0. From capstone.data-intelligence.mikoshi's chat-client retro (#109).
+'''
+repos = ["claude-plugins"]
+root = "claude-plugins"
+order = ["nested-references"]
+
+[tasks.nested-references]
+name = "lint-references in nested packages, and v0.26.0"
+summary = '''
+First, the round-1 view sketch and the overflow-capture review (#109) move out of
+`plan-round.md`, `briefs.md`, `build.md`, and the planner profile into one interface reference
+the skill reads only when a task changes a client's interface; the core files keep one
+conditional pointer. Then lint-references resolves nested-package references, with its tests,
+so the `lint-references-nested-package` eval passes. Last, marathon v0.26.0 releases through
+the release gate.
+'''
+proof = "The `lint-references-nested-package` eval passes, lint-references reports no skipped reference in capstone-mikoshi's `web/`, and no core playbook or profile states a design rule outside the interface reference."
