@@ -8,3 +8,4 @@ non-toolchain change, skips, and no optional workflow holds a tag. Today one web
 runs its check four times. From capstone.data-intelligence.mikoshi's web-regions retro.
 '''
 repos = ["ai-hosting", "blobfs", "claude-plugins", "docinfer", "docproc", "go-ai", "go-cli-sdk", "go-cli-sdk-template", "go-core", "go-database", "go-messaging", "go-observability", "go-storage", "go-web-sdk", "go-web-sdk-template", "go-web-service", "sqlate", "webappgen", "web-app-sdk", "web-components", "web-foundation", "web-icons", "web-tooling", "capstone-bunrei", "capstone-mikoshi"]
+context = ["standards-lab/context/ci-economy.md"]
