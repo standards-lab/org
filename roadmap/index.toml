@@ -3,6 +3,7 @@
 active = [
   "capstone.data-intelligence.mikoshi",
   "capstone.data-intelligence.showcase",
+  "marathon-nested-references",
 ]
 
 planned = [
