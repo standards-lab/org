@@ -67,4 +67,5 @@ backlog = [
   "layout-lint",
   "harness-layout-backlog",
   "default-accent",
+  "ci-economy",
 ]

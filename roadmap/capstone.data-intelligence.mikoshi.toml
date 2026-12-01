@@ -341,13 +341,12 @@ proof = "In the browser tier, a streamed answer cites items in the selected cont
 name = "Scroll regions in the web stack"
 summary = '''
 web-foundation v0.5.0 holds `page-app` to the viewport, `main` its scroll region, `page-prose`
-keeping the document's scroll; adds a fixed-rows view class around scroll regions; lays out every
-dialog as header, scrolling body, and fixed action row, opening on its first editing or
-choosing control by `autofocus`, else its heading. web-components v0.4.0 (peer `^0.5.0`) gives
-`sl-pagination`, `sl-document-list`, and `sl-search-results` inner scroll regions, fixes
-`sl-document-list`'s pagination overflow and `sl-composer`'s unwrapped row at 320px, and adds a
-dialog-focus test and a comment-width lint. webappgen's starter takes both; its dev loop drops
-`vite build --watch`. Writes web-elemental's `scroll-regions` page; web-icons moves by its currency.
+keeping the document's scroll; adds `.fixed-rows` around `.scroll-frame` regions; lays out a
+dialog as header, scrolling body, and fixed action row. web-components v0.4.0 (peer `^0.5.0`) gives
+`sl-pagination`, `sl-document-list`, and `sl-search-results` inner scroll regions, `sl-drawer`
+`initial-focus`, a dialog-focus test, and a comment-width step; nothing overflows at 390px, text
+100%. webappgen v0.4.0's starter takes both; its dev loop is air building the client before each
+`go build`. A retro writes web-elemental's `scroll-regions` page; web-icons moves by its currency.
 '''
 repos = ["web-foundation", "web-components", "webappgen"]
 proof = "In web-foundation's and web-components' browser tiers, a `page-app` page never scrolls, a long dialog body scrolls between its fixed header and action row, and a long `sl-search-results` scrolls inside its own region."
@@ -356,15 +355,15 @@ proof = "In web-foundation's and web-components' browser tiers, a `page-app` pag
 name = "Scroll regions in the client"
 summary = '''
 Mikoshi's client on `web-regions`' releases: content that scrolls sits in its own region so the
-tools beside it stay in view, and the page never scrolls, at 320px included; each view's fixed
-rows sit around its regions; all eight dialogs take the header, scrolling body, and fixed action
-row, each opening on its first editing or choosing control by `autofocus`, else its heading; a
-layout test per view at 320px and 1280px and a dialog-focus test; a comment-width lint; the dev
-loop drops `vite build --watch`; STANDARDS.md gains a Design section and pointers to the
-web-elemental pages.
+tools beside it stay in view, and the page never scrolls, at 390px (text 100%) included; each view's
+`.fixed-rows` sit around its regions; all eight dialogs take the header, scrolling body, and fixed
+action row, each opening on its first editing or choosing control by `autofocus`, else its
+heading; a layout test per view at 390px and 1280px and a dialog-focus test; web-components'
+comment-width step, copied; the dev loop is air building the client; STANDARDS.md gains a Design
+section and pointers to the web-elemental pages.
 '''
 repos = ["capstone-mikoshi"]
-proof = "In the browser tier, at 1280px and at 320px, the page never scrolls, a long list scrolls inside its region with its toolbar in view, and each dialog opens on the control its kind names."
+proof = "In the browser tier, at 1280px and at 390px, the page never scrolls, a long list scrolls inside its region with its toolbar in view, and each dialog opens on the control its kind names."
 
 [tasks.search-client]
 name = "Search in the client"
@@ -404,12 +403,12 @@ proof = "In the browser tier, a streamed answer updates the status bar's usage a
 name = "The narrow layout"
 summary = '''
 The client at narrow widths as one workspace with a mobile app's feel: one view at a time, the
-side pane and each view's tools consolidated in one place, every view and dialog usable at 320px
-(WCAG Reflow's floor) with nothing scrolling sideways; writes the `review-widths` web-elemental
-page (320px and 1280px) and adds the narrow-width half to `focused-workspaces`.
+side pane and each view's tools consolidated in one place, every view and dialog usable at 390px
+(text 100%) with nothing scrolling sideways; a retro after it writes the `review-widths`
+web-elemental page (390px and 1280px) and the narrow-width half of `focused-workspaces`.
 '''
 repos = ["capstone-mikoshi"]
-proof = "In the browser tier at 320px, every view and dialog works with nothing scrolling sideways, and a view's tools open from one place."
+proof = "In the browser tier at 390px, every view and dialog works with nothing scrolling sideways, and a view's tools open from one place."
 
 [tasks.admin-overlay]
 name = "The admin overlay"
