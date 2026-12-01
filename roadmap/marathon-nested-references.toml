@@ -8,7 +8,7 @@ ship as marathon v0.26.0. From capstone.data-intelligence.mikoshi's chat-client 
 '''
 repos = ["claude-plugins"]
 root = "claude-plugins"
-order = ["nested-references"]
+order = ["nested-references", "release-procedure"]
 
 [tasks.nested-references]
 name = "lint-references in nested packages, and v0.26.0"
@@ -21,3 +21,13 @@ so the `lint-references-nested-package` eval passes. Last, marathon v0.26.0 rele
 the release gate.
 '''
 proof = "The `lint-references-nested-package` eval passes, lint-references reports no skipped reference in capstone-mikoshi's `web/`, and no core playbook or profile states a design rule outside the interface reference."
+
+[tasks.release-procedure]
+name = "Releases follow the repository's own procedure"
+summary = '''
+`mechanics/releasing.md` tags "on the merge commit", but web-foundation and web-components tag a
+pack commit whose one parent is main's merge commit, by the procedure their README and
+`docs/release.md` give. SHIP follows a repository's documented release procedure where it has
+one, and releasing.md says where SHIP finds it. From capstone.data-intelligence.mikoshi's
+web-regions retro.
+'''

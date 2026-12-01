@@ -1,0 +1,10 @@
+name = "CI and releases run only for what changed"
+summary = '''
+Every CI job and release step runs only when what it checks has changed. A pull request's check on
+its merge ref is the gate; the push to main, `[remote] ci`, and the release workflow reuse that
+result rather than re-running the same tree; a job whose inputs a change leaves untouched, such
+as the Go and client checks on a context-only or record-only change, or webappgen's macOS run on a
+non-toolchain change, skips, and no optional workflow holds a tag. Today one web library release
+runs its check four times. From capstone.data-intelligence.mikoshi's web-regions retro.
+'''
+repos = ["ai-hosting", "blobfs", "claude-plugins", "docinfer", "docproc", "go-ai", "go-cli-sdk", "go-cli-sdk-template", "go-core", "go-database", "go-messaging", "go-observability", "go-storage", "go-web-sdk", "go-web-sdk-template", "go-web-service", "sqlate", "webappgen", "web-app-sdk", "web-components", "web-foundation", "web-icons", "web-tooling", "capstone-bunrei", "capstone-mikoshi"]
