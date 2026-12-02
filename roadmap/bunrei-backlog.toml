@@ -2,8 +2,9 @@ name = "Bunrei's backlog"
 summary = '''
 Left from capstone.data-intelligence.bunrei: picture metadata
 beyond EXIF (IPTC, maker notes); Skype conversation records
-(`MediaMailConversation`) as metadata text; docinfer's transcription cache key omitting go-ai's
-default instruction; docinfer cache retention; a Mikoshi prompt-tuning view of Bunrei's overrides;
+(`MediaMailConversation`) as metadata text; docinfer's vision prompt sent before the image, which
+Gemma 4's card puts first; docinfer cache retention; a Mikoshi prompt-tuning view of Bunrei's
+overrides;
 atomic multi-event appends (JetStream batch publish); a Postgres
 `SKIP LOCKED` provider of go-messaging's work-queue contract; go-messaging's nats `Read` outliving
 its context during ordered-consumer re-creation; consuming `bunrei.work.dead.parked`; honoring the
