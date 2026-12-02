@@ -58,7 +58,7 @@ workspace.
 
 **capstone-data-intelligence** is the integration root: the goal record, the compose stack
 (NATS with JetStream, a PostgreSQL with pgvector per service, and SeaweedFS), against Torii on
-gb10-2, which Bunrei joins in `.showcase` `bunrei-service` and Mikoshi in `mikoshi-service`, and
+gb10-2, which Bunrei joins in `.showcase` `bunrei-service` and Mikoshi in `mikoshi-image`, and
 the acceptance run over docs-corpus v0.2.0 (299 files), measured against
 [its baseline](https://github.com/standards-lab/docs-corpus/blob/main/docs/baseline.md): docproc's
 run took 123.5 s, docinfer's 8,330.5 s (2.3 h), and docinfer's cached rerun 1.4 s.
