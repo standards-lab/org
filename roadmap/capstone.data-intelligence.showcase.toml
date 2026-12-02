@@ -3,11 +3,11 @@ summary = '''
 The acceptance run over docs-corpus v0.2.0 measured against its baseline, and the live
 presentation that walks the signal flow layer by layer and argues for elemental architecture.
 '''
-repos = ["capstone-data-intelligence", "capstone-bunrei", "capstone-mikoshi"]
+repos = ["capstone-data-intelligence", "capstone-bunrei", "docproc", "go-web-sdk", "go-ai", "docinfer"]
 root = "capstone-data-intelligence"
 remote = "https://github.com/JaimeStill/capstone-data-intelligence.git"
 path = "~/capstones/capstone-data-intelligence"
-order = ["bunrei-notes", "event-sequence-notes", "bunrei-service", "bunrei-image", "mikoshi-image", "demo-load", "presentation", "mikoshi-service", "acceptance"]
+order = ["bunrei-notes", "event-sequence-notes", "bunrei-service", "bunrei-image", "mikoshi-image", "demo-load", "ingest-fixes", "presentation", "mikoshi-service", "acceptance"]
 context = ["standards-lab/context/data-intelligence.md", "standards-lab/docs/data-intelligence.md"]
 
 [tasks.bunrei-service]
@@ -81,6 +81,19 @@ scenario scripted: a second Bunrei replica joins the stack, and a replica killed
 through redelivery, the cache, the checkpoint, and the manifest check, as `presentation`
 rehearses it.
 '''
+
+[tasks.ingest-fixes]
+name = "Fixes from the demo load"
+summary = '''
+Fixes three findings of `demo-load` in the libraries. go-ai's chat-mode transcription sends its
+instruction before the audio, as Gemma 4's model card orders them, so a window with no speech no
+longer echoes the instruction, and docinfer re-keys its transcripts, keying go-ai's default
+instruction. docproc's `route.MediaType` replaces the root's media-type table. go-web-sdk's upload
+handler records a creation without a Content-Type as `application/octet-stream`. Bunrei releases
+`image/v0.1.1` on them, and the root pins it. Mikoshi adopts them in `.mikoshi` `upload-types`.
+'''
+repos = ["docproc", "go-web-sdk", "go-ai", "docinfer", "capstone-bunrei", "capstone-data-intelligence"]
+proof = "After `stack:reset` and `stack:mikoshi` on Bunrei `image/v0.1.1`, `dataset:live` passes with every item `completed`, and no transcript chunk holds the transcription instruction."
 
 [tasks.presentation]
 name = "The presentation"

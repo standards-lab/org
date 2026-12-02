@@ -39,6 +39,7 @@ order = [
   "rules-client",
   "relay-race",
   "event-relay",
+  "upload-types",
   "signal-flow",
   "chat-usage",
   "narrow-layout",
@@ -311,6 +312,18 @@ reaches only Mikoshi; its cursor the streams' sequences. A stream the root's `st
 recreates is detected rather than resumed partway in, a gap spike-html-apps left to the capstone;
 the chat's history cursors go stale with it.
 '''
+
+[tasks.upload-types]
+name = "Uploads the browser gives no type"
+summary = '''
+Waits on: `.showcase` `ingest-fixes`' releases, go-web-sdk v0.21.0, docproc v0.13.0, and Bunrei
+`image/v0.1.1`. Mikoshi takes go-web-sdk v0.21.0, whose upload handler records a creation without
+a Content-Type as `application/octet-stream`, and its upload completion refines such an item's
+`media_type` with docproc's `route.MediaType`, so a file the browser gives no type, such as a
+`.one`, `.msg`, or `.heic`, uploads with its type. The dev stack's Bunrei pins `image/v0.1.1`.
+'''
+repos = ["capstone-mikoshi"]
+proof = "In the browser tier, a file the browser gives no type uploads, and its item's `media_type` is the type docproc's `route.MediaType` gives it."
 
 [tasks.client-design]
 name = "The client's design"
