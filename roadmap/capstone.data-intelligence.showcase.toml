@@ -3,11 +3,11 @@ summary = '''
 The acceptance run over docs-corpus v0.2.0 measured against its baseline, and the live
 presentation that walks the signal flow layer by layer and argues for elemental architecture.
 '''
-repos = ["capstone-data-intelligence", "capstone-bunrei"]
+repos = ["capstone-data-intelligence", "capstone-bunrei", "capstone-mikoshi"]
 root = "capstone-data-intelligence"
 remote = "https://github.com/JaimeStill/capstone-data-intelligence.git"
 path = "~/capstones/capstone-data-intelligence"
-order = ["bunrei-notes", "event-sequence-notes", "bunrei-service", "bunrei-image", "demo-load", "presentation", "mikoshi-service", "acceptance"]
+order = ["bunrei-notes", "event-sequence-notes", "bunrei-service", "bunrei-image", "mikoshi-image", "demo-load", "presentation", "mikoshi-service", "acceptance"]
 context = ["standards-lab/context/data-intelligence.md", "standards-lab/docs/data-intelligence.md"]
 
 [tasks.bunrei-service]
@@ -35,25 +35,41 @@ roles `bunrei` and `mikoshi`. At ship, the Mikoshi agent gets `.mikoshi` `bunrei
 repos = ["capstone-bunrei", "capstone-data-intelligence"]
 proof = "After `stack:reset` and `stack:bunrei`, Bunrei reports ready from the pulled `image/v0.1.0` image, and `ingest:live` through a host-run Mikoshi ends `completed`."
 
+[tasks.mikoshi-image]
+name = "Mikoshi's published image"
+summary = '''
+capstone-mikoshi gets a self-contained Dockerfile (a node stage builds the embedded web client,
+`debian:13.8-slim` runtime, uid 10001, a build-context allowlist) under its currency, an `image`
+tier in CI, and a release workflow routing `image/v*` tags to an amd64 image at
+`ghcr.io/jaimestill/capstone-mikoshi` (`<version>`, `<major>.<minor>`, `latest`), public, with
+`image/CHANGELOG.md`. The root's Mikoshi builds from `compose/mikoshi/Dockerfile`, its `FROM`
+pinning the tag and its `ENV` carrying the stack's settings, under a `mikoshi` profile that
+`stack:mikoshi` starts with Bunrei, on 127.0.0.1:8080, with the root's bulk key. Replaces
+`.mikoshi` `image`. Later image releases are planned by the `.showcase` task that needs them.
+'''
+repos = ["capstone-mikoshi", "capstone-data-intelligence"]
+proof = "After `stack:reset` and `stack:mikoshi`, Mikoshi reports ready from the pulled `image/v0.1.0` image and serves its web client on 127.0.0.1:8080; `ingest:live` ends `completed` and `dataset:live` passes, with no Mikoshi run on the host."
+
 [tasks.demo-load]
 name = "The demo dataset in Mikoshi"
 summary = '''
-Loads the demo dataset's items, authored records, and references into the context tree that
-`.foundation` `demo-dataset` builds (the root's `dataset` note), with ingest on: Mikoshi on the
-host, its `bunrei.base_url` at `bunrei-image`'s Bunrei. The load skips the live files (Ghost
-Tape No. 10 and OPORD v2), which the presenter adds in the client; it uploads through a draft-16
-Go command on go-web-sdk's `upload.Client` (rejected: draft-16 in bash and curl); and `tree reset`
-also deletes the items that match the definition's entries. Reviews the share, tour, and
-authored lists.
+Loads the demo dataset's items, authored records (`<id>.json`), and references into the context
+tree that `.foundation` `demo-dataset` builds, through the root stack's Mikoshi (`stack:mikoshi`)
+with ingest on. `tree load` loads them, skipping the live files; `tree reset` also deletes the
+matching items; both match by type, name, and sha256. Files upload one per run through a draft-16
+Go command at the root (`cmd/`, `flag`) on go-web-sdk's `upload.Client` (rejected: bash and curl;
+go-cli-sdk). `dataset:live` waits for every item's ingest; a last slice reviews the share, tour,
+and authored lists. The goal record's Decisions hold the rest.
 '''
+proof = "`dataset:live` passes with ingest on, every loaded item `completed`."
 
 [tasks.mikoshi-service]
-name = "Mikoshi in the compose stack"
+name = "Mikoshi's ingress"
 summary = '''
-Waits on: `.mikoshi` `image`, for Mikoshi's image. Mikoshi joins the root's compose stack beside
-`bunrei-image`'s Bunrei, against its NATS, the shared `postgres`'s `mikoshi` database, and SeaweedFS, with its Torii key,
-so `acceptance` runs the whole stack in compose. Mikoshi sits behind a TLS ingress that speaks
-HTTP/2 to the browser, with no buffering of `text/event-stream` and an idle timeout above 15 s.
+Mikoshi, which `mikoshi-image` runs in the root's compose stack, sits behind a TLS ingress that
+speaks HTTP/2 to the browser, with no buffering of `text/event-stream` and an idle timeout above
+15 s, and presents an interactive-class Torii key for search and chat, so `acceptance` keeps chat
+responsive during a run.
 '''
 
 [tasks.acceptance]

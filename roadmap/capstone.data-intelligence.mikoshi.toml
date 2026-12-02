@@ -48,7 +48,6 @@ order = [
   "standing-analyses",
   "lineage",
   "admin-overlay",
-  "image",
   "foundation-notes",
 ]
 context = ["standards-lab/context/data-intelligence.md", "standards-lab/docs/data-intelligence.md"]
@@ -451,13 +450,6 @@ view through `sl-stage-timeline` (evidence 7); and a context's activity log, its
 measures the relay's latency for evidence 15.
 '''
 proof = "During a demo-dataset run, an upload's stages advance live in its item view, the waterfall shows each layer's latency, and a killed Bunrei replica shows as retry pressure."
-
-[tasks.image]
-name = "Mikoshi's service image"
-summary = '''
-Mikoshi's service image with its web client embedded, built from its own Dockerfile under its
-own currency, so the root's compose stack can run Mikoshi in `.showcase` `mikoshi-service`.
-'''
 
 [tasks.foundation-notes]
 name = "Notes from .foundation"
