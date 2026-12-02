@@ -1,13 +1,14 @@
 name = "The capstone's acceptance and presentation"
 summary = '''
-The acceptance run over docs-corpus v0.2.0 measured against its baseline, and the live
-presentation that walks the signal flow layer by layer and argues for elemental architecture.
+The acceptance run over docs-corpus v0.2.0 measured against its baseline, and the presentation
+and its live demonstrations, which argue for elemental architecture as the foundation of an agentic
+software factory.
 '''
-repos = ["capstone-data-intelligence", "capstone-bunrei", "docproc", "go-web-sdk", "go-ai", "docinfer"]
+repos = ["capstone-data-intelligence"]
 root = "capstone-data-intelligence"
 remote = "https://github.com/JaimeStill/capstone-data-intelligence.git"
 path = "~/capstones/capstone-data-intelligence"
-order = ["bunrei-notes", "event-sequence-notes", "bunrei-service", "bunrei-image", "mikoshi-image", "demo-load", "ingest-fixes", "presentation", "mikoshi-service", "acceptance"]
+order = ["bunrei-notes", "event-sequence-notes", "bunrei-service", "bunrei-image", "mikoshi-image", "demo-load", "ingest-fixes", "presentation", "mikoshi-service", "demonstrations", "acceptance"]
 context = ["standards-lab/context/data-intelligence.md", "standards-lab/docs/data-intelligence.md"]
 
 [tasks.bunrei-service]
@@ -44,11 +45,11 @@ tier in CI, and a release workflow routing `image/v*` tags to an amd64 image at
 `ghcr.io/jaimestill/capstone-mikoshi` (`<version>`, `<major>.<minor>`, `latest`), public, with
 `image/CHANGELOG.md`. The root's Mikoshi builds from `compose/mikoshi/Dockerfile`, its `FROM`
 pinning the tag and its `ENV` carrying the stack's settings, under a `mikoshi` profile that
-`stack:mikoshi` starts with Bunrei, on 127.0.0.1:8080, with the root's bulk key. Replaces
+`stack:mikoshi` starts with Bunrei (on 3000), on 127.0.0.1:5000, with the root's bulk key. Replaces
 `.mikoshi` `image`. Later image releases are planned by the `.showcase` task that needs them.
 '''
 repos = ["capstone-mikoshi", "capstone-data-intelligence"]
-proof = "After `stack:reset` and `stack:mikoshi`, Mikoshi reports ready from the pulled `image/v0.1.0` image and serves its web client on 127.0.0.1:8080; `ingest:live` ends `completed` and `dataset:live` passes, with no Mikoshi run on the host."
+proof = "After `stack:reset` and `stack:mikoshi`, Mikoshi reports ready from the pulled `image/v0.1.0` image and serves its web client on 127.0.0.1:5000; `ingest:live` ends `completed` and `dataset:live` passes, with no Mikoshi run on the host."
 
 [tasks.demo-load]
 name = "The demo dataset in Mikoshi"
@@ -98,13 +99,29 @@ proof = "After `stack:reset` and `stack:mikoshi` on Bunrei `image/v0.1.1`, `data
 [tasks.presentation]
 name = "The presentation"
 summary = '''
-A presenterm deck in `presentation/` directing a live run through Mikoshi: the signal flow layer
-by layer, the merits of an elemental architecture, and each layer's expansion points, live sources
-(srt, rtmp, http, udp read as they arrive) among the future capabilities. Diagrams
-from ~/tau/diagrams/ingredients, laid out as ~/presentations/open-inference-stack. Accepted by a
-rehearsed run. It starts once `demo-load` has run and presents what exists then, waiting on no
-Mikoshi task beyond `demo-load`'s.
+A presenterm deck in `presentation/` for a 30–40 minute leadership talk, framed as a tech demo: the
+capstone and Mikoshi illustrate the argument, not products. Sections: Orientation, Elemental
+Architecture (a tour of the capstone's layers), Agentic Software Factory (how the standards,
+spikes, and libraries came together), Monolithic vs Elemental (how Athena and future capabilities
+adopt the approach), a Demonstrations divider that `demonstrations` fills, and a closing. Athena
+appears as patterns only. Typst and Fletcher diagrams on the SV-2 design; facts from
+`presentation/research/`.
 '''
+proof = "Every diagram renders, the deck runs under presenterm, and a timed read-through of its four sections fits in about 25 minutes."
+context = ["capstone-data-intelligence/context/presentation.md"]
+
+[tasks.demonstrations]
+name = "The demonstrations"
+summary = '''
+Waits on: `.mikoshi` `signal-flow` shipped, and the Mikoshi image the architect names for the talk.
+Fills the deck's Demonstrations section: pins that image in the root's stack; designs the chat
+analysis scenarios (the questions chat answers, the context layers each scenario's sub-agents take,
+such as one per `share` branch or `exercise-quiet-harbor` against the records, and the answer each
+should reach; the tree changes only where a scenario needs it); scripts three beats, the Mikoshi
+walk, Torii through a presenterm `+exec` snippet, and the factory's artifacts; and captures each
+beat in rehearsal as a backup slide.
+'''
+proof = "A full timed rehearsal on the pinned image, with every live beat shown, fits in 30–40 minutes."
 context = ["capstone-data-intelligence/context/presentation.md"]
 
 [tasks.bunrei-notes]
