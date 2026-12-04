@@ -276,6 +276,11 @@ Lineage: spike-html-apps 2883d78, its starter app; go-cli-sdk-template a4d314c; 
 c0c8267; herald c697566; and, for its fixtures, go-web-sdk-template 7e5f330 and go-web-service
 31b92a4.
 
+### [capstone-mikoshi](https://github.com/JaimeStill/capstone-mikoshi)
+Mikoshi, capstone.data-intelligence's knowledge service: data contexts over files, records, and
+analyses, hybrid search, and a context-scoped chat. Its `sdk/agent` loop is spike-go-harness's
+starting point, read with its `domain/chat` and `web/`; paused while the spike runs.
+
 ## Experiments — archived spikes
 
 A running spike is a sub-goal of its experiment, `experiment.<topic>.<spike>`, in

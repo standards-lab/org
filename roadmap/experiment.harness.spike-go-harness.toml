@@ -1,16 +1,157 @@
 name = "A native Go harness"
 summary = '''
-Does a native Go harness behind spike-harness-driver's driver interface, with sessions, tool
-calls, skills, and MCP, reach Pi's fidelity on the self-hosted stack? Measured beside Pi with
-spike-harness-driver's conform; reads spike-model-hosting's harness-fit profiles' failed cells and
-reasons (forcing the tool call, reasoning round-trip, no blind resend on a parse 500, image drop)
-as its design input, with Mikoshi's `sdk/` agent loop, sessions, queued messages
-(capstone.data-intelligence.mikoshi, `context-chat`), approval policy (`bound-analyses`), and
-concurrent sub-agents (`subagent-orchestration`).
-Decides whether go-ai carries its own agent loop and what replacing the process-backed drivers
-costs. Its Go layout is settled at its setup.
+What architecture gives an agent harness that embeds in any Go binary, on go-ai as its model
+interface, configured by its host program and constrained by its environment (the tools, MCP
+servers, and skills it reaches)? Built in layers from Mikoshi's `sdk/agent` (capstone-mikoshi
+`5d2e275`): sessions as an append-only entry tree over four stores, durability, compaction,
+tools, skills, MCP, hooks, sub-agents, and artifacts, exercised in a web lab. Decides the harness
+library, `go-harness` or `go-agent` beside go-ai, its name, and its surface; comparison with
+application harnesses is `harness-conformance`'s.
 '''
 repos = ["spike-go-harness"]
 root = "spike-go-harness"
 remote = "https://github.com/JaimeStill/spike-go-harness.git"
 path = "~/experiments/spike-go-harness"
+order = [
+  "design",
+  "foundation",
+  "requests",
+  "sessions",
+  "durability",
+  "lab-shell",
+  "session-blob",
+  "session-postgres",
+  "session-measurement",
+  "hooks",
+  "tools",
+  "artifacts",
+  "compaction",
+  "skills",
+  "background-tasks",
+  "subagents",
+  "mcp",
+  "mcp-extensions",
+  "toolkit",
+  "compaction-measurement",
+  "answer",
+]
+context = ["standards-lab/docs/ai-strategy.md"]
+
+[tasks.design]
+name = "The harness's architecture"
+summary = '''
+With the architect, `docs/architecture.md`, a section per layer of the settled package map, and
+`docs/harness-kinds.md`, the embedded harness (and Pi Durable) against application harnesses
+(Pi, Hermes, Codex, Claude Code). No code.
+'''
+
+[tasks.foundation]
+name = "Mikoshi's loop in the layers"
+summary = '''
+`sdk/agent` copied from capstone-mikoshi `5d2e275` and restructured into `tool`, `policy`,
+`task`, and `agent` under depguard import fences, its tests green.
+'''
+
+[tasks.requests]
+name = "Request controls and failure handling"
+summary = '''
+Forcing the call, reasoning sent back, max output tokens, parallel calls, bounded retry, and a
+parse-error 500 answered with a corrected request, never a blind resend; the Torii key issued;
+also on `frontier` once that alias exists.
+'''
+
+[tasks.sessions]
+name = "Sessions"
+summary = '''
+The append-only entry tree, the store interface (append and read only) and its conformance suite,
+the memory and JSONL stores, resume from a checkpoint, branching, and forking.
+'''
+
+[tasks.durability]
+name = "Durability"
+summary = "Commit before emit, resume after a crash, tools declaring replay safety, and a restart limit."
+
+[tasks.lab-shell]
+name = "The lab's shell"
+summary = '''
+The `lab` service on go-web-sdk with its client by `webappgen inject service-app`, on JSONL
+sessions: the streamed thread, the composer, approvals inline, and a picker over Torii's aliases.
+'''
+
+[tasks.session-blob]
+name = "The blob session store"
+summary = "The `blob` module's store on go-storage, through the suite against its fake and SeaweedFS."
+
+[tasks.session-postgres]
+name = "The PostgreSQL session store"
+summary = "The `postgres` module's store on go-database, through the suite in an integration tier."
+
+[tasks.session-measurement]
+name = "The session stores compared"
+summary = '''
+JSONL, blob, and PostgreSQL measured on append latency, resume cost, crash recovery, concurrency,
+and growth, shown in the lab.
+'''
+
+[tasks.hooks]
+name = "Lifecycle hooks"
+summary = '''
+Observers and interceptors at session start, resume, and end, around model calls, tool calls, and
+compaction, at sub-agent start and end, stop, and error; never past policy.
+'''
+
+[tasks.tools]
+name = "Tool results and images"
+summary = "Content parts, images in and out, and an explicit signal when a model takes no images."
+
+[tasks.artifacts]
+name = "Artifacts"
+summary = "The artifact store, references in tool results, and the artifact event, shown in the lab."
+
+[tasks.compaction]
+name = "Compaction"
+summary = '''
+Token accounting from reported usage and `Tokenize`, layered compaction (old tool outputs cleared,
+then summary checkpoints), pinned entries, and usage per answer and session.
+'''
+
+[tasks.skills]
+name = "Skills"
+summary = "The Agent Skills format from an `fs.FS`, its catalog, and loading on demand."
+
+[tasks.background-tasks]
+name = "Background tasks"
+summary = "Background tasks delivered at the next model call, their limit, and wake."
+
+[tasks.subagents]
+name = "Sub-agents"
+summary = "Definitions, start, relay, stop, and a concurrency limit, lifted from Mikoshi's app code."
+
+[tasks.mcp]
+name = "The MCP module"
+summary = '''
+The `mcp` module on modelcontextprotocol/go-sdk: stdio and streamable HTTP, tools, resources,
+prompts, and elicitation through the policy's ask.
+'''
+
+[tasks.mcp-extensions]
+name = "MCP extensions"
+summary = "Skills over MCP, the extension seam, and Tasks polyfilled by the harness."
+
+[tasks.toolkit]
+name = "The standard toolset"
+summary = "The `toolkit` module's reusable tools, chosen at its plan rounds."
+
+[tasks.compaction-measurement]
+name = "Compaction measured"
+summary = '''
+Long sessions on `agent`, and `frontier` once it exists, whose answers must stay correct across
+repeated compactions, and compaction refined from them.
+'''
+
+[tasks.answer]
+name = "The answer"
+summary = '''
+The library recommendation: `go-harness` or `go-agent` on go-ai, its name and surface, written
+under "The answer".
+'''

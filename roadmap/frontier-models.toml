@@ -1,0 +1,26 @@
+name = "Frontier models behind Torii"
+summary = '''
+A frontier model on the Azure AI Foundry account, reachable through Torii's `frontier` alias, with
+the gateway's overflow intact and the $50 monthly budget kept, so spike-go-harness runs against it
+beside the self-hosted `agent` row.
+'''
+repos = ["ai-hosting"]
+root = "ai-hosting"
+order = ["foundry-account", "torii-frontier"]
+context = ["standards-lab/context/ai-hosting.md"]
+
+[tasks.foundry-account]
+name = "The Foundry account for frontier models"
+summary = '''
+Checks which frontier models the current account deploys, whether a project-based Foundry resource
+is needed, and whether Claude's Marketplace billing is permitted; recreates the account only if
+needed, moving the overflow deployments, the budget, and the fnox entries, then deleting the old.
+'''
+
+[tasks.torii-frontier]
+name = "The frontier alias"
+summary = '''
+Torii on the account's settings, a `frontier` alias for the frontier deployment, and the agent,
+vision, and audio overflow re-verified.
+'''
+proof = "A request to `/frontier/v1` answers from the frontier deployment, and a stopped agent row still overflows to Azure."
