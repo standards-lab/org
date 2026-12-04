@@ -287,21 +287,27 @@ up by `plan experiment.ocr.spike-scanned-documents`.
 
 ## Experiment: spike-go-harness
 
-**Question.** Does a native Go harness behind spike-harness-driver's driver interface, with
-sessions, tool calls, skills, and MCP, reach Pi's fidelity on the self-hosted stack? The spike
-measures it beside Pi with spike-harness-driver's conform, and takes the failed cells of
-spike-model-hosting's harness-fit profiles as its design input.
+**Question.** What architecture gives an agent harness that embeds in any Go binary, on go-ai as
+its model interface, configured by its host program and constrained by its environment: the
+tools, MCP servers, and skills the program and its container let it reach? It is the kind Pi
+Durable is, a library a host opens over its own storage, not an application harness such as Pi,
+Hermes, Codex, or Claude Code, so it is not measured against them; that comparison waits in
+`harness-conformance`. It starts from Mikoshi's `sdk/agent` and builds, a package per layer:
+sessions as an append-only entry tree behind a store interface (memory, JSONL, blob, and
+PostgreSQL, compared), durability, compaction, tools, skills, MCP on modelcontextprotocol/go-sdk
+in a sub-module with an extension seam, lifecycle hooks, sub-agents, and artifacts, each exercised
+in a web lab against Torii's `agent` alias and, once `frontier-models` adds it, `frontier`.
 
-**Decision it changes.** Whether go-ai carries its own agent loop, and what replacing the
-process-backed drivers costs.
+**Decision it changes.** The harness library beside go-ai, `go-harness` or `go-agent`: its name
+and its surface. go-ai stays the stateless model client.
 
-**Open for its setup.** An MCP runner for docproc's `tool` contract: whether a long-running
-service reached over MCP joins the processing layer's exec and container runners, or stays a
-client of its own.
+**Settled at its setup.** MCP connectors belong to Mikoshi, which reaches external sources as its
+chat's tools and resources and ingests them as items (`capstone.data-intelligence.mikoshi`'s
+`connectors`), not to a docproc MCP runner.
 
 **Home.** `~/experiments/spike-go-harness`, remote
 [JaimeStill/spike-go-harness](https://github.com/JaimeStill/spike-go-harness), set up by
-`plan experiment.harness.spike-go-harness` after capstone.data-intelligence.
+`plan experiment.harness.spike-go-harness` with the capstone paused.
 
 ## Experiment: spike-local-models
 

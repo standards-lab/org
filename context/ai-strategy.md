@@ -8,8 +8,8 @@ go-web-service's AI layer demonstrates them. Around the capstone, capstone.data-
 - **v1.ai** builds the client and processing layers before the capstone, in go-ai, docproc, and
   docinfer.
 - **experiment.ocr**, after the capstone: spike-scanned-documents.
-- **experiment.harness**, after the capstone: spike-go-harness and spike-local-models, beside
-  spike-harness-driver's answer. The capstone needs no harness.
+- **experiment.harness**: spike-go-harness now, with the capstone paused, then spike-local-models,
+  beside spike-harness-driver's answer. The capstone needs no harness.
 
 The client and processing layers come first: they feed the team's operational requirements, and
 most service integrations build on them, not on a harness. The team adopts go-ai
@@ -120,8 +120,8 @@ open](../docs/ai-strategy.md#what-docprocs-library-left-open).
   a dedicated OCR model beat it? Decides whether the document stage needs an OCR tier, and the
   vision tier's model, image-token budget, and quantization
   ([detail](../docs/ai-strategy.md#experiment-spike-scanned-documents)).
-- **spike-go-harness** (experiment.harness): does a native Go harness reach Pi's fidelity on the
-  self-hosted stack? Decides whether go-ai carries its own agent loop
+- **spike-go-harness** (experiment.harness): what architecture gives an agent harness embedded in
+  any Go binary, on go-ai? Decides the harness library beside go-ai, `go-harness` or `go-agent`
   ([detail](../docs/ai-strategy.md#experiment-spike-go-harness)).
 - **spike-local-models** (experiment.harness, last): how does a Claude Code session route subagent
   tasks to local models, and for which tasks is the output acceptable? Decides
