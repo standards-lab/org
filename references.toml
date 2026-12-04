@@ -71,6 +71,10 @@ standard = "go-elemental"
 remote = "https://github.com/standards-lab/go-web-service.git"
 standard = "go-elemental"
 
+[repos.capstone-mikoshi]
+remote = "https://github.com/JaimeStill/capstone-mikoshi.git"
+standard = "go-elemental"
+
 [repos.sqlate]
 remote = "https://github.com/standards-lab/sqlate.git"
 
