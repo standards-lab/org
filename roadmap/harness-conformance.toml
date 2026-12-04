@@ -1,0 +1,7 @@
+name = "The Go harness beside application harnesses"
+summary = '''
+Whether to compare the embedded Go harness with application harnesses (Pi, Claude Code, OpenCode)
+through spike-harness-driver's conform; revisited after experiment.harness's intake, only if a
+comparison is needed.
+'''
+repos = []

@@ -50,6 +50,7 @@ order = [
   "lineage",
   "admin-overlay",
   "foundation-notes",
+  "connectors",
 ]
 context = ["standards-lab/context/data-intelligence.md", "standards-lab/docs/data-intelligence.md"]
 
@@ -471,4 +472,12 @@ The goal record takes `.foundation`'s edits: the evidence-15 Decision points at 
 `events` note (Mikoshi's SSE relay), and a Decision for `items`: Mikoshi's blob storage is
 go-storage's `s3` provider against the root stack's SeaweedFS, its bucket created on start. It
 also drops the override-library sharing question: Bunrei's `prompts` chose its own store.
+'''
+
+[tasks.connectors]
+name = "External connectors over MCP"
+summary = '''
+Waits on: experiment.harness's intake. Mikoshi reaches external platforms (Git, SharePoint,
+databases) over MCP through the harness library: as the chat's tools and resources, scoped by its
+context rules, and ingested as items where a source's content should be searchable.
 '''
