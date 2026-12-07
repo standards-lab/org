@@ -3,10 +3,10 @@ summary = '''
 What architecture gives an agent harness that embeds in any Go binary, on go-ai as its model
 interface, configured by its host program and constrained by its environment (the tools, MCP
 servers, and skills it reaches)? Built in layers from Mikoshi's `sdk/agent` (capstone-mikoshi
-`5d2e275`): sessions as an append-only entry tree over four stores, durability, compaction,
-tools, skills, MCP, hooks, sub-agents, and artifacts, exercised in a web lab. Decides the harness
-library, `go-harness` or `go-agent` beside go-ai, its name, and its surface; comparison with
-application harnesses is `harness-conformance`'s.
+`5d2e275`): one store of append-only streams and blobs, with sessions and policy rules on it,
+durability, compaction, tools, skills, MCP, hooks, recursive child agents, and artifacts, exercised
+in a web lab. Decides the harness library, `go-harness` or `go-agent` beside go-ai, its name, and
+its surface; comparison with application harnesses is `harness-conformance`'s.
 '''
 repos = ["spike-go-harness"]
 root = "spike-go-harness"
@@ -19,9 +19,9 @@ order = [
   "sessions",
   "durability",
   "lab-shell",
-  "session-blob",
-  "session-postgres",
-  "session-measurement",
+  "store-blob",
+  "store-postgres",
+  "store-measurement",
   "hooks",
   "tools",
   "artifacts",
@@ -61,10 +61,11 @@ also on `frontier` once that alias exists.
 '''
 
 [tasks.sessions]
-name = "Sessions"
+name = "The store and sessions"
 summary = '''
-The append-only entry tree, the store interface (append and read only) and its conformance suite,
-the memory and JSONL stores, resume from a checkpoint, branching, and forking.
+The `store` (append-only streams and blobs, versioned records), its conformance suite, and its
+memory and JSONL backends; sessions on it as an entry tree, with resume, branching, forking, and
+child sessions; and policy rules moved onto it.
 '''
 
 [tasks.durability]
@@ -78,18 +79,21 @@ The `lab` service on go-web-sdk with its client by `webappgen inject service-app
 sessions: the streamed thread, the composer, approvals inline, and a picker over Torii's aliases.
 '''
 
-[tasks.session-blob]
-name = "The blob session store"
-summary = "The `blob` module's store on go-storage, through the suite against its fake and SeaweedFS."
+[tasks.store-blob]
+name = "The blob store backend"
+summary = "The `blob` module's blobs on go-storage, through the suite against its fake and SeaweedFS."
 
-[tasks.session-postgres]
-name = "The PostgreSQL session store"
-summary = "The `postgres` module's store on go-database, through the suite in an integration tier."
-
-[tasks.session-measurement]
-name = "The session stores compared"
+[tasks.store-postgres]
+name = "The PostgreSQL store backend"
 summary = '''
-JSONL, blob, and PostgreSQL measured on append latency, resume cost, crash recovery, concurrency,
+The `postgres` module's streams on go-database, with its own migration set, through the suite in
+an integration tier.
+'''
+
+[tasks.store-measurement]
+name = "The stream backends compared"
+summary = '''
+JSONL and PostgreSQL streams measured on append latency, resume cost, crash recovery, concurrency,
 and growth, shown in the lab.
 '''
 
@@ -124,8 +128,11 @@ name = "Background tasks"
 summary = "Background tasks delivered at the next model call, their limit, and wake."
 
 [tasks.subagents]
-name = "Sub-agents"
-summary = "Definitions, start, relay, stop, and a concurrency limit, lifted from Mikoshi's app code."
+name = "Child agents"
+summary = '''
+Child agents in the recursive `agent`: definitions, start, relay, stop, a running limit, and a
+paused child's approvals through its parent, lifted from Mikoshi's app code.
+'''
 
 [tasks.mcp]
 name = "The MCP module"

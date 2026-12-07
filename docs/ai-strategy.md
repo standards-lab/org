@@ -293,10 +293,11 @@ tools, MCP servers, and skills the program and its container let it reach? It is
 Durable is, a library a host opens over its own storage, not an application harness such as Pi,
 Hermes, Codex, or Claude Code, so it is not measured against them; that comparison waits in
 `harness-conformance`. It starts from Mikoshi's `sdk/agent` and builds, a package per layer:
-sessions as an append-only entry tree behind a store interface (memory, JSONL, blob, and
-PostgreSQL, compared), durability, compaction, tools, skills, MCP on modelcontextprotocol/go-sdk
-in a sub-module with an extension seam, lifecycle hooks, sub-agents, and artifacts, each exercised
-in a web lab against Torii's `agent` alias and, once `frontier-models` adds it, `frontier`.
+one store of append-only streams and blobs (memory, JSONL, blob, and PostgreSQL backends, the JSONL
+and PostgreSQL streams compared), with sessions and policy rules on it, durability, compaction,
+tools, skills, MCP on modelcontextprotocol/go-sdk in a sub-module with an extension seam, lifecycle
+hooks, recursive child agents, and artifacts, each exercised in a web lab against Torii's `agent`
+alias and, once `frontier-models` adds it, `frontier`.
 
 **Decision it changes.** The harness library beside go-ai, `go-harness` or `go-agent`: its name
 and its surface. go-ai stays the stateless model client.
