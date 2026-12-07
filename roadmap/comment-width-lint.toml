@@ -1,0 +1,7 @@
+name = "One shared comment-width lint"
+summary = '''
+web-components' comment-width step, `scripts/check/comments.sh`, which capstone-mikoshi copies, moves
+into one pinned lint beside lint-context and lint-references in claude-plugins, so the rule has one
+home.
+'''
+repos = ["claude-plugins", "web-components", "capstone-mikoshi"]
