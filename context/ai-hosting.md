@@ -63,33 +63,31 @@ output, ITL) matched, while its finished-page count read 3–4% under, past gb10
 
 ## The gateway
 
-Torii (agentgateway v1.7.0) fronts the rows from one compose stack on gb10-2, with Postgres
-holding only the request log. Each alias has its own base URL, `/<alias>/v1`. Torii issues the
-consumers' keys (401 for a missing, unknown, or revoked key), routes only the eight serving paths,
-gives each key a priority and a request-rate bucket, and holds embedding to 78 requests a second
-with one global bucket (429, `Retry-After: 1`). Past a row's concurrency cap vLLM queues; past its
-queue limit (running plus waiting) the row answers 503 and the gateway evicts it. Priority orders
-only the waiting queue.
+Torii, an agentgateway deployment, fronts the rows from one compose stack on gb10-2. Each alias
+has its own base URL, `/<alias>/v1`. A fifth alias, `frontier`, has no row: it is gpt-5.2 on
+Azure, for Chat Completions and Responses alone. Torii issues the consumers' keys (401 without a
+valid one), each listing the aliases it may use (403 for any other), and routes only the eight
+serving paths to a row. Each key has a priority and a request-rate bucket, and embedding is held
+to 78 requests a second (ai-hosting's `docs/gateway.md#limits-and-priority`).
 
-Cloud spend is held in Azure, by each deployment's capacity (agent 133, vision 41, and audio 30,
-its quota) and a $50 monthly Cost Management budget alert.
+Cloud spend is held in Azure, by each deployment's capacity (agent 133, vision 41, audio 30, and
+`frontier` 3,000). Monthly budgets, $50 in all and $20 for `frontier`, only alert. The only cap is
+Azure's spending limit: once the $50 credit is spent, `frontier` and the overflow stop that month.
 
 ## Overflow to Azure AI Foundry
 
 When a row is down or refuses, the gateway sends its alias's requests to an Azure AI Foundry
 deployment, marks the reply `x-gateway-overflow: azure`, and returns to the row once it is back.
-Nothing overflows under IL6. The gateway rewrites each request for its deployment, dropping or
-renaming the fields the deployment refuses, and sets vision's `reasoning_effort` to `minimal`, so
-a client addresses an alias without knowing which backend answers (ai-hosting's
-`docs/gateway.md#overflow`). Three aliases overflow:
+Nothing overflows under IL6. The gateway rewrites each request for its deployment, so a chat
+client needn't know which backend answers (`docs/gateway.md#overflow`). Three aliases overflow:
 
 - **agent** to `gpt-oss-120b`, processed within the data zone;
-- **vision** to `gpt-5-mini`, processed globally; and
-- **audio** to `gpt-audio-mini` on Chat Completions, processed globally. It has two known
-  refusals: a text-only chat, and audio inside a Responses request, which the gateway refuses.
+- **vision** to `gpt-5-mini`, processed globally; Messages and Responses get 400
+  (`vision-overflow-formats`); and
+- **audio** to `gpt-audio-mini` on Chat Completions, processed globally. It refuses a text-only
+  chat, and the gateway refuses audio inside a Responses request.
 
-Embedding has no cloud fallback, since a cloud model's vectors are in another space;
-`text-embedding-3-small` is deleted.
+Embedding has no cloud fallback, since a cloud model's vectors are in another space.
 
 ## Set A's embedding model
 

@@ -51,6 +51,7 @@ backlog = [
   "docproc-backlog",
   "comment-width-lint",
   "frontier-model-swap",
+  "vision-overflow-formats",
   "color-profiles-extension",
   "octicons-bump",
   "web-client-backlog",
