@@ -1,12 +1,34 @@
-name = "Frontier models behind Torii"
+name = "Frontier models and the keys behind Torii"
 summary = '''
-A frontier model on the Azure AI Foundry account, reachable through Torii's `frontier` alias, with
-the gateway's overflow intact and the $50 monthly budget kept, so spike-go-harness runs against it
-beside the self-hosted `agent` row.
+Torii reaches a frontier model on the Azure AI Foundry account through its `frontier` alias, for the
+keys that list it, with the gateway's overflow intact, so spike-go-harness runs against it beside
+the self-hosted `agent` row. `fnox-locksmith`, a standalone tool over fnox, then catalogues, lints,
+re-keys, and rotates the secrets, and moves them to post-quantum age keys.
 '''
-repos = ["ai-hosting"]
+repos = [
+  "ai-hosting",
+  "fnox-locksmith",
+  "go-ai",
+  "docinfer",
+  "capstone-bunrei",
+  "capstone-mikoshi",
+  "capstone-data-intelligence",
+  "architecture",
+]
 root = "ai-hosting"
-order = ["foundry-account", "torii-frontier"]
+order = [
+  "foundry-account",
+  "torii-frontier",
+  "secrets-manifest",
+  "secrets-rekey",
+  "secrets-adoption",
+  "post-quantum-rekey",
+]
+criteria = [
+  "`frontier` answers the Torii keys that list it and refuses the rest.",
+  "`fnox-locksmith` catalogues, lints, re-keys, and rotates every fnox config registered in a manifest.",
+  "No registered config has an X25519 recipient, and no credential exposed before the re-key still works.",
+]
 context = ["standards-lab/context/ai-hosting.md"]
 
 [tasks.foundry-account]
@@ -20,7 +42,61 @@ needed, moving the overflow deployments, the budget, and the fnox entries, then 
 [tasks.torii-frontier]
 name = "The frontier alias"
 summary = '''
-Torii on the account's settings, a `frontier` alias for the frontier deployment, and the agent,
-vision, and audio overflow re-verified.
+agentgateway v1.8.1 first, then a `frontier` alias for gpt-5.2, with each Torii key listing the
+aliases it may use. `hosting key issue` takes the alias list and the variable name it writes. The
+agent, vision, and audio overflow is re-verified.
 '''
-proof = "A request to `/frontier/v1` answers from the frontier deployment, and a stopped agent row still overflows to Azure."
+repos = ["ai-hosting"]
+proof = "A request to `/frontier/v1` answers from gpt-5.2, a key that doesn't list `frontier` is refused, and a stopped agent row still overflows to Azure."
+
+[tasks.secrets-manifest]
+name = "fnox-locksmith: manifests and lint"
+summary = '''
+The first release: manifests of age keys and the fnox configs encrypted to them, fnox pass-through,
+drift, and the lint.
+'''
+repos = ["fnox-locksmith"]
+proof = "A secret set through the tool appears in its manifest, one set with plain fnox is reported as drift, and the lint fails on a plaintext value."
+
+[tasks.secrets-rekey]
+name = "fnox-locksmith: re-keying and rotation"
+summary = '''
+Re-encrypts every config in a manifest to new recipients, rotates secrets through approved commands,
+and generates a passphrase-encrypted backup identity in the terminal, on today's key type.
+'''
+repos = ["fnox-locksmith"]
+proof = "Scratch configs re-keyed to a new identity decrypt with it and not the old one, and a rotated secret's new value reaches every config that uses it."
+
+[tasks.secrets-adoption]
+name = "fnox-locksmith in every repository"
+summary = '''
+Existing keys catalogued by hand, the six lint copies replaced by the tool's, fnox held at 1.51.0,
+`hosting key issue` writing through the tool, and the development-secrets principle updated.
+'''
+repos = [
+  "ai-hosting",
+  "go-ai",
+  "docinfer",
+  "capstone-bunrei",
+  "capstone-mikoshi",
+  "capstone-data-intelligence",
+  "architecture",
+]
+proof = "The manifest reports no drift, each repository's check runs the tool's lint, and no lint copy remains."
+
+[tasks.post-quantum-rekey]
+name = "The post-quantum re-key and rotation"
+summary = '''
+Once fnox 1.52.0 is released: new identities and backup, every registered config re-encrypted, the
+Foundry key and every Torii key rotated, the fnox holds removed, and the old backup destroyed.
+'''
+repos = [
+  "ai-hosting",
+  "go-ai",
+  "docinfer",
+  "capstone-bunrei",
+  "capstone-mikoshi",
+  "capstone-data-intelligence",
+  "architecture",
+]
+proof = "No X25519 recipient remains, the old credentials are refused, and every Torii alias answers, with agent, vision, and audio each overflowing once."

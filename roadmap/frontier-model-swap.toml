@@ -1,0 +1,6 @@
+name = "A newer frontier model"
+summary = '''
+Torii's `frontier` alias moves from gpt-5.2 to gpt-5.4 or later once the subscription's quota allows,
+before gpt-5.2 retires on 2027-06-08.
+'''
+repos = ["ai-hosting"]
