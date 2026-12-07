@@ -71,7 +71,8 @@ proof = "Scratch configs re-keyed to a new identity decrypt with it and not the 
 name = "fnox-locksmith in every repository"
 summary = '''
 Existing keys catalogued by hand, the six lint copies replaced by the tool's, fnox held at 1.51.0,
-`hosting key issue` writing through the tool, and the development-secrets principle updated.
+`hosting key issue` writing through the tool, and the development-secrets principle updated. In
+ai-hosting, `HOLDS` moves to `mise.toml`, and STANDARDS.md says a held pin's reason lives there.
 '''
 repos = [
   "ai-hosting",

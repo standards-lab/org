@@ -1,0 +1,7 @@
+name = "Vision's overflow in every format"
+summary = '''
+Messages and Responses requests to Torii's `vision` alias overflow to Azure as chat does, instead of
+getting 400: the Azure rewrite drops `max_tokens` and sets `reasoning_effort` whatever the format.
+'''
+repos = ["ai-hosting"]
+context = ["ai-hosting/docs/findings/gateway.md"]
