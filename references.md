@@ -166,6 +166,12 @@ variants are never switches inside it; a variant is a separate focused reference
 composition patterns are proven before they promote outward into the SDKs, the libraries, and
 the template. Versionless until its 1.0.
 
+### [fnox-locksmith](https://github.com/standards-lab/fnox-locksmith)
+The manager of the age keys behind fnox configs: manifests of a set of keys and every config
+encrypted to them, fnox pass-through, a lint, re-keying, and rotation. A standalone tool for any fnox
+user, adjacent to the `go-elemental` standard as sqlate is. Its lint will replace the copies of
+`lint-secrets` and `secrets.sh`. The base module and the command module are tagged independently.
+
 ### [sqlate](https://github.com/standards-lab/sqlate)
 The SQL templating library: authored `.sql` files made dynamic and composable, with the
 PostgreSQL dialect as the `postgres` sub-module, pgvector's SQL layer as the `postgres/pgvector`

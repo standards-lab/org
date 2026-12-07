@@ -75,6 +75,9 @@ standard = "go-elemental"
 remote = "https://github.com/JaimeStill/capstone-mikoshi.git"
 standard = "go-elemental"
 
+[repos.fnox-locksmith]
+remote = "https://github.com/standards-lab/fnox-locksmith.git"
+
 [repos.sqlate]
 remote = "https://github.com/standards-lab/sqlate.git"
 
