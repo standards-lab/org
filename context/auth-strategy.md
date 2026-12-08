@@ -3,7 +3,8 @@
 The reference architecture's auth strategy, the counterpart of the Go Elemental [DSL-driven
 services](https://github.com/standards-lab/architecture/blob/main/standards/go-elemental/principles/dsl-driven-services.md)
 principle. go-auth is planned (`v1.auth`): a domain built after it builds to this contract
-directly, and one built ahead of it adopts the contract in a sweep task of its own. The [auth
+directly, and one built ahead of it adopts the contract in a sweep task of its own. experiment.auth
+tests the strategy first, and its intake settles what `v1.auth` takes from the answers. The [auth
 strategy page](../docs/auth-strategy.md) holds the build's design detail and the full case against
 each alternative; each consuming service's domain-architecture page (go-web-service's
 `docs/domain-architecture.md`) states how its domains
@@ -141,3 +142,5 @@ across services on the `(issuer, subject claim)` pair.
   mechanisms that can disagree.
 - **`ltree` or a materialized text path** for lineage: native tier on the hottest predicate, or a
   prefix known only at runtime, so the subtree test scans.
+
+## Answers · experiment.auth
