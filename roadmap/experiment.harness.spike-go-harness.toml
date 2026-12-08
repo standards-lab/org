@@ -18,7 +18,9 @@ order = [
   "requests",
   "sessions",
   "durability",
+  "toolkit",
   "lab-shell",
+  "lab-sessions",
   "store-blob",
   "store-postgres",
   "store-measurement",
@@ -31,7 +33,7 @@ order = [
   "subagents",
   "mcp",
   "mcp-extensions",
-  "toolkit",
+  "toolkit-measurement",
   "compaction-measurement",
   "answer",
 ]
@@ -72,12 +74,25 @@ child sessions; and policy rules moved onto it.
 name = "Durability"
 summary = "Commit before emit, resume after a crash, tools declaring replay safety, and a restart limit."
 
+[tasks.toolkit]
+name = "The standard toolset"
+summary = '''
+Real tools under one `Permissions` value: file tools in Go, and a command tool the Linux kernel
+confines, with reads open except in restricted places and writes only in the session's space and the
+host's. Agent space is `~/agent/<program>/<session>`. Calls named by entry in `agent`, and two gaps in
+`session` filled.
+'''
+
 [tasks.lab-shell]
 name = "The lab's shell"
 summary = '''
-The `lab` service on go-web-sdk with its client by `webappgen inject service-app`, on JSONL
-sessions: the streamed thread, the composer, approvals inline, and a picker over Torii's aliases.
+The `lab` service on go-web-sdk and its client, by `webappgen new service-app`, on JSONL sessions:
+the streamed thread, the composer, approvals inline, and a picker over Torii's aliases.
 '''
+
+[tasks.lab-sessions]
+name = "The lab's session controls"
+summary = "Branching, forking, and deleting sessions in the lab, and listing and revoking \"always\" rules."
 
 [tasks.store-blob]
 name = "The blob store backend"
@@ -106,7 +121,10 @@ compaction, at sub-agent start and end, stop, and error; never past policy.
 
 [tasks.tools]
 name = "Tool results and images"
-summary = "Content parts, images in and out, and an explicit signal when a model takes no images."
+summary = '''
+Content parts, images in and out, an image viewer in the toolkit, and an explicit signal when a model
+takes no images.
+'''
 
 [tasks.artifacts]
 name = "Artifacts"
@@ -145,9 +163,9 @@ prompts, and elicitation through the policy's ask.
 name = "MCP extensions"
 summary = "Skills over MCP, the extension seam, and Tasks polyfilled by the harness."
 
-[tasks.toolkit]
-name = "The standard toolset"
-summary = "The `toolkit` module's reusable tools, chosen at its plan rounds."
+[tasks.toolkit-measurement]
+name = "The toolkit measured"
+summary = "The command tool alone against the full toolkit, on `agent` and `frontier`."
 
 [tasks.compaction-measurement]
 name = "Compaction measured"
