@@ -9,7 +9,14 @@ domain adopts the auth contract (`standards-lab/context/auth-strategy.md`) in a 
 own once go-auth lands. The domain design lives in the linked note.
 '''
 repos = []
-order = ["people", "inventory", "devices", "evaluation"]
+order = [
+  "people",
+  "inventory",
+  "devices",
+  "organization-image-active",
+  "web-service-port-settings",
+  "evaluation",
+]
 context = ["go-web-service/context/data-layer.md"]
 
 [tasks.people]
@@ -29,6 +36,21 @@ name = "Devices domain"
 summary = "The branch domain — composition over inheritance."
 repos = ["go-web-service"]
 context = ["go-web-service/context/data-layer.md"]
+
+[tasks.organization-image-active]
+name = "Drop organization_image.active"
+summary = "`organization_image.active` is now always true; drop the column."
+repos = ["go-web-service"]
+
+[tasks.web-service-port-settings]
+name = "go-web-service's settings follow its container ports"
+summary = '''
+go-web-service's application settings follow `POSTGRES_PORT` and `AZURITE_BLOB_PORT`, as
+sqlate's `SQLATE_DSN` and blobfs's `BLOBFS_DSN` and `BLOBFS_STORAGE_ENDPOINT` do. Its
+`docs/configuration.md` documents that moving a port splits the two until `APP_DATABASE_PORT` or `APP_STORAGE_ENDPOINT`
+follows.
+'''
+repos = ["go-web-service"]
 
 [tasks.evaluation]
 name = "Evaluation and close"

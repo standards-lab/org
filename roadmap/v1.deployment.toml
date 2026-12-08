@@ -2,6 +2,10 @@ name = "Deployment"
 summary = '''
 Deployment infrastructure in its own repository, separate from the service source; its targets
 are settled in its own planning session once the service is worth deploying. The Dockerfiles'
-base images join each repository's currency command.
+base images join each repository's currency command. Once the container layer is concrete, it
+revisits the architecture's layers beyond the app class: the runtime layer an app's binary runs in
+(bare metal, a container, or a browser running a Go wasm build, `standards-lab/context/sites.md`,
+"Live Go demos"), and the application-layer hierarchies beyond it, told apart by the external
+services they connect to.
 '''
 repos = []

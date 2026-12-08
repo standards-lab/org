@@ -120,8 +120,9 @@ both ways, never redirected to a presigned URL, a bearer credential the service 
   availability.
 - **Extracting organization and its grants into a service**: held; §3's schema keeps it additive.
 - **The administration control plane**: until a second deployed service exists to administer.
-- **A cross-unit search or reporting view**: until the product asks; §7 names the mechanism, and
-  `staged-query-aggregation` holds a live-orchestrated alternative.
+- **A cross-unit search or reporting view**: until the product asks; §7 names the mechanism. The
+  live alternative, an orchestration layer composing staged hops into one response, waits for §7 to
+  be built and for production experience with it.
 
 **Grant writes and identity-link writes emit events**, a commitment on whichever goal builds those
 writes, through go-messaging's outbox. They answer "what can this person do anywhere" by
