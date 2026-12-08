@@ -1,0 +1,33 @@
+name = "ai-hosting's backlog"
+summary = '''
+Fixes to Torii and the model store. `frontier-model-swap` has a deadline: gpt-5.2 retires on
+2027-06-08.
+'''
+repos = ["ai-hosting"]
+order = ["frontier-model-swap", "vision-overflow-formats", "model-pull-footprint"]
+
+[tasks.frontier-model-swap]
+name = "A newer frontier model"
+summary = '''
+Torii's `frontier` alias moves from gpt-5.2 to gpt-5.4 or later once the subscription's quota allows,
+before gpt-5.2 retires on 2027-06-08.
+'''
+repos = ["ai-hosting"]
+
+[tasks.vision-overflow-formats]
+name = "Vision's overflow in every format"
+summary = '''
+Messages and Responses requests to Torii's `vision` alias overflow to Azure as chat does, instead of
+getting 400: the Azure rewrite drops `max_tokens` and sets `reasoning_effort` whatever the format.
+'''
+repos = ["ai-hosting"]
+context = ["ai-hosting/docs/findings/gateway.md"]
+
+[tasks.model-pull-footprint]
+name = "Model pulls that store only the served weights"
+summary = '''
+`hosting model pull` downloads a model's whole repository: e5's is 9.5 GB with its ONNX and other
+exports. A pull stores only the weights the row serves, per architecture's
+`principles/minimal-footprint.md`.
+'''
+repos = ["ai-hosting"]

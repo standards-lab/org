@@ -10,10 +10,32 @@ embedded messages, OneNote section decryption, an authored notebook, and pdftote
 `-remove-hyphens` once stable distros carry poppler 26.05. Capstone findings are addressed as found
 (plan, 2026-11-20).
 '''
-repos = ["docproc"]
+repos = ["docproc", "docinfer", "docs-corpus"]
 root = "docproc"
+order = ["corpus-measurement-reruns", "corpus-olmocr-provenance"]
 context = [
   "standards-lab/context/data-intelligence.md",
   "docproc/tools/mail/README.md",
   "docproc/docs/acceptance.md",
 ]
+
+[tasks.corpus-measurement-reruns]
+name = "Acceptance measurements rerun over docs-corpus"
+summary = '''
+Reruns the targeted acceptance sections that corpus.docs's baseline leaves dated to the retired
+`~/docs` pool, docproc's "Word error rate", "PDF pages in shared gs processes", "Peak memory", and
+"The office-and-mail ~/docs run", and docinfer's "Transcription", over docs-corpus's measurement
+inputs, peak memory without `archive/mixed-bundle.tar.zst`, which its measurement doesn't list,
+citing the docs-corpus tag in each. Writes docinfer's "Video interpretation" acceptance section,
+which runs the `video-interpretation` measurement over DVIDS 882019 and judges the run against its
+interpretation key.
+'''
+repos = ["docproc", "docinfer"]
+
+[tasks.corpus-olmocr-provenance]
+name = "olmOCR-bench's third-party documents reviewed"
+summary = '''
+The third-party documents inside olmOCR-bench, read today under the dataset's ODC-BY license, are
+reviewed against docs-corpus's STANDARDS.md reading rule.
+'''
+repos = ["docs-corpus"]

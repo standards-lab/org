@@ -1,0 +1,28 @@
+name = "After v1.0"
+summary = "Directions for after the reference architecture reaches v1.0, none of which v1.0 needs."
+repos = []
+order = ["dotnet-mirror", "sql-meta-language", "api-versioning"]
+
+[tasks.dotnet-mirror]
+name = "The .NET mirror"
+summary = "The reference architecture mirrored in .NET. Post-1.0 candidate."
+
+[tasks.sql-meta-language]
+name = "The SQL meta language"
+summary = '''
+A provider-agnostic SQL meta language. Its first phase exists: the sqlate grammar —
+declarations, parameters and expansion, includes, namespaced patterns, tiers, overlays — is
+language independent, and sqlate is its first host. What remains is schema typing (types
+from the migration set rather than declared) and portability by construction (compiled to
+a dialect rather than declared by tier); the concept is reframed in the docs pass. Not a
+v1 dependency.
+'''
+
+[tasks.api-versioning]
+name = "Versioned public API after v1"
+summary = '''
+After go-web-service's v1.0.0, its public API changes by version rather than in place: the HTTP API,
+and each event's type and data, which before v1 change freely with no version suffix (messaging.md,
+"Which commands emit events"). The outcome holds when a breaking change to either ships beside the
+version it replaces.
+'''

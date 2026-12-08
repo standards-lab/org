@@ -28,6 +28,12 @@ CORS middleware (`HERALD_CORS_*`) is prior art.
 
 ## Real client IP and compression
 
-Neither has a live consumer, so each waits for one. Real IP's only other use, keying rate
-limiting, is covered by `RemoteAddr`. Compression has no large-response case until more of the
-data layer lands.
+Neither has a live consumer, so each waits for one, and becomes a v1.middleware task when its
+trigger fires:
+
+- **Real client IP**: a reverse proxy in front of the service (v1.deployment), or a consumer beyond
+  logging that needs a trusted client identity, such as geo-blocking, per-client abuse detection, or
+  an audit trail keyed on IP. Until then `RemoteAddr` serves the request logger, the recoverer, and
+  rate limiting's key.
+- **Compression**: a response large enough to pay for the wrapping and content negotiation, such as
+  the data layer's paginated lists once more domains exist, or a bulk admin export.

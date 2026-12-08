@@ -1,0 +1,63 @@
+name = "What the capstone graduates"
+summary = '''
+The pieces capstone.data-intelligence proves that other services need, moved into libraries, the web
+stack, and the architecture. Reviewed together once the capstone ends.
+'''
+repos = []
+order = [
+  "retrieval",
+  "context-tree-graduation",
+  "mikoshi-web-graduation",
+  "upload-store-graduation",
+  "shared-services",
+]
+
+[tasks.retrieval]
+name = "A retrieval library"
+summary = '''
+Graduates the capstone's hybrid search (Mikoshi's `hybrid-search`: tsvector and pgvector fused by
+reciprocal rank fusion inside a context, with facet filters) into a library, then adds reranking,
+which ~/s2va/athena defines in-process (`rag/`, `postgres/hybrid_search.go`); set A has no reranker.
+The library carries k 60, 100 candidates, `ef_search` 100, and the `relaxed_order` scan re-sorted by
+exact distance. Per-language text-search configurations and CJK lexical search (pg_bigm or PGroonga,
+each a new native-tier extension) come with it. From capstone.data-intelligence (plan, 2026-11-10
+and 2026-11-27).
+'''
+
+[tasks.context-tree-graduation]
+name = "The context tree as a library"
+summary = '''
+Moves Mikoshi's context tree (explicit and query nodes, membership by reference, coverage of
+descendants, and the retrieval filter) into a library of its own, as blobfs holds a file tree,
+once the capstone's demo has proved its model. After capstone.data-intelligence (plan, 2026-11-27).
+'''
+context = ["capstone-mikoshi/docs/contexts.md"]
+
+[tasks.mikoshi-web-graduation]
+name = "Mikoshi's web pieces in the web stack"
+summary = '''
+Moves the pieces behind Mikoshi's `web/` boundary into the stack once a second application needs
+them (`web-client.md`, "The stack"): the context-tree browser, which v1.client.reference's document
+hierarchy needs, and the citations, facet filters, lineage walk, and signal-flow view into
+web-components, which already holds the chat thread, stage timeline, search results, and upload
+dropzone that Mikoshi composes; stream subscription and context selection into web-app-sdk; and the
+event relay into go-web-sdk beside its SSE writer. After capstone.data-intelligence (plan,
+2026-11-27).
+'''
+
+[tasks.upload-store-graduation]
+name = "A shared upload chunk store"
+summary = '''
+A shared cross-replica chunk store for go-web-sdk's resumable upload handler, an adjacent library
+over sqlate, once Bunrei's chunk store and Mikoshi's, in PostgreSQL, exist and show what they
+share. After capstone.data-intelligence (plan, 2026-11-27).
+'''
+
+[tasks.shared-services]
+name = "Shared development services"
+summary = '''
+Development stacks run one server per infrastructure kind (PostgreSQL, NATS, S3), each service
+taking its own database and role, bucket, and stream namespace, rather than a server per service.
+The root stack (`.showcase` `bunrei-image`) and Mikoshi's dev stack (`.mikoshi` `bunrei-dev`)
+prove it; a retro after them writes the architecture page.
+'''

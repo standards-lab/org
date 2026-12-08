@@ -302,8 +302,9 @@ storage.
   from grant-change events, and delegated grant mutation through token exchange, never acting on its
   own authority. Nothing beyond the identity-link and grant-change event obligation is committed.
 - **Live orchestration of staged hops.** Composing the staged hops of a single request into one
-  response graph, each hop still independently authorized, is a separate question from the
-  materialized read model, held in `staged-query-aggregation`.
+  response graph, each hop still authorized, filtered, and sorted in its own
+  service, is a live alternative to the materialized read model. It waits for staged resolution to
+  be built and for production experience with it.
 
 Identity-link events, not only grant events, are what let a future aggregate view correlate one
 person across services on the one globally stable key available, the `(issuer, subject claim)` pair.

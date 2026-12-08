@@ -1,6 +1,0 @@
-name = "The templates' upgrade task moves action pins"
-summary = '''
-The `upgrade` task in go-web-sdk-template and go-cli-sdk-template moves the workflows' action pins,
-as release-and-ci.md, "Currency and upgrade", says it does. Today it leaves them where they are.
-'''
-repos = ["go-web-sdk-template", "go-cli-sdk-template"]

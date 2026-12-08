@@ -13,6 +13,9 @@ order = [
   "door-scaled-review",
   "hosting-upgrades",
   "watch-register",
+  "comment-width-lint",
+  "layout-lint",
+  "eval-bash-cases",
 ]
 
 [tasks.extraction]
@@ -89,5 +92,36 @@ ai-hosting's watch register (`docs/watch.md`) as a shared feature for the infras
 repositories: one entry per dependency for anticipated capabilities, deprecations, and other
 changes that would affect the infrastructure we maintain, with a read-only `gh` check run at each
 PLAN beside currency (architect, 2026-11-16).
+'''
+repos = ["claude-plugins"]
+
+[tasks.comment-width-lint]
+name = "One shared comment-width lint"
+summary = '''
+web-components' comment-width step, `scripts/check/comments.sh`, which capstone-mikoshi copies, moves
+into one pinned lint beside lint-context and lint-references in claude-plugins, so the rule has one
+home.
+'''
+repos = ["claude-plugins", "web-components", "capstone-mikoshi"]
+
+[tasks.layout-lint]
+name = "A lint for the agent-separation layout"
+summary = '''
+A lint holds each repository to the layout harness.layout set up: the ignore lines,
+`mise.agent.toml`, the settings `env`, and Go test placement. Until the linked note's question on
+second mise profiles is settled, the lint allows a tool's `.state/` beside `.agent/state/`, and
+claude-plugins' `mise.ci.toml` and ai-hosting's `mise.bench.toml`.
+'''
+repos = ["claude-plugins"]
+context = ["standards-lab/context/agent-layout.md"]
+
+[tasks.eval-bash-cases]
+name = "Bash cases back in marathon's gated eval suite"
+summary = '''
+Return `lint-references-nested-package` from claude-plugins' `plugins/marathon/evals-bash/` to the
+gated suite once `claude plugin eval` lets a run's Bash write its working directory and run git.
+Under Claude Code 2.1.333 neither works: Bash can't write the run's cwd or `$TMPDIR`, and eval maps
+git to a null device by design, reproduced with a bare one-case plugin. Retest on the current
+release first. From marathon-nested-references (claude-plugins #111).
 '''
 repos = ["claude-plugins"]

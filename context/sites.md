@@ -143,5 +143,4 @@ For the `sites` goal:
 - Go's `wasm_exec.js` can resume an exited program from a pending timeout; the worker guards it.
 - The sqlate page's 36 s cold Run on an iPhone didn't reproduce, and its cause is unknown.
 
-A browser running a wasm build is another runtime layer, which bears on the backlog goal
-`elemental-runtime-layers`.
+A browser running a wasm build is another runtime layer, which v1.deployment revisits.

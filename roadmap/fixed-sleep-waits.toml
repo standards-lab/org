@@ -1,8 +1,0 @@
-name = "Tests wait on events, not fixed sleeps"
-summary = '''
-go-core's `reactor/test/wake_test.go` (its `settle()`), `lifecycle/test/monitored_test.go`, and
-`reactor/test/reactor_test.go`, and go-messaging's `memory/test` `TestLateOutcomeIgnored`, which
-sleeps 200ms, wait fixed times, which tests-and-docs.md, "Integration toolkits and harness rules",
-forbids. Each waits on the event it expects instead.
-'''
-repos = ["go-core", "go-messaging"]

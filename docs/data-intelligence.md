@@ -231,8 +231,8 @@ session.
   cited items), searchable and citable later; **standing analyses** rerun when events say their
   context changed. They are the primitive of a later artifact system of dynamic applications.
 
-The tree lives in Mikoshi, shaped to graduate (`context-tree-graduation`), as do Mikoshi's web
-pieces under its `web/` boundary (`mikoshi-web-graduation`).
+The tree lives in Mikoshi, shaped to graduate (`capstone-graduation.context-tree-graduation`), as do
+Mikoshi's web pieces under its `web/` boundary (`capstone-graduation.mikoshi-web-graduation`).
 
 ## Events
 

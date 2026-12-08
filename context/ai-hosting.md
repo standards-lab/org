@@ -83,7 +83,7 @@ client needn't know which backend answers (`docs/gateway.md#overflow`). Three al
 
 - **agent** to `gpt-oss-120b`, processed within the data zone;
 - **vision** to `gpt-5-mini`, processed globally; Messages and Responses get 400
-  (`vision-overflow-formats`); and
+  (`hosting-backlog.vision-overflow-formats`); and
 - **audio** to `gpt-audio-mini` on Chat Completions, processed globally. It refuses a text-only
   chat, and the gateway refuses audio inside a Responses request.
 
