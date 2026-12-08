@@ -6,6 +6,8 @@ active = [
 ]
 
 planned = [
+  "experiment.auth.spike-access-model",
+  "experiment.auth.spike-identity",
   "capstone.data-intelligence.mikoshi",
   "capstone.data-intelligence.showcase",
   "sites.training.foundation",

@@ -1,0 +1,11 @@
+name = "Identity on Keycloak"
+summary = '''
+How do browser login, account linking, a provider change, group sync, and RFC 8693 token exchange
+work on Keycloak while a service reads only `iss` and `sub`? Runs after spike-access-model, whose
+groups it fills. Decides go-auth's identity surface, what logs the browser in, and how groups reach
+the service's database (`auth-strategy.md` §1, §3, §7).
+'''
+repos = ["spike-identity"]
+root = "spike-identity"
+remote = "https://github.com/JaimeStill/spike-identity.git"
+path = "~/experiments/spike-identity"

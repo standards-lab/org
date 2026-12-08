@@ -29,7 +29,8 @@ Each wave runs its goals side by side.
   and use the fix.
 - **E**: v1.client.reference first; experiment.ocr, experiment.admin, and experiment.harness;
   then v1.data, v1.auth, v1.admin-listener, v1.deployment, v1.repository-docs, and v1.middleware;
-  and sites last.
+  and sites last. experiment.auth runs ahead of the wave, beside experiment.harness, so v1.auth
+  builds from its answers.
 
 ## The line at the capstone
 

@@ -1,0 +1,13 @@
+name = "Document sharing authorized in SQL"
+summary = '''
+Can authorization evaluated as SQL in the service's own database carry document sharing, with no
+relationship store? Grants on organization units and on single documents, held by people, machines,
+and nested groups; labels that block a reader despite a grant; paged lists with correct totals; and
+a small SpiceDB version on the same generated data, for comparison. Decides go-auth's grant schema
+and scope predicate, and whether per-document sharing still triggers a relationship store
+(`auth-strategy.md` §2, §3, §9, §10).
+'''
+repos = ["spike-access-model"]
+root = "spike-access-model"
+remote = "https://github.com/JaimeStill/spike-access-model.git"
+path = "~/experiments/spike-access-model"
