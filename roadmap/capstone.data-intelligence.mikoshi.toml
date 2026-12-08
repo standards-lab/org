@@ -78,7 +78,8 @@ name = "The context tree"
 summary = '''
 Waits on: `.foundation` `chunks`. The design of the context tree: explicit and query nodes,
 membership by reference, coverage of descendants, the filter format, moves, and how retrieval
-filters chunks by a context's items, shaped to graduate (`context-tree-graduation`).
+filters chunks by a context's items, shaped to graduate
+(`capstone-graduation.context-tree-graduation`).
 '''
 
 [tasks.upload]
@@ -167,8 +168,8 @@ name = "Hybrid search"
 summary = '''
 tsvector and pgvector rankings fused by reciprocal rank fusion inside a context, narrowed by facet
 filters (item kind, content type, source kind, dates), with no reranker, reading the active
-embedding space by its active marker; shaped to graduate into `retrieval`. Adds Mikoshi's `fnox.toml` and issues its
-interactive Torii key with `hosting key issue`.
+embedding space by its active marker; shaped to graduate into `capstone-graduation.retrieval`. Adds
+Mikoshi's `fnox.toml` and issues its interactive Torii key with `hosting key issue`.
 '''
 
 [tasks.context-chat]

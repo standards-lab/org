@@ -1,12 +1,22 @@
 name = "Observability"
 summary = '''
-The go-observability infrastructure library: a base module over the stable OpenTelemetry API
-and SDK, and an `otlp` sub-module pinning the exporters and their gRPC/protobuf weight, as the
-linked strategy record settles. Logs stay on stdout as structured JSON stamped with trace and span
-ids, ingested by the collector's filelog receiver, until the OTLP logs SDK is stable. The LGTM
-stack (Loki, Grafana, Tempo, Mimir) is reached only through OpenTelemetry, OTLP to the collector,
-and is never a Go dependency. Sequenced before the layers that follow, so each instruments as it
-lands.
+What remains beyond go-observability, which is released and instruments go-web-service: the logs
+pipeline, and traces that cross services. Until the logs pipeline, logs stay on stdout as structured
+JSON stamped with trace and span ids.
 '''
-repos = []
+repos = ["go-observability", "go-messaging"]
+order = ["logs-pipeline", "cross-service-tracing"]
 context = ["go-observability/README.md"]
+
+[tasks.logs-pipeline]
+name = "The OpenTelemetry logs pipeline"
+summary = "Logs sent over OTLP, once the `slog` bridge and the OTLP log exporter reach a stable v1."
+repos = ["go-observability"]
+context = ["go-observability/context/logs-pipeline.md"]
+
+[tasks.cross-service-tracing]
+name = "Tracing across services"
+summary = '''
+One trace across Mikoshi, Bunrei, and Torii, through CloudEvents `traceparent`, beyond the capstone's
+event lineage, which needs no tracing. From capstone.data-intelligence (plan, 2026-11-10).
+'''

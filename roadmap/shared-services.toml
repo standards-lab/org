@@ -1,8 +1,0 @@
-name = "Shared development services"
-summary = '''
-Development stacks run one server per infrastructure kind (PostgreSQL, NATS, S3), each service
-taking its own database and role, bucket, and stream namespace, rather than a server per service.
-The root stack (`.showcase` `bunrei-image`) and Mikoshi's dev stack (`.mikoshi` `bunrei-dev`)
-prove it; a retro after them writes the architecture page.
-'''
-repos = []

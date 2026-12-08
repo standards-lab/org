@@ -1,0 +1,135 @@
+name = "Go repository maintenance"
+summary = '''
+Small fixes in the Go libraries, the templates, and the repositories around them, each too small to
+plan alone. The tasks are ordered by repository, so a session can take neighboring ones.
+'''
+repos = [
+  "ai-hosting",
+  "capstone-mikoshi",
+  "claude-plugins",
+  "docinfer",
+  "docproc",
+  "docs-corpus",
+  "go-ai",
+  "go-cli-sdk-template",
+  "go-core",
+  "go-database",
+  "go-messaging",
+  "go-storage",
+  "go-web-sdk-template",
+  "go-web-service",
+  "sqlate",
+  "webappgen",
+]
+order = [
+  "sqlate-past-last-total",
+  "sqlate-extension-match",
+  "sqlate-test-tier",
+  "s3-put-memory",
+  "transfermanager-log",
+  "nats-credentials",
+  "fixed-sleep-waits",
+  "template-upgrade-action-pins",
+  "harness-layout-backlog",
+]
+
+[tasks.sqlate-past-last-total]
+name = "A total on a page past the last"
+summary = '''
+A scalar-subquery count in sqlate, so a page past the last still reports a total instead of
+`query.NoTotal`.
+'''
+repos = ["sqlate"]
+
+[tasks.sqlate-extension-match]
+name = "admin follows sqlate's extension match rule"
+summary = '''
+go-database admin's readiness (`matched` in `admin/service.go`) re-derives sqlate's unexported
+`classify` from `ExtensionStatus` fields. sqlate could export whether a declaration matches, and
+admin call it.
+'''
+repos = ["sqlate", "go-database"]
+
+[tasks.sqlate-test-tier]
+name = "sqlate and go-database follow-ups"
+summary = '''
+Neither repository has a CI integration job (pgvector's build adds about 10 seconds). The live
+tests' `text` helper, in `postgres` and its `postgres/pgvector` copy, loses a Scan error.
+pgvector's forms tests copy sqlint's stripping and can call `sqlint.Lint` (`sqlint/v0.5.0` is
+tagged). The shared `scripts/currency.sh` keeps a `go.mod` `toolchain` line
+while the `go` directive is current: `report` should list it and `upgrade` remove it. The script
+also reads only direct requirements, so it misses Go tool modules such as `sqlate/sqlint` and
+go-web-service's indirect, retracted `github.com/pierrec/lz4/v4 v4.1.28`.
+'''
+repos = ["sqlate", "go-database"]
+
+[tasks.s3-put-memory]
+name = "s3 Put's memory held to its read-ahead"
+summary = '''
+A multipart `Put` in go-storage's `s3` provider reads ahead part_size × (concurrency + 2), 48 MiB
+at the defaults, but holds part_size × (concurrency + 3) with a declared size and
+part_size × (concurrency + 4) without one, 56 and 64 MiB, while it starts. transfermanager copies
+the first part out of `Put`'s decision buffer unpooled, and for an unknown size that buffer grows
+by doubling. The outcome holds when `Put` holds no more than it reads ahead.
+'''
+repos = ["go-storage"]
+
+[tasks.transfermanager-log]
+name = "transfermanager's log output through the application's logger"
+summary = '''
+When a multipart upload's completion fails, transfermanager writes to the standard library's
+`log`, which bypasses the application's logger. go-storage's `s3` provider routes or silences
+that output.
+'''
+repos = ["go-storage"]
+
+[tasks.nats-credentials]
+name = "NATS credentials in go-messaging"
+summary = '''
+go-messaging's `nats.Config` gains a credentials field, and `Start`'s error stops printing a
+token in its URL.
+'''
+repos = ["go-messaging"]
+
+[tasks.fixed-sleep-waits]
+name = "Tests wait on events, not fixed sleeps"
+summary = '''
+go-core's `reactor/test/wake_test.go` (its `settle()`), `lifecycle/test/monitored_test.go`, and
+`reactor/test/reactor_test.go`, and go-messaging's `memory/test` `TestLateOutcomeIgnored`, which
+sleeps 200ms, wait fixed times, which tests-and-docs.md, "Integration toolkits and harness rules",
+forbids. Each waits on the event it expects instead.
+'''
+repos = ["go-core", "go-messaging"]
+
+[tasks.template-upgrade-action-pins]
+name = "The templates' upgrade task moves action pins"
+summary = '''
+The `upgrade` task in go-web-sdk-template and go-cli-sdk-template moves the workflows' action pins,
+as release-and-ci.md, "Currency and upgrade", says it does. Today it leaves them where they are.
+'''
+repos = ["go-web-sdk-template", "go-cli-sdk-template"]
+
+[tasks.harness-layout-backlog]
+name = "harness.layout's backlog"
+summary = '''
+Left from harness.layout: whether a repository may add a second mise profile, as claude-plugins'
+`mise.ci.toml` and ai-hosting's `mise.bench.toml` do, and the defects the linked note lists, in CI
+waits, task groups, cross-module test data, docproc's coverage and currency, stale branches, PATH
+order, bash 3.2, and docs-corpus's fixtures note and probe minimums.
+'''
+repos = [
+  "claude-plugins",
+  "ai-hosting",
+  "go-core",
+  "sqlate",
+  "go-storage",
+  "go-messaging",
+  "go-ai",
+  "docinfer",
+  "docproc",
+  "go-web-service",
+  "capstone-mikoshi",
+  "webappgen",
+  "docs-corpus",
+]
+context = ["standards-lab/context/agent-layout.md"]

@@ -1,19 +1,52 @@
 name = "The web client stack's backlog"
 summary = '''
-What remains from v1.client.stack, with no tasks: native Windows webappgen, which waits on written
-projects' bash tasks, web-tooling's POSIX process groups, and a Windows chrome-headless-shell pin;
-go-web-sdk-template's `gofmt -l .`, which walks a nested client's `node_modules/.pnpm`; webappgen
-rejecting a `--base` that overlaps an API mount, such as `/api/`, which panics at `Router.Mount`;
-Web Elemental pages for what every web STANDARDS.md repeats (layer direction, `.ts` specifiers,
-type-stripping tests); a pin for web-foundation's frozen `flexoki.css` fixture; web-foundation
-exporting sl-shortcuts' screen-reader `NOTE`; and webappgen's missing `upgrade` task, which
-release-and-ci.md, "Tasks", lists among a person's tasks (harness.layout, 2026-11-30).
+What remains from v1.client.stack, beyond its tasks: native Windows webappgen, which waits on
+written projects' bash tasks, web-tooling's POSIX process groups, and a Windows
+chrome-headless-shell pin; go-web-sdk-template's `gofmt -l .`, which walks a nested client's
+`node_modules/.pnpm`; webappgen rejecting a `--base` that overlaps an API mount, such as `/api/`,
+which panics at `Router.Mount`; Web Elemental pages for what every web STANDARDS.md repeats (layer
+direction, `.ts` specifiers, type-stripping tests); a pin for web-foundation's frozen `flexoki.css`
+fixture; web-foundation exporting sl-shortcuts' screen-reader `NOTE`; and webappgen's missing
+`upgrade` task, which release-and-ci.md, "Tasks", lists among a person's tasks (harness.layout,
+2026-11-30).
 '''
 repos = [
   "web-tooling",
   "web-foundation",
+  "web-icons",
   "webappgen",
   "go-web-sdk-template",
   "architecture",
 ]
+order = ["octicons-bump", "color-profiles-extension", "default-accent"]
 context = ["standards-lab/context/web-client.md"]
+
+[tasks.octicons-bump]
+name = "Octicons past 19.42.0 in web-icons"
+summary = '''
+`@primer/octicons@19.43.0` is tagged. Once an `@iconify-json/octicon` release carries it, web-icons
+bumps from its 1.2.40 hold; 1.2.41 follows untagged primer/octicons main, and web-icons records an
+upstream tag. It first commits v0.1.0's icon names and a test that each build keeps them, since
+Iconify can hide icons, then releases web-icons.
+'''
+repos = ["web-icons"]
+
+[tasks.color-profiles-extension]
+name = "The color profiles' extension release"
+summary = '''
+An extension release of two more light-and-dark color profiles, mapped and checked in
+v1.client.stack's palettes task (web-foundation f1b63a1): Kanagawa, lotus and dragon, from
+rebelot/kanagawa.nvim at bb85e4b under MIT; and Tokyo Night, day and night, from
+folke/tokyonight.nvim v4.14.1 under Apache-2.0. Rosé Pine and Night Owl are its backups.
+'''
+repos = ["web-foundation"]
+context = ["standards-lab/context/web-client.md"]
+
+[tasks.default-accent]
+name = "Cyan as web-foundation's default accent"
+summary = '''
+At capstone.data-intelligence's end, web-foundation's default accent becomes each palette's cyan
+if it reads well in Mikoshi, where it is set as `--color-accent`. From
+capstone.data-intelligence.mikoshi (plan, 2026-12-01).
+'''
+repos = ["web-foundation"]

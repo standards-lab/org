@@ -68,8 +68,8 @@ signal flow. The gateway's per-consumer keys stay, carrying the priority between
 
 **Missing layers** beyond the roadmap: the capstone designs the packaging of the docproc-* tools
 into Bunrei's image, since docproc's docker runner can't run in a container without the host's
-socket (design page, "Tool packaging"); `retrieval` (hybrid ANN with tsvector and rerank; set A
-has no reranker) and `cross-service-tracing` wait in the backlog.
+socket (design page, "Tool packaging"); `capstone-graduation.retrieval` (hybrid ANN with tsvector
+and rerank; set A has no reranker) and `v1.observability.cross-service-tracing` wait in the backlog.
 
 ### The layers
 
