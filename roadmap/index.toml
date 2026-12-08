@@ -2,11 +2,11 @@
 
 active = [
   "experiment.harness.spike-go-harness",
+  "experiment.auth.spike-access-model",
   "frontier-models",
 ]
 
 planned = [
-  "experiment.auth.spike-access-model",
   "experiment.auth.spike-identity",
   "capstone.data-intelligence.mikoshi",
   "capstone.data-intelligence.showcase",

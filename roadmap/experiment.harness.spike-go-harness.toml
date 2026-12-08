@@ -19,6 +19,7 @@ order = [
   "sessions",
   "durability",
   "toolkit",
+  "license",
   "lab-shell",
   "lab-sessions",
   "store-blob",
@@ -82,6 +83,10 @@ confines, with reads open except in restricted places and writes only in the ses
 host's. Agent space is `~/agent/<program>/<session>`. Calls named by entry in `agent`, and two gaps in
 `session` filled.
 '''
+
+[tasks.license]
+name = "The license and the main ruleset"
+summary = "go-core's Apache-2.0 `LICENSE`, and the `main` ruleset every spike carries, both missing from its setup."
 
 [tasks.lab-shell]
 name = "The lab's shell"
