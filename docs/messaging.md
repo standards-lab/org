@@ -40,7 +40,7 @@ some turn out to strengthen a different architecture layer:
 | Following a stream subject from a sequence, optionally headers only | Standard: `messaging.Journal.Follow` | A worker fences on its job's subject, and a consumer follows each job it submits |
 | Request and reply, multi-reply discovery | Native, through the `nats` provider's handle | Not common across brokers. A request between services is an HTTP call (`service-organization.md`) |
 | Subject wildcards and hierarchy | Native in filter syntax. The standard tier filters on event `type` only | Topic syntax differs by broker |
-| Key-value store with watch and compare-and-set | A candidate provider for another service: caching (`response-caching`) | Enhances another layer, not messaging |
+| Key-value store with watch and compare-and-set | A candidate provider for another service: caching | Enhances another layer, not messaging |
 | Object store | A candidate go-storage provider, judged against go-storage's standard tier | Enhances another layer |
 | WebSocket bridge, NATS-native chat | Belongs to `v1.client.reference` | Client transport, not events between services |
 
