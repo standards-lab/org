@@ -44,6 +44,7 @@ order = [
   "chat-usage",
   "narrow-layout",
   "agent-prompt",
+  "pgvector-upgrade",
   "pgvector-types",
   "space-switch",
   "standing-analyses",
@@ -230,6 +231,14 @@ The agent's stored system prompt override in Mikoshi's own store, at most one ac
 its resolution over the `agent` block's default, as Bunrei's profile prompts are: overridable
 instructions apart from a fixed specification, and an override immutable once a resolution uses it.
 '''
+
+[tasks.pgvector-upgrade]
+name = "pgvector 1.0.0"
+summary = '''
+pgvector 0.8.7 to 1.0.0 in sqlate and both capstones: the extension updated in existing databases,
+Mikoshi's HNSW scan mode checked against the new default, and search rechecked.
+'''
+repos = ["sqlate", "capstone-mikoshi", "capstone-data-intelligence"]
 
 [tasks.pgvector-types]
 name = "Every pgvector type in sqlate"
