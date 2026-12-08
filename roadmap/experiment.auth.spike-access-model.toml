@@ -1,8 +1,9 @@
 name = "Document sharing authorized in SQL"
 summary = '''
 Can authorization evaluated as SQL in the service's own database carry document sharing, with no
-relationship store? Grants on organization units and on single documents, held by people, machines,
-and nested groups; labels that block a reader despite a grant; paged lists with correct totals; and
+relationship store? A web service proves `sdk/access`, and its CLI, `warden`, runs against the API:
+grants on organization units and on single documents, held by people, machines, and nested groups;
+label sets, `all` or `any`, that block a reader despite a grant; paged lists with correct totals; and
 a small SpiceDB version on the same generated data, for comparison. Decides go-auth's grant schema
 and scope predicate, and whether per-document sharing still triggers a relationship store
 (`auth-strategy.md` §2, §3, §9, §10).
@@ -11,3 +12,72 @@ repos = ["spike-access-model"]
 root = "spike-access-model"
 remote = "https://github.com/JaimeStill/spike-access-model.git"
 path = "~/experiments/spike-access-model"
+order = [
+  "foundation",
+  "grants",
+  "groups",
+  "labels",
+  "sharing",
+  "dataset",
+  "measurement",
+  "spicedb",
+  "answer",
+]
+context = ["standards-lab/context/auth-strategy.md"]
+
+[tasks.foundation]
+name = "The service and warden"
+summary = '''
+The web service from go-web-sdk-template over PostgreSQL, with organization units and documents and
+paged lists of each; the development-only header that names the calling subject, on loopback alone;
+and `warden` from go-cli-sdk-template at `tools/warden`, a command per route. The check gains the Go
+gates, and currency the Go requirements and image pins. No authorization yet.
+'''
+proof = "`warden` creates units and documents through the running service and pages through them, naming its caller on each request."
+
+[tasks.grants]
+name = "Grants and the scope predicate"
+summary = '''
+`sdk/access` with its own migration set: subjects, the `resource` table, roles and capabilities, and
+unit, document, and service-wide grants, through one predicate on lists, totals, reads, and commands.
+'''
+
+[tasks.groups]
+name = "Nested groups"
+summary = "Groups that hold grants and contain groups, through a recursive query and a closure table."
+
+[tasks.labels]
+name = "Label sets"
+summary = '''
+Label sets marked `all` or `any` in the predicate, labels held by people, machines, and groups, and
+label changes under the `label` capability.
+'''
+
+[tasks.sharing]
+name = "Share and revoke"
+summary = "Sharing a document with a named subject or group, and revoking it, under the `share` capability."
+
+[tasks.dataset]
+name = "The generated data"
+summary = '''
+The generator at 100,000 and 1 million documents, and the expected pages and totals computed
+independently of the SQL.
+'''
+
+[tasks.measurement]
+name = "The SQL measured"
+summary = '''
+Latency and query plans at both sizes by kind of reader, and both group forms on reads and membership
+changes. The architect sets any limits from the results.
+'''
+
+[tasks.spicedb]
+name = "The SpiceDB version"
+summary = "The same model in SpiceDB, bulk loaded once, its decisions compared and its cost measured."
+
+[tasks.answer]
+name = "The answer"
+summary = '''
+The recommendation, written under "The answer": go-auth's grant schema and scope predicate, and
+whether per-document sharing still triggers a relationship store.
+'''
