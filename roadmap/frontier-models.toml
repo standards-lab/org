@@ -3,7 +3,8 @@ summary = '''
 Torii reaches a frontier model on the Azure AI Foundry account through its `frontier` alias, for the
 keys that list it, with the gateway's overflow intact, so spike-go-harness runs against it beside
 the self-hosted `agent` row. The age keys behind every fnox config then become post-quantum, with fnox
-alone, and the credentials those configs hold are rotated.
+alone, and the credentials those configs hold are rotated. Last, `agent` and `frontier` each fall back
+to the other side, local or Azure, and a runtime setting adjusts which side answers first.
 '''
 repos = [
   "ai-hosting",
@@ -20,10 +21,12 @@ order = [
   "foundry-account",
   "torii-frontier",
   "post-quantum-rekey",
+  "route-preference",
 ]
 criteria = [
   "`frontier` answers the Torii keys that list it and refuses the rest.",
   "No fnox config has an X25519 recipient, and no credential exposed before the re-key still works.",
+  "`agent` answers locally and falls back to Azure, `frontier` answers from Azure and falls back to local, and a runtime setting adjusts the active route.",
 ]
 context = ["standards-lab/context/ai-hosting.md"]
 
@@ -65,3 +68,14 @@ repos = [
   "architecture",
 ]
 proof = "No X25519 recipient remains, the old credentials are refused, and every Torii alias answers, with agent, vision, and audio each overflowing once."
+
+[tasks.route-preference]
+name = "Local-first and Azure-first routes, adjustable at runtime"
+summary = '''
+`agent` stays local first with Azure behind it. `frontier`, which has no fallback today, becomes Azure
+first with local behind it. A runtime setting adjusts the active route. The plan settles the setting's
+form, which Azure failures send `frontier` to local, and how a reply shows which side answered.
+'''
+repos = ["ai-hosting"]
+proof = "With Azure unavailable to it, `frontier` answers from local; with its row stopped, `agent` answers from Azure; and changing the setting moves an alias to its other side and back."
+context = ["ai-hosting/docs/gateway.md"]
