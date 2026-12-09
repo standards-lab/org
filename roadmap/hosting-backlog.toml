@@ -9,8 +9,11 @@ order = ["frontier-model-swap", "vision-overflow-formats", "model-pull-footprint
 [tasks.frontier-model-swap]
 name = "A newer frontier model"
 summary = '''
-Torii's `frontier` alias moves from gpt-5.2 to gpt-5.4 or later once the subscription's quota allows,
-before gpt-5.2 retires on 2027-06-08.
+Torii's `frontier` alias moves from gpt-5.2 to gpt-5.4 or later once the subscription's quota
+allows, before gpt-5.2 retires on 2027-06-08. Two routes are ruled out. Claude is excluded unless
+the subscription permits its Azure Marketplace billing, since Marketplace charges bypass the Azure
+credits. A Pay-As-You-Go subscription is rejected, because the $50 Visual Studio credit can't pay
+for one.
 '''
 repos = ["ai-hosting"]
 

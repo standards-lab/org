@@ -1,16 +1,14 @@
 name = "Bunrei's backlog"
 summary = '''
-Left from capstone.data-intelligence.bunrei: picture metadata
-beyond EXIF (IPTC, maker notes); Skype conversation records
-(`MediaMailConversation`) as metadata text; docinfer's vision prompt sent before the image, which
-Gemma 4's card puts first; docinfer cache retention; a Mikoshi prompt-tuning view of Bunrei's
-overrides;
-atomic multi-event appends (JetStream batch publish); a Postgres
-`SKIP LOCKED` provider of go-messaging's work-queue contract; go-messaging's nats `Read` outliving
-its context during ordered-consumer re-creation; consuming `bunrei.work.dead.parked`; honoring the
-gateway's `RetryAfter`; go-core's `processtest.Process` exposing Kill or a PID, and a reactor group
-as one lifecycle participant; go-core's lifecycle doubling error prefixes; an arm64 build of
-Bunrei's published image.
+Left from capstone.data-intelligence.bunrei: IPTC and maker-note picture metadata; Skype
+conversation records (`MediaMailConversation`) as metadata text; docinfer sending the image first,
+as Gemma 4's card says; docinfer cache retention; a Mikoshi prompt-tuning view of Bunrei's
+overrides; atomic multi-event appends (JetStream batch publish); a Postgres `SKIP LOCKED` provider
+of go-messaging's work-queue contract; go-messaging's nats `Read` outliving its context during
+ordered-consumer re-creation; consuming `bunrei.work.dead.parked`; honoring the gateway's
+`RetryAfter`; go-core's `processtest.Process` exposing Kill or a PID, and a reactor group as one
+lifecycle participant; go-core's lifecycle doubling error prefixes; Bunrei's image for arm64;
+capstone-bunrei's `upgrade` also moving action and Dockerfile pins, as capstone-mikoshi's does.
 '''
 repos = ["capstone-bunrei", "docinfer", "go-messaging", "go-core", "capstone-mikoshi"]
 root = "capstone-bunrei"
