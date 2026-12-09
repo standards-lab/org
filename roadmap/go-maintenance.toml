@@ -16,6 +16,7 @@ repos = [
   "go-database",
   "go-messaging",
   "go-storage",
+  "go-web-sdk",
   "go-web-sdk-template",
   "go-web-service",
   "sqlate",
@@ -29,6 +30,7 @@ order = [
   "transfermanager-log",
   "nats-credentials",
   "fixed-sleep-waits",
+  "decode-json-utf8",
   "template-upgrade-action-pins",
   "harness-layout-backlog",
 ]
@@ -100,6 +102,15 @@ sleeps 200ms, wait fixed times, which tests-and-docs.md, "Integration toolkits a
 forbids. Each waits on the event it expects instead.
 '''
 repos = ["go-core", "go-messaging"]
+
+[tasks.decode-json-utf8]
+name = "DecodeJSON refuses text that isn't valid Unicode"
+summary = '''
+go-web-sdk's `web.DecodeJSON` uses `encoding/json`, which replaces an invalid UTF-8 byte or a lone
+surrogate escape with U+FFFD and reports no error, so a service stores text the client didn't send.
+`DecodeJSON` refuses such a body with a 400 instead.
+'''
+repos = ["go-web-sdk"]
 
 [tasks.template-upgrade-action-pins]
 name = "The templates' upgrade task moves action pins"

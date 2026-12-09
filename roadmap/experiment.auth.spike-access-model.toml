@@ -1,11 +1,11 @@
 name = "Document sharing authorized in SQL"
 summary = '''
-Can authorization evaluated as SQL in the service's own database carry document sharing, with no
+Can authorization evaluated as SQL in the service's own database support document sharing, with no
 relationship store? A web service proves `sdk/access`, and its CLI, `warden`, runs against the API:
 grants on organization units and on single documents, held by people, machines, and nested groups;
-label sets, `all` or `any`, that block a reader despite a grant; paged lists with correct totals; and
-a small SpiceDB version on the same generated data, for comparison. Decides go-auth's grant schema
-and scope predicate, and whether per-document sharing still triggers a relationship store
+label sets, `all` or `any`, that block a reader despite a grant; paged lists with correct totals;
+and a small SpiceDB version on the same generated data, for comparison. Decides go-auth's grant
+schema and scope predicate, and whether per-document sharing still triggers a relationship store
 (`auth-strategy.md` §2, §3, §9, §10).
 '''
 repos = ["spike-access-model"]
@@ -17,6 +17,8 @@ order = [
   "grants",
   "groups",
   "labels",
+  "management",
+  "events",
   "sharing",
   "dataset",
   "measurement",
@@ -53,6 +55,23 @@ Label sets marked `all` or `any` in the predicate, labels held by people, machin
 label changes under the `label` capability.
 '''
 
+[tasks.management]
+name = "Access management routes"
+summary = '''
+A package beside `sdk/access` that imports go-web-sdk and publishes a route group any service
+mounts, managing subjects, groups and memberships, grants, label sets and labels, and the labels
+subjects hold, each authorized by the same predicate, with `warden` commands for its routes, and
+a way back for an administrator when a label hides a document from every caller.
+'''
+
+[tasks.events]
+name = "Access-change events"
+summary = '''
+One event per access-changing command, emitted by the management route group and the service's
+access-changing routes through go-messaging's outbox in the command's transaction, with
+`sdk/access` emitting nothing, so listening clients follow access changes.
+'''
+
 [tasks.sharing]
 name = "Share and revoke"
 summary = "Sharing a document with a named subject or group, and revoking it, under the `share` capability."
@@ -73,7 +92,12 @@ changes. The architect sets any limits from the results.
 
 [tasks.spicedb]
 name = "The SpiceDB version"
-summary = "The same model in SpiceDB, bulk loaded once, its decisions compared and its cost measured."
+summary = '''
+The same model in SpiceDB as the only store of grants, memberships, and labels, written through the
+service's management routes, with only resource containment written to both stores, and the same
+access-change events emitted from a relay that follows SpiceDB's Watch API: its decisions compared,
+and the cost of its containment writes, checks, lists, and totals measured.
+'''
 
 [tasks.answer]
 name = "The answer"
