@@ -22,6 +22,7 @@ repos = [
   "sqlate",
   "webappgen",
 ]
+root = "sqlate"
 order = [
   "sqlate-past-last-total",
   "sqlate-extension-match",
