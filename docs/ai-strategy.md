@@ -297,7 +297,7 @@ one store of append-only streams and blobs (memory, JSONL, blob, and PostgreSQL 
 and PostgreSQL streams compared), with sessions and policy rules on it, durability, compaction,
 tools, skills, MCP on modelcontextprotocol/go-sdk in a sub-module with an extension seam, lifecycle
 hooks, recursive child agents, and artifacts, each exercised in a web lab against Torii's `agent`
-alias and, once `frontier-models` adds it, `frontier`.
+and `frontier` aliases.
 
 **Decision it changes.** The harness library beside go-ai, `go-harness` or `go-agent`: its name
 and its surface. go-ai stays the stateless model client.

@@ -17,8 +17,8 @@ rules are in [docs/ai-hosting.md](../docs/ai-hosting.md).
   them; no model is served across it.
 
 Each Strix Halo host keeps its model store on its second NVMe at `/srv/models`, plain ext4, and
-unlocks its LUKS root at the console or remotely, through dropbear in the initramfs, reached on
-the LAN through a host that is up (ai-hosting's `classes/strix-halo/runbook.md`, "Remote unlock").
+unlocks its LUKS root at the console or remotely through dropbear in the initramfs
+(ai-hosting's `classes/strix-halo/runbook.md`, "Remote unlock").
 
 The setup scripts handle three host behaviours ([docs](../docs/ai-hosting.md#the-host-behaviours)).
 
@@ -37,10 +37,12 @@ workstation runs llama.cpp.
 
 ## The layout
 
-Each role has one host, and nothing fails over between hosts; overflow to Azure is the only
-fallback. Rows are placed by the GPU compute they share, not the memory they fit
+Each role has one host, and nothing fails over between hosts: the only fallbacks are overflow to
+Azure and `frontier`'s fallback to the agent row. Rows are placed by the GPU compute they share,
+not the memory they fit
 ([ai-hosting's placement rule](https://github.com/standards-lab/ai-hosting/blob/main/docs/policy.md#placement)).
-The table reads ai-hosting's class profiles on vLLM v0.34.0.
+The table reads the class profiles' measurements on vLLM v0.34.0. The rows run v0.35.0, where each
+row's short level held (ai-hosting's `docs/findings/gateway.md#vllm-v0350`).
 
 | Host | Role and model | Row, GPU memory fraction | Sequences × context | Load target | Holds alone |
 | --- | --- | --- | --- | --- | --- |
@@ -56,19 +58,18 @@ full-context requests (ai-hosting's `docs/findings/vision.md`, `#dense-1120-high
 `#start-1120-055`). Audio's model transcribes at most 30 s of a clip (`docs/findings/audio.md`,
 `#audio-real-30s`, `#audio-real-30s-64`).
 
-The four rows ran together on v0.34.0. Agent, audio, and embedding matched their rows alone
-within their hosts' run noise. Vision matched at 2, 4, and 8 streams; at 32 its decode rate (total
-output, ITL) matched, while its finished-page count read 3–4% under, past gb10-2's 1.5% run noise
-(`docs/findings/vision.md#layout`, `#dense-noise-32`).
+The four rows ran together on v0.34.0 and matched their rows alone, except vision's finished pages
+at 32 streams, 3–4% under (`docs/findings/vision.md#layout`).
 
 ## The gateway
 
 Torii, an agentgateway deployment, fronts the rows from one compose stack on gb10-2. Each alias
 has its own base URL, `/<alias>/v1`. A fifth alias, `frontier`, has no row: it is gpt-5.2 on
-Azure, for Chat Completions and Responses alone. Torii issues the consumers' keys (401 without a
-valid one), each listing the aliases it may use (403 for any other), and routes only the eight
-serving paths to a row. Each key has a priority and a request-rate bucket, and embedding is held
-to 78 requests a second (ai-hosting's `docs/gateway.md#limits-and-priority`).
+Azure, for Chat Completions and Responses alone, with the agent row behind it. Torii issues the
+consumers' keys (401 without a valid one), each listing the aliases it may use (403 for any other),
+and routes only the eight serving paths to a row. Each key has a priority and a request-rate
+bucket, and embedding is held to 78 requests a second (ai-hosting's
+`docs/gateway.md#limits-and-priority`).
 
 Cloud spend is held in Azure, by each deployment's capacity (agent 133, vision 41, audio 30, and
 `frontier` 3,000). Monthly budgets, $50 in all and $20 for `frontier`, only alert. The only cap is
@@ -79,49 +80,49 @@ Azure's spending limit: once the $50 credit is spent, `frontier` and the overflo
 When a row is down or refuses, the gateway sends its alias's requests to an Azure AI Foundry
 deployment, marks the reply `x-gateway-overflow: azure`, and returns to the row once it is back.
 Nothing overflows under IL6. The gateway rewrites each request for its deployment, so a chat
-client needn't know which backend answers (`docs/gateway.md#overflow`). Three aliases overflow:
-
-- **agent** to `gpt-oss-120b`, processed within the data zone;
-- **vision** to `gpt-5-mini`, processed globally; Messages and Responses get 400
-  (`hosting-backlog.vision-overflow-formats`); and
-- **audio** to `gpt-audio-mini` on Chat Completions, processed globally. It refuses a text-only
-  chat, and the gateway refuses audio inside a Responses request.
+client needn't know which backend answers (`docs/gateway.md#overflow`, which lists what each
+alias gives up). Agent overflows to `gpt-oss-120b`, processed within the data zone. Vision
+overflows to `gpt-5-mini` and audio to `gpt-audio-mini`, both processed globally; vision's Messages
+and Responses requests get 400 (`hosting-backlog.vision-overflow-formats`).
 
 Embedding has no cloud fallback, since a cloud model's vectors are in another space.
+
+`frontier` reverses overflow: Azure answers first, and the agent row answers when Azure gives no
+reply, a 5xx, 429, 401, or 403 (`docs/gateway.md#azures-own-errors`). A consumer picks local first
+or Azure first by alias, `agent` or `frontier`. Agent and `frontier` replies carry
+`x-gateway-side`, `local` or `azure`, and `frontier`'s local replies carry
+`x-gateway-overflow: local`.
 
 ## Set A's embedding model
 
 Set A embeds with multilingual-e5-large (Microsoft, MIT, 1,024 dimensions, a 512-token context),
-which replaced granite-embedding-english-r2, an English-only model; ~/docs is multilingual. Callers
+which replaced the English-only granite-embedding-english-r2, since ~/docs is multilingual. Callers
 prefix a query with `query: ` and a stored passage with `passage: `. Served on vLLM, it scored
-within 0.02 nDCG@10 of its published score on all 37 BelebeleRetrieval subsets (ai-hosting's
+within 0.02 nDCG@10 of its published scores (ai-hosting's
 `docs/findings/embedding.md#e5-retrieval`). Anything indexed with granite is re-embedded,
 docinfer's embeddings among them.
 
 ## The audio role transcribes over chat
 
 google/gemma-4-E4B-it serves more than speech to text, so it stays the audio model. vLLM serves
-`/v1/audio/transcriptions` only for a model implementing `SupportsTranscription`, which
-`Gemma4ForConditionalGeneration` doesn't, so the workstations transcribe over chat: go-ai's
-`TranscribeChat` sends the clip as input audio in a Chat Completions request; how a client selects
-it is in [docs](../docs/ai-hosting.md#inputs-for-later-goals). Each row's refused reasoning
-efforts are in go-ai's format profiles (go-ai's `docs/concepts.md`,
-"Profiles").
+`/v1/audio/transcriptions` only for a model implementing `SupportsTranscription`, which Gemma 4
+doesn't, so go-ai's `TranscribeChat` sends the clip in a Chat Completions request
+([docs](../docs/ai-hosting.md#inputs-for-later-goals)). Each row's refused reasoning efforts are in
+go-ai's format profiles (go-ai's `docs/concepts.md`, "Profiles").
 
 ## Production
 
-Production has no tailnet, which fences only the dev workstations. A service on Azure Container
-Apps will route inference between Azure AI Foundry and the self-hosted stack
-by request and availability. The stack takes requests, spreads them across the pool, and queues
-them when capacity is full, and its access control can't depend on the tailnet. Making the
+Production has no tailnet, which fences only the dev workstations. The self-hosted stack takes
+requests, spreads them across the pool, and queues them when capacity is full, and its access
+control can't depend on the tailnet. Making the
 gateway the only network path to the rows is for the networking and platform teams.
 
 ## What `ai-hosting` holds
 
 `ai-hosting`, a peer of claude-plugins in the workspace's lowest layer, states the settings the
 architect's hosts use, generally enough that another host of the same class follows it: host-class
-profiles, vLLM rows, the gateway's stack, runbooks, the upgrade-evaluation convention rebuilt on
-vLLM, and the admin tooling after experiment.admin's intake. It runs as one command suite,
+profiles, vLLM rows, the gateway's stack, runbooks, the upgrade-evaluation convention, and the
+admin tooling after experiment.admin's intake. It runs as one command suite,
 `hosting <group> <verb>`, and is the only hosting repository on the workstations; the suite's
 design is `ai-hosting/context/hosting-suite.md`.
 
@@ -130,9 +131,12 @@ A particular host's state stays out of tracked files, so the specification and i
 state, kept untracked in ai-hosting's `.agent/state/upgrades/<host>/<UTC date>T<HHMM>Z.md`.
 A measurement is a findings cell in `docs/findings/`, which the profiles' reasons cite.
 
-Architecture's `principles/model-cards.md` and `principles/tool-call-reliability.md` cover reading
-a model card and tool-call reliability; sizing and placing rows stay in ai-hosting's
-`docs/policy.md`, "The tuning rule" and "Placement".
+The upgrade convention moves the vLLM pin to each release once each row's short level and
+`hosting gateway smoke` hold; full re-measurement stays owed and never holds the pin
+(`docs/upgrades.md#the-pin-moves`).
+
+Architecture's `principles/model-cards.md` and `principles/tool-call-reliability.md` apply; sizing
+and placing rows stay in ai-hosting's `docs/policy.md`, "The tuning rule" and "Placement".
 
 `ai-hosting` is public. Tailnet identifiers (the MagicDNS suffix and addresses) stay out of it,
 and its docs name hosts by short name.
@@ -158,8 +162,8 @@ decides `ai-hosting`'s admin tooling.
 
 - **Form.** Keep a bash dispatcher, or write a Go CLI on go-cli-sdk, layered as specification,
   tooling, and skill (`claude-plugins/context/tool-based-skills.md`), with the profile schema as
-  its contract (ai-hosting's `classes/README.md`). spike-host-admin builds the Go CLI. The root command is `hosting`; `outpost`
-  named where the admin sits, not what the tool does.
+  its contract (ai-hosting's `classes/README.md`). spike-host-admin builds the Go CLI. The root
+  command is `hosting`.
 - **Host-class differences.** How the tool reads GPU use: through `amdgpu_top -p` and GTT on
   Strix Halo; on the GB10s, `nvidia-smi --query-compute-apps used_memory` gives each process's GPU
   memory, though its totals report N/A. ai-hosting's `hosting engine memory` reads both.

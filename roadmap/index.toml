@@ -3,7 +3,6 @@
 active = [
   "experiment.harness.spike-go-harness",
   "experiment.auth.spike-access-model",
-  "frontier-models",
   "go-maintenance",
 ]
 
