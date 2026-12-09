@@ -19,14 +19,12 @@ order = [
   [
     "go-core",
     "sqlate",
-    "docproc",
   ],
   [
     "go-database",
     "go-web-sdk",
     "go-observability",
     "go-storage",
-    "go-ai",
     "go-messaging",
     "blobfs",
     "go-cli-sdk",
@@ -34,8 +32,10 @@ order = [
   [
     "go-web-sdk-template",
     "go-cli-sdk-template",
-    "docinfer",
+    "go-ai",
+    "docproc",
   ],
+  "docinfer",
   "web-tooling",
   "web-foundation",
   "web-icons",
