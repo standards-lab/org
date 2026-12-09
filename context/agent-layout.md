@@ -2,14 +2,16 @@
 
 harness.layout put every repository in the layout of architecture's
 `principles/agent-separation.md`: `.agent/` with `.agent/state/`, Go tests in each package's
-`test/`, `mise-tasks/` with an `agent` profile. These items remain, for
-go-maintenance.harness-layout-backlog and v1.harness.layout-lint.
+`test/`, `mise-tasks/` with an `agent` profile. These items remain, for go-maintenance's tasks
+and v1.harness.layout-lint.
 
 ## Second mise profiles
 
 claude-plugins' `mise.ci.toml` and ai-hosting's `mise.bench.toml` each add a mise profile beside
-`agent`, and the layout doesn't yet say whether a repository may have one. Until it does,
-the lint allows them, and a tool's `.state/` beside `.agent/state/`.
+`agent`, which agent-separation.md's "A repository ships no profile beyond `agent`" forbids.
+`plan go-maintenance` decided to allow a profile that holds only tools and is named for the
+`MISE_ENV` that reads it; go-maintenance.foundations amends the page. The lint allows such a
+profile, and a tool's `.state/` beside `.agent/state/`.
 
 ## Defects
 
