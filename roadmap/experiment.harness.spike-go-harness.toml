@@ -8,7 +8,7 @@ durability, compaction, tools, skills, MCP, hooks, recursive child agents, and a
 in a web lab. Decides the harness library, `go-harness` or `go-agent` beside go-ai, its name, and
 its surface; comparison with application harnesses is `harness-conformance`'s.
 '''
-repos = ["spike-go-harness"]
+repos = ["spike-go-harness", "web-components"]
 root = "spike-go-harness"
 remote = "https://github.com/JaimeStill/spike-go-harness.git"
 path = "~/experiments/spike-go-harness"
@@ -94,6 +94,7 @@ summary = '''
 The `lab` service on go-web-sdk and its client, by `webappgen new service-app`, on JSONL sessions:
 the streamed thread, the composer, approvals inline, and a picker over Torii's aliases.
 '''
+repos = ["spike-go-harness", "web-components"]
 
 [tasks.lab-sessions]
 name = "The lab's session controls"
