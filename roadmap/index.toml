@@ -4,6 +4,7 @@ active = [
   "experiment.harness.spike-go-harness",
   "experiment.auth.spike-access-model",
   "frontier-models",
+  "go-maintenance",
 ]
 
 planned = [
@@ -36,7 +37,6 @@ backlog = [
   "examples",
   "bunrei-backlog",
   "harness-conformance",
-  "go-maintenance",
   "capstone-graduation",
   "hosting-backlog",
   "post-v1",
