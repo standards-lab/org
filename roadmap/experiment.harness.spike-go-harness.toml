@@ -117,6 +117,7 @@ summary = '''
 JSONL and PostgreSQL streams measured on append latency, resume cost, crash recovery, concurrency,
 and growth, shown in the lab.
 '''
+repos = ["spike-go-harness"]
 
 [tasks.hooks]
 name = "Lifecycle hooks"
