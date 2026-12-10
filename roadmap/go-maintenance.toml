@@ -43,6 +43,7 @@ order = [
   "go-storage",
   "data-messaging",
   "libraries-l1",
+  "sqlate-requirements",
   "libraries-l2",
   "docproc",
   "libraries-l3",
@@ -70,9 +71,9 @@ proof = "Each repository's currency command exits 0, or reports only held items,
 [tasks.sqlate]
 name = "sqlate current, with a total past the last page"
 summary = '''
-A counted page's total from a scalar-subquery count, so a page past the last reports it; the
-extension match exported for go-database; a CI integration job; the live `text` helper's lost Scan
-error; pgvector's forms tests on `sqlint.Lint`; the shared `scripts/currency.sh` fixed at its
+A counted page's total from a one-row count joined to the page, so a page past the last reports it;
+the extension match exported for go-database; a CI integration job; the test helpers' lost Scan
+errors; pgvector's forms tests on `sqlint.Lint`; the shared `scripts/currency.sh` fixed at its
 origin; `[remote] checks`; pgvector 1.0.0. Released `v0.9.0` and `postgres/v0.10.0` (Decisions).
 '''
 repos = ["sqlate"]
@@ -90,7 +91,7 @@ repos = ["go-core"]
 name = "go-storage current"
 summary = '''
 A multipart `Put` in `s3` holds no more than it reads ahead (part_size × (concurrency + 2)), and
-transfermanager's log output goes through the application's logger; `up` and `down` take a group;
+transfermanager writes nothing to the standard logger; `up` and `down` take a group;
 the shared currency script; its currency, transfermanager v0.6 included.
 '''
 repos = ["go-storage"]
@@ -98,10 +99,10 @@ repos = ["go-storage"]
 [tasks.data-messaging]
 name = "go-database and go-messaging current"
 summary = '''
-go-database's admin readiness calls sqlate's exported extension match, gains a CI integration job,
-and fixes its `text` helper's lost Scan error; pgvector 1.0.0. go-messaging's `nats.Config` gains
-credentials and `Start`'s error stops printing a token; `memory/test` `TestLateOutcomeIgnored`
-waits on its event; `up` and `down` take a group. Both take sqlate v0.9.0 and their currency.
+go-database's admin readiness calls sqlate's exported extension match and gains a CI integration
+job; pgvector 1.0.0. go-messaging's `nats.Config` gains credentials and `Start`'s error stops
+printing a token; `memory/test` `TestLateOutcomeIgnored` waits on its event; `up` and `down` take a
+group. Both take the shared currency script, sqlate v0.9.0, and their currency.
 '''
 repos = ["go-database", "go-messaging"]
 
@@ -113,14 +114,33 @@ go-observability, and web-foundation take their currency.
 '''
 repos = ["go-web-sdk", "go-cli-sdk", "go-observability", "web-foundation"]
 
+[tasks.sqlate-requirements]
+name = "sqlate's sub-modules on its own releases"
+summary = '''
+sqlint requires sqlate v0.9.0 and releases `sqlint/v0.5.1`; pgvector requires `postgres/v0.10.0`
+and, through a requirement PR after that tag, sqlint v0.5.1, tagging nothing since its package
+imports only the standard library. The root changelog names pgvector's own changelog.
+'''
+repos = ["sqlate"]
+proof = "sqlate's currency exits 0 with its check passing, and `sqlint/v0.5.1` is released."
+
 [tasks.libraries-l2]
 name = "The second-layer libraries current"
 summary = '''
 blobfs reports sqlate v0.9.0's total past the last page; go-ai's `tools/infer` tests stop reading
 test data across modules; the two Go templates adopt the shared currency script, whose `upgrade`
-moves action pins; web-icons and web-app-sdk take their currency.
+moves action pins; web-icons and web-app-sdk take their currency; go-messaging takes `sqlint/v0.5.1`
+and tags nothing.
 '''
-repos = ["blobfs", "go-ai", "go-web-sdk-template", "go-cli-sdk-template", "web-icons", "web-app-sdk"]
+repos = [
+  "blobfs",
+  "go-ai",
+  "go-web-sdk-template",
+  "go-cli-sdk-template",
+  "web-icons",
+  "web-app-sdk",
+  "go-messaging",
+]
 
 [tasks.docproc]
 name = "docproc current"
@@ -142,7 +162,9 @@ repos = ["docinfer", "web-components"]
 name = "go-web-service current"
 summary = '''
 Its retracted indirect `github.com/pierrec/lz4/v4 v4.1.28` moved; the stale `origin/adopt` and
-`origin/architecture` branches removed; its currency.
+`origin/architecture` branches removed; sqlate v0.9.0, which changes its organization database
+test's assertion on `COUNT(*) OVER () AS sqlate_total`; go-web-sdk v0.22.0, whose `web.DecodeJSON`
+answers 400 to a body with invalid UTF-8 or an unpaired surrogate escape; its currency.
 '''
 repos = ["go-web-service"]
 
