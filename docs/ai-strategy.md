@@ -306,6 +306,19 @@ and its surface. go-ai stays the stateless model client.
 chat's tools and resources and ingests them as items (`capstone.data-intelligence.mikoshi`'s
 `connectors`), not to a docproc MCP runner.
 
+**Reference: URSA.** [lanl/ursa](https://github.com/lanl/ursa), read at v0.18.1 and not run, is a
+Python agent application on LangChain and LangGraph. It's a design reference, not a dependency. For
+`subagents`, its team delegates through tools, and its symposium runs members in parallel through
+work, review, and revision, records a failed member's failure as its result, and then synthesizes.
+Its hypothesis orchestrator lets a child read its peers' files and refuses writes to them. For the
+final tool, its execution agent has a model check the work against the request before finishing, and
+stops after 3 incomplete reviews with no tool use between them; a review it can't parse counts as
+complete, which the harness shouldn't copy. For `compaction`, it summarizes at 70% of the model's
+context window, or at 50,000 tokens when the window is unknown, and keeps the last 20 messages:
+starting values that nothing here has measured. It also rebuilds another model's turns from their
+text and tool calls alone, because replaying one model's reasoning to another can return a 400 on
+the Responses API; `media-routing` checks the case live over Chat Completions.
+
 **Home.** `~/experiments/spike-go-harness`, remote
 [JaimeStill/spike-go-harness](https://github.com/JaimeStill/spike-go-harness), set up by
 `plan experiment.harness.spike-go-harness` with the capstone paused.
