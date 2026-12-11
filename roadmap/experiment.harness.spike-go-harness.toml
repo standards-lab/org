@@ -162,7 +162,13 @@ repos = ["spike-go-harness", "web-components"]
 
 [tasks.artifacts]
 name = "Artifacts"
-summary = "The artifact store, references in tool results, and the artifact event, shown in the lab."
+summary = '''
+The artifact store, references in tool results, and the artifact event, shown in the lab. It also
+bounds the memory stored media takes, since an open session now loads every branch's images and
+clips: each image and clip moves into a store blob when stored, its entry keeping a reference, and
+sessions stored inline still read. Done when a test shows an open session's heap doesn't grow with
+its stored media, inverting `TestService_HoldsEveryStoredImageOfASessionWhileItsAnswerRuns`.
+'''
 
 [tasks.compaction]
 name = "Compaction"
@@ -229,7 +235,7 @@ before `toolkit-measurement`. The measurements and the answer rest on the review
 name = "The toolkit measured"
 summary = '''
 The command tool alone against the full toolkit, on `agent` and `frontier`. The `frontier` ledger
-stands at 91 of its 120 requests after `tools`, with 24 kept for this task.
+stands at 95 of its 120 requests after `media-routing`, with 24 kept for this task.
 '''
 
 [tasks.compaction-measurement]
