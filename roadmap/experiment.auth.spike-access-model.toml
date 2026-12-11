@@ -21,6 +21,7 @@ order = [
   "events",
   "sharing",
   "dataset",
+  "review",
   "measurement",
   "spicedb",
   "answer",
@@ -82,6 +83,18 @@ summary = '''
 The generator at 100,000 and 1 million documents, and the expected pages and totals computed
 independently of the SQL.
 '''
+
+[tasks.review]
+name = "The access model reviewed"
+summary = '''
+A review with the architect, layer by layer, of the access model's terms and every feature of the
+capability: subjects, resources, roles, capabilities, grants and the scope predicate, nested
+groups, label sets, management, events, sharing, the service, and warden. A terms page in docs/
+defines each term once, and every page, identifier, route, and warden command follows it. Fixes,
+renames and behavior changes included, land in the task, with the standing databases reloaded and
+the full-size proof rerun; a fix too large for the session becomes its own task before `answer`.
+'''
+proof = "The terms page, and every page, identifier, route, and warden command matching it, with the check, the integration suite, and the full-size proof passing."
 
 [tasks.measurement]
 name = "The SQL measured"
