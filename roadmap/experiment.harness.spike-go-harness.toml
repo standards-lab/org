@@ -27,13 +27,17 @@ order = [
   "store-measurement",
   "hooks",
   "tools",
+  "media-routing",
   "artifacts",
   "compaction",
   "skills",
   "background-tasks",
+  "lab-checkpoint",
   "subagents",
   "mcp",
   "mcp-extensions",
+  "sandbox-seam",
+  "lab-review",
   "toolkit-measurement",
   "compaction-measurement",
   "answer",
@@ -60,7 +64,7 @@ name = "Request controls and failure handling"
 summary = '''
 Forcing the call, reasoning sent back, max output tokens, parallel calls, bounded retry, and a
 parse-error 500 answered with a corrected request, never a blind resend; the Torii key issued;
-also on `frontier` once that alias exists.
+also on `frontier`.
 '''
 
 [tasks.sessions]
@@ -92,13 +96,21 @@ summary = "go-core's Apache-2.0 `LICENSE`, and the `main` ruleset every spike ca
 name = "The lab's shell"
 summary = '''
 The `lab` service on go-web-sdk and its client, by `webappgen new service-app`, on JSONL sessions:
-the streamed thread, the composer, approvals inline, and a picker over Torii's aliases.
+the streamed thread, the composer, approvals at the thread's end, each showing a command's
+model-written description, and Session settings, whose Model select lists Torii's aliases. Released
+web-foundation v0.6.0 (the Code lines preference) and web-components v0.6.0 (`sl-call-decisions`,
+the outcome label), v0.7.0 (call conditions, the composer's minimum rows, the Code lines row), and
+v0.8.0 (the composer's description).
 '''
 repos = ["spike-go-harness", "web-foundation", "web-components"]
 
 [tasks.lab-sessions]
 name = "The lab's session controls"
-summary = "Branching, forking, and deleting sessions in the lab, and listing and revoking \"always\" rules."
+summary = '''
+Branching, forking, and deleting sessions in the lab, and listing and revoking "always" rules, each
+action a glyph alone, with no hint, the version the architect kept. Released web-components v0.9.0
+(per-item actions in `sl-chat-thread`).
+'''
 
 [tasks.store-blob]
 name = "The blob store backend"
@@ -115,23 +127,38 @@ an integration tier.
 name = "The stream backends compared"
 summary = '''
 JSONL and PostgreSQL streams measured on append latency, resume cost, crash recovery, concurrency,
-and growth, shown in the lab.
+and growth by `mise run measure`, with benchstat and throwaway storage, in
+`docs/store-measurement.md`; and the lab's `store` block, which picks the backend, shown read-only
+in Settings.
 '''
 repos = ["spike-go-harness"]
 
 [tasks.hooks]
 name = "Lifecycle hooks"
 summary = '''
-Observers and interceptors at session start, resume, and end, around model calls, tool calls, and
-compaction, at sub-agent start and end, stop, and error; never past policy.
+Interceptors ahead of each model call and around each tool call, in `hook`, never past policy, and
+`AnswerStart` on the event stream, which is the observer.
 '''
 
 [tasks.tools]
 name = "Tool results and images"
 summary = '''
-Content parts, images in and out, an image viewer in the toolkit, and an explicit signal when a model
-takes no images.
+Image parts in tool results, sent in a user message after the turn's outputs, with go-ai unchanged;
+`Agent.Images` and the `ImagesWithheld` event for a model that takes none; `fs_view`, from
+`Toolkit.View`; and images in the lab, set per model alias. Released web-components v0.10.0 (images
+and captions in `sl-chat-thread`, attachments in `sl-composer`).
 '''
+
+[tasks.media-routing]
+name = "Images and audio handed to capability models"
+summary = '''
+An image or clip the session's model can't take is handed to `vision` or `audio` by itself, ahead of
+the next model call, and the description or transcript is stored as a tool call and its output. The
+nested `media` module holds the hook and its two tools, which the model may also call. The lab takes
+audio attachments, converted to WAV in the browser. Releases web-components v0.11.0. Needs `vision`
+and `audio` on the spike's Torii key.
+'''
+repos = ["spike-go-harness", "web-components"]
 
 [tasks.artifacts]
 name = "Artifacts"
@@ -140,8 +167,11 @@ summary = "The artifact store, references in tool results, and the artifact even
 [tasks.compaction]
 name = "Compaction"
 summary = '''
-Token accounting from reported usage and `Tokenize`, layered compaction (old tool outputs cleared,
-then summary checkpoints), pinned entries, and usage per answer and session.
+Token accounting from reported usage, layered compaction (old tool outputs cleared, then summary
+checkpoints), pinned entries, usage per answer and session, and its hook points. It counts image
+tokens, since an inline image is sent again on every model call. Torii serves tokenize only on
+`embedding`, so go-ai's `Tokenize` gets 404 on `agent` and `frontier`: the plan chooses between
+reported usage alone and a tokenize route on `agent`, whose tokenizer wouldn't count for gpt-5.2.
 '''
 
 [tasks.skills]
@@ -152,11 +182,19 @@ summary = "The Agent Skills format from an `fs.FS`, its catalog, and loading on 
 name = "Background tasks"
 summary = "Background tasks delivered at the next model call, their limit, and wake."
 
+[tasks.lab-checkpoint]
+name = "The lab tried partway"
+summary = '''
+The architect runs the lab by hand with everything built through `background-tasks`, before
+`subagents` adds to its screens. The findings are fixed here, or left to `lab-review` when they can
+wait.
+'''
+
 [tasks.subagents]
 name = "Child agents"
 summary = '''
-Child agents in the recursive `agent`: definitions, start, relay, stop, a running limit, and a
-paused child's approvals through its parent, lifted from Mikoshi's app code.
+Child agents in the recursive `agent`: definitions, start, relay, stop, a running limit, a paused
+child's approvals through its parent, lifted from Mikoshi's app code, and its hook points.
 '''
 
 [tasks.mcp]
@@ -170,20 +208,42 @@ prompts, and elicitation through the policy's ask.
 name = "MCP extensions"
 summary = "Skills over MCP, the extension seam, and Tasks polyfilled by the harness."
 
+[tasks.sandbox-seam]
+name = "The command sandbox as a seam"
+summary = '''
+The command sandbox exported as a `toolkit.Sandbox` interface the host chooses at `toolkit.New`,
+designed for a second platform, such as macOS's Seatbelt, too. The Linux implementation moves into
+its own package, and its escape tests become a `sandboxtest` suite every implementation passes.
+'''
+
+[tasks.lab-review]
+name = "The harness and the lab reviewed whole"
+summary = '''
+The architect runs the lab by hand, every feature together in long sessions, from one written
+walk-through, and reviews both what it does and how it looks, at 390px and 1280px, light and dark.
+The plan rounds settle the findings and the task fixes them; one too large becomes its own task
+before `toolkit-measurement`. The measurements and the answer rest on the reviewed harness.
+'''
+
 [tasks.toolkit-measurement]
 name = "The toolkit measured"
-summary = "The command tool alone against the full toolkit, on `agent` and `frontier`."
+summary = '''
+The command tool alone against the full toolkit, on `agent` and `frontier`. The `frontier` ledger
+stands at 91 of its 120 requests after `tools`, with 24 kept for this task.
+'''
 
 [tasks.compaction-measurement]
 name = "Compaction measured"
 summary = '''
-Long sessions on `agent`, and `frontier` once it exists, whose answers must stay correct across
-repeated compactions, and compaction refined from them.
+Long sessions on `agent` and `frontier` whose answers must stay correct across repeated compactions,
+and compaction refined from them; and `mise run measure` run again on a recorded lab session, in
+place of the stand-in `storetest/session.jsonl`.
 '''
 
 [tasks.answer]
 name = "The answer"
 summary = '''
 The library recommendation: `go-harness` or `go-agent` on go-ai, its name and surface, written
-under "The answer".
+under "The answer". It weighs the store's slow paths (`docs/store-measurement.md`, "The slow paths")
+and storing a final tool's run success (`docs/hooks.md`, "What is and isn't shown").
 '''
