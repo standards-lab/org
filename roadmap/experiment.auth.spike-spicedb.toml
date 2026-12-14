@@ -1,0 +1,68 @@
+name = "SpiceDB as the access authority"
+summary = '''
+Can SpiceDB be the access authority for a system of record, behind a provider boundary, with exact
+lists and no copy of its relationships? Directories and files on blobfs, with access that flows down
+to restricted directories, and a small service built on preliminary `go-access`, `go-access/spicedb`,
+and `go-access/postgres`. Decides those libraries' shape, and whether OpenFGA needs a look
+(`auth-strategy.md` §2, §3, §9, §10).
+'''
+repos = ["spike-spicedb"]
+root = "spike-spicedb"
+remote = "https://github.com/JaimeStill/spike-spicedb.git"
+path = "~/experiments/spike-spicedb"
+order = [
+  "foundation",
+  "access-model",
+  "lists",
+  "library-design",
+  "libraries",
+  "service",
+  "proof",
+  "answer",
+]
+context = ["standards-lab/context/auth-strategy.md"]
+
+[tasks.foundation]
+name = "SpiceDB running"
+summary = '''
+SpiceDB and PostgreSQL for development, the first schema validated in the check, and a program that
+builds a blobfs tree, writes its relationships, and checks one scenario. No library or service yet.
+'''
+proof = "The program prints each check's expected and actual answer, a restricted directory and a revoked grant included, and exits 0."
+
+[tasks.access-model]
+name = "The access model"
+summary = '''
+The scenarios, the full schema that answers them, the ontology page, and the depth limit tested. If
+SpiceDB can't express the model cleanly, the spike stops for OpenFGA to be reconsidered.
+'''
+
+[tasks.lists]
+name = "Exact lists"
+summary = '''
+Directory pages, "shared with me", and search, from the caller's grants and the tree in SQL, tried
+directly against SpiceDB, with its lookup measured. The same stop applies.
+'''
+
+[tasks.library-design]
+name = "The libraries designed"
+summary = "The three libraries' interfaces, from what the first tasks needed and SpiceDB's best practices."
+
+[tasks.libraries]
+name = "The preliminary libraries"
+summary = "`go-access`, `go-access/spicedb`, and `go-access/postgres` as nested modules, with a conformance suite."
+
+[tasks.service]
+name = "The small service"
+summary = "A service over directories and files that uses only those libraries."
+
+[tasks.proof]
+name = "The proof"
+summary = '''
+Lists against an independent evaluator at scale, failures of either store, the delay after a revoke,
+and the cost of running one instance per system of record.
+'''
+
+[tasks.answer]
+name = "The answer"
+summary = "The recommendation, written under \"The answer\", and what graduates."
