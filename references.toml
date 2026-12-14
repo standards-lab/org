@@ -137,6 +137,10 @@ archived = true
 remote = "https://github.com/JaimeStill/spike-s3-storage.git"
 archived = true
 
+[repos.spike-access-model]
+remote = "https://github.com/JaimeStill/spike-access-model.git"
+archived = true
+
 [repos.spike-harness-driver]
 remote = "https://github.com/JaimeStill/spike-harness-driver.git"
 
