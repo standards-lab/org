@@ -7,8 +7,7 @@ overrides; atomic multi-event appends (JetStream batch publish); a Postgres `SKI
 of go-messaging's work-queue contract; go-messaging's nats `Read` outliving its context during
 ordered-consumer re-creation; consuming `bunrei.work.dead.parked`; honoring the gateway's
 `RetryAfter`; go-core's `processtest.Process` exposing Kill or a PID, and a reactor group as one
-lifecycle participant; go-core's lifecycle doubling error prefixes; Bunrei's image for arm64;
-capstone-bunrei's `upgrade` also moving action and Dockerfile pins, as capstone-mikoshi's does.
+lifecycle participant; go-core's lifecycle doubling error prefixes; Bunrei's image for arm64.
 '''
 repos = ["capstone-bunrei", "docinfer", "go-messaging", "go-core", "capstone-mikoshi"]
 root = "capstone-bunrei"

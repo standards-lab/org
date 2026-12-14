@@ -50,8 +50,8 @@ serializable isolation with a retry on the driver's serialization-failure class.
   lowering the JIT threshold for the session, avoids it. The evidence section of
   [spike-blobfs](https://github.com/JaimeStill/spike-blobfs)'s `REVIEW.md` has the measured
   numbers.
-- **An exact total reads the whole directory.** The window count that produces an exact total costs
-  in proportion to the directory's own size, never the whole tree, but a directory with tens of
+- **An exact total reads the whole directory.** The count that produces an exact total costs in
+  proportion to the directory's own size, never the whole tree, but a directory with tens of
   thousands of files should read its total once, on the first page, and walk the rest by cursor with
   `query.TotalNone`.
 - **The baseline engine has no tree lock.** A consumer on an engine without a native one must

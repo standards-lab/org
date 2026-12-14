@@ -49,7 +49,7 @@ ConnectX-7 carries about 185 Gb/s of RDMA. Three host behaviours shape the setup
   published port. All four hosts set `net.ipv4.ip_nonlocal_bind = 1` persistently, so the bind
   succeeds first: the GB10s and framework-2 in `/etc/sysctl.d/90-nonlocal-bind.conf`, the
   Framework in `60-tailnet-bind.conf`. `docker network connect bridge <container>` fixes a
-  container already stranded.
+  row already stranded, and `hosting gateway up` fixes Torii or Grafana.
 
 ## Inputs for later goals
 

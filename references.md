@@ -279,7 +279,8 @@ c0c8267; herald c697566; and, for its fixtures, go-web-sdk-template 7e5f330 and 
 ### [capstone-mikoshi](https://github.com/JaimeStill/capstone-mikoshi)
 Mikoshi, capstone.data-intelligence's knowledge service: data contexts over files, records, and
 analyses, hybrid search, and a context-scoped chat. Its `sdk/agent` loop is spike-go-harness's
-starting point, read with its `domain/chat` and `web/`; paused while the spike runs.
+starting point, read with its `domain/chat` and `web/`; paused while the spike runs. Lineage:
+web-components e5c86d6 (v0.11.0), its `CodeLines`, copied to `web/src/components/code-lines.ts`.
 
 ## Experiments — archived spikes
 

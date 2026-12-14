@@ -1,39 +1,33 @@
-# The agent-separation layout's open items
+# The agent-separation layout's defects
 
 harness.layout put every repository in the layout of architecture's
 `principles/agent-separation.md`: `.agent/` with `.agent/state/`, Go tests in each package's
-`test/`, `mise-tasks/` with an `agent` profile. These items remain, for go-maintenance's tasks
-and v1.harness.layout-lint.
-
-## Second mise profiles
-
-claude-plugins' `mise.ci.toml` and ai-hosting's `mise.bench.toml` each add a mise profile beside
-`agent`, which agent-separation.md's "A repository ships no profile beyond `agent`" forbids.
-`plan go-maintenance` decided to allow a profile that holds only tools and is named for the
-`MISE_ENV` that reads it; go-maintenance.foundations amends the page. The lint allows such a
-profile, and a tool's `.state/` beside `.agent/state/`.
+`test/`, `mise-tasks/` with an `agent` profile. These defects remain.
 
 ## Defects
 
-- go-core and sqlate wait on CI inside `[remote] merge`, not through marathon 0.23.0's
-  `[remote] checks` key.
-- go-storage's container tasks and go-messaging's compose tasks, `up` and `down`, take no group,
-  unlike release-and-ci.md's `db:up` and `db:down`.
-- go-ai's `tools/infer/integration/harness.go` and docinfer's
-  `cmd/docinfer/integration/run_test.go` read the root module's `integration/testdata` through
-  `../../../`, across modules, and fail when it is absent; tests-and-docs.md, "The unit tier",
-  says such a test skips.
-- docproc's tooltest stand-ins break under `go test -cover`, and docproc's `tools/ooxml` currency
-  reports the root's marathon pin as its own.
-- go-web-service keeps the stale remote branches `origin/adopt` and `origin/architecture`.
 - On the architect's machine, `/usr/bin/node` (v26.12.0) precedes mise's pinned 26.13.1 on PATH
   under `mise run`.
-- macOS's bash 3.2 lacks `mapfile`, which capstone-mikoshi `web/`'s shell step uses, if Mikoshi
-  supports macOS. Under bash before 4.1, an agent file task's `exec <step script> "$@"` under
-  `set -u` may fail with "unbound variable" given no arguments; webappgen's tasks use
-  `${1+"$@"}`, or no `"$@"`. Neither is verified on bash 3.2.
-- docs-corpus's `email/generated/manifest.json` `note` says the generator runs as
-  `MISE_ENV=fixtures mise run fixtures`, but docs-corpus has no `fixtures` profile or task.
-- docs-corpus's probe minimums (`tools/coverage/probe`) restate the mise pins by hand, so a
-  `mise run upgrade` that moves a conda tool or ImageMagick fails
-  `TestMinimumsAreTheVersionsMisePins` until they're edited.
+- The shared `scripts/currency.sh` fails in every mode under macOS's bash 3.2, which lacks
+  `mapfile`: in sqlate, each copy, and docs-corpus's and capstone-mikoshi's variants. Their
+  `upgrade` mode, docproc's `scripts/currency.sh` and `tools/currency.sh`, and capstone-bunrei's
+  `scripts/currency-dockerfile.sh` run `sed -i -E`, which BSD sed is expected to reject, untested.
+  The fix starts in sqlate's script, and each copy takes it. Check bash 3.2 behavior in the
+  `bash:3.2.57-alpine3.25` container. A plain `"$@"` under `set -u` forwards no arguments correctly
+  there, so a task needs no `${1+"$@"}`.
+- docproc's `tools/currency.sh` and `tools/mail`'s `currency` and `upgrade` tasks match a hold's
+  name as a regular expression; `scripts/currency.sh` matches it literally.
+- The web repositories' currency says nothing when the chrome-headless-shell pin is ahead of the
+  Stable channel, since `mise outdated` reports only older pins.
+- go-web-service's slab prints the NATS URL whole in its connection errors
+  (`tools/slab/events/broker.go`), any credentials in it included, and has no flags for the
+  credentials go-messaging/nats v0.11.0 takes.
+- go-web-service's Grafana, for local development, gives anonymous users the Admin role
+  (`compose/grafana/Dockerfile`). The fix is a sign-in: Grafana is ending every anonymous role but
+  Viewer, Viewer can't use Explore, and `viewers_can_edit` is deprecated too.
+- webappgen's `inject service-app` anchors on go-web-sdk-template's exact tool versions
+  (`internal/serviceapp/config.go`), so it refuses a service that has run `mise run upgrade`.
+- webappgen's starter `scripts/currency.sh`, which every written project gets, ignores a failed
+  lookup of typescript-eslint's peer range or vite's rolldown range, each nested in another lookup.
+- capstone-bunrei's check runs no shellcheck and no shell tests, though it has
+  `scripts/currency-dockerfile.sh` of its own.

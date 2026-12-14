@@ -59,11 +59,3 @@ Recorded with what would need to become true before each moves to a scheduled ta
   covers its engine's `RETURNING` forms, and its native statements either have no standard-tier twin
   or, like its hold, change the statement's shape, a locking read against the baseline's update. Trigger: a library with a genuine
   same-shape statement pair across two engines.
-- **A cheaper counted page on PostgreSQL.** The counted collection read's window count holds every
-  filtered row before it pages, where a count in a scalar subquery beside a page that walks the
-  index would stop early. The subquery repeats the base's and the filters' placeholders, which
-  PostgreSQL's numbered parameters allow, and on PostgreSQL one statement shares one snapshot, so
-  the total cannot disagree with the page; the form is an overlay of the counted pattern for that
-  engine alone. Trigger: the plan-cost log in sqlate's integration tier, or a consumer measuring
-  the window as its own bottleneck.
-

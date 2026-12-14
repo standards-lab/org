@@ -1,7 +1,10 @@
 name = "ai-hosting's backlog"
 summary = '''
 Fixes to Torii and the model store. `frontier-model-swap` has a deadline: gpt-5.2 retires on
-2027-06-08.
+2027-06-08. Two small fixes wait for a session in ai-hosting: `hosting gateway status` exits 1
+without naming a missing Torii or Grafana container; and mounting the Foundry key's directory, as
+the UI's password file's is, might remove the Torii restart from `docs/gateway.md`'s "Replacing the
+Foundry key".
 '''
 repos = ["ai-hosting"]
 order = ["frontier-model-swap", "vision-overflow-formats", "model-pull-footprint"]
