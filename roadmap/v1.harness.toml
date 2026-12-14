@@ -108,9 +108,9 @@ repos = ["claude-plugins", "web-components", "capstone-mikoshi"]
 name = "A lint for the agent-separation layout"
 summary = '''
 A lint holds each repository to the layout harness.layout set up: the ignore lines,
-`mise.agent.toml`, the settings `env`, and Go test placement. Until the linked note's question on
-second mise profiles is settled, the lint allows a tool's `.state/` beside `.agent/state/`, and
-claude-plugins' `mise.ci.toml` and ai-hosting's `mise.bench.toml`.
+`mise.agent.toml`, the settings `env`, and Go test placement. The lint allows a profile that holds
+only tools and is named for its `MISE_ENV`, as agent-separation.md allows, and a tool's `.state/`
+beside `.agent/state/`.
 '''
 repos = ["claude-plugins"]
 context = ["standards-lab/context/agent-layout.md"]

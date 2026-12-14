@@ -41,7 +41,9 @@ them (`web-client.md`, "The stack"): the context-tree browser, which v1.client.r
 hierarchy needs, and the citations, facet filters, lineage walk, and signal-flow view into
 web-components, which already holds the chat thread, stage timeline, search results, and upload
 dropzone that Mikoshi composes; stream subscription and context selection into web-app-sdk; and the
-event relay into go-web-sdk beside its SSE writer. After capstone.data-intelligence (plan,
+event relay into go-web-sdk beside its SSE writer. Mikoshi's `CodeLines` copy and
+`sl-call-decisions` give way to web-components', the latter first gaining paused sub-agents' calls,
+counts across agents, and links to waiting agents. After capstone.data-intelligence (plan,
 2026-11-27).
 '''
 
