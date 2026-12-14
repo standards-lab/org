@@ -312,6 +312,12 @@ Asked whether go-storage's `Client` interface holds over S3, with an aws-sdk-go-
 validated against SeaweedFS's S3 gateway, and whether the blobfs CLI runs unchanged on it. Its
 `s3` module became go-storage's `s3` provider.
 
+### [spike-access-model](https://github.com/JaimeStill/spike-access-model)
+Asked whether authorization evaluated as SQL, in a service's own database, can support document
+sharing with no relationship store. Answered yes for its decisions and exact lists, with its cost
+unmeasured. The direction moved to SpiceDB, which spike-spicedb tests, so it is archived before
+experiment.auth's intake.
+
 ### [spike-harness-driver](https://github.com/JaimeStill/spike-harness-driver)
 Asked whether Go can drive an external agent harness (Pi, Claude Code, OpenCode) as the
 infrastructure for agentic work. Answered yes, with a harness-session and a model-client

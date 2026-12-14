@@ -10,6 +10,9 @@ each alternative; each consuming service's domain-architecture page (go-web-serv
 `docs/domain-architecture.md`) states how its domains
 apply the contract, and `service-organization.md` holds the runtime cross-service rules.
 
+**Under test:** `experiment.auth.spike-spicedb` tests SpiceDB as each system of record's access
+authority. Build nothing on §2, §3, §9, or §10 until the intake rewrites them.
+
 ## 1. Authentication
 
 Standard tier: OAuth 2.0, OpenID Connect, JWT; Keycloak is the declared provider, Entra the
@@ -136,12 +139,24 @@ across services on the `(issuer, subject claim)` pair.
 - **An externalized relationship store** (SpiceDB, OpenFGA, Ory Keto): must mirror invariants only
   the database enforces, a permanent dual write, and every candidate caps filtering a paged
   collection by permission.
-- **Keycloak's native Authorization Services**: native tier with no Entra equivalent, putting the
-  whole model on the port list.
-- **PostgreSQL row-level security**: engine-binds the whole model.
-- **Fetch-then-check on a single-row read**: the list path filters in SQL anyway, leaving two
-  mechanisms that can disagree.
-- **`ltree` or a materialized text path** for lineage: native tier on the hottest predicate, or a
-  prefix known only at runtime, so the subtree test scans.
+- **Keycloak's native Authorization Services**, **PostgreSQL row-level security**,
+  **fetch-then-check on a single-row read**, and **`ltree` or a materialized text path**: see the
+  [design page](../docs/auth-strategy.md#10-alternatives-considered).
 
 ## Answers · experiment.auth
+
+### Answer · experiment.auth.spike-access-model
+
+**Question:** Can SQL in the service's own database authorize document sharing, with no
+relationship store?
+
+**Answer:** Yes for decisions and exact lists; cost not measured.
+
+1. One predicate decides unit, document, and service-wide grants, with nested groups, labels, and
+   sharing. Proven by the integration suite.
+2. Lists match an evaluator without SQL, up to 1 million documents. Proven by the full-size
+   run, which sampled 100-row pages.
+3. Not done: latency, query plans, the SpiceDB comparison.
+
+[The answer](https://github.com/JaimeStill/spike-access-model/blob/main/context/README.md#the-answer)
+· [spike-access-model](https://github.com/JaimeStill/spike-access-model)

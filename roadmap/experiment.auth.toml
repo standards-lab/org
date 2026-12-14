@@ -1,8 +1,8 @@
 name = "The auth experiments"
 summary = '''
-The spikes that test the auth strategy before v1.auth builds from it: spike-access-model runs
-first, beside experiment.harness, since its answer shapes go-auth's schema, then spike-identity.
-Then one intake.
+The spikes that test the auth strategy before v1.auth builds from it: spike-access-model answered
+for authorization in SQL, spike-spicedb tests SpiceDB as the access authority, then spike-identity
+runs. Then one intake.
 '''
 repos = []
 order = ["intake"]
@@ -11,8 +11,8 @@ context = ["standards-lab/context/auth-strategy.md"]
 [tasks.intake]
 name = "The auth intake"
 summary = '''
-Run by `marathon intake experiment.auth` once spike-access-model and spike-identity have their
-answers in `auth-strategy.md`. Decides what v1.auth builds: go-auth's grant schema and scope
-predicate, whether a relationship store keeps its trigger, go-auth's identity surface, and the
-browser's login. It archives both spikes.
+Run by `marathon intake experiment.auth` once spike-spicedb and spike-identity have their answers in
+`auth-strategy.md`, beside spike-access-model's. Decides what v1.auth builds: the access libraries
+and their engine, go-auth's identity surface, and the browser's login. It archives both spikes;
+spike-access-model already is.
 '''
