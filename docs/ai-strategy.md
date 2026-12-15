@@ -296,8 +296,13 @@ Hermes, Codex, or Claude Code, so it is not measured against them; that comparis
 one store of append-only streams and blobs (memory, JSONL, blob, and PostgreSQL backends, the JSONL
 and PostgreSQL streams compared), with sessions and policy rules on it, durability, compaction,
 tools, skills, MCP on modelcontextprotocol/go-sdk in a sub-module with an extension seam, lifecycle
-hooks, recursive child agents, and artifacts, each exercised in a web lab against Torii's `agent`
-and `frontier` aliases.
+hooks, recursive child agents, agent files, an access check for the current user, plugins, and
+artifacts, each exercised in a web lab against Torii's `agent` and `frontier` aliases.
+
+**Standards.** It follows four open standards: Agent Skills (`skills`), MCP with its Skills and
+Tasks extensions (`mcp`, `mcp-extensions`), AGENTS.md (`agent-files`), and Agent Plugins (`plugins`).
+None of them defines an agent's profile as a file, so `agent-files` picks the closest convention.
+Agent2Agent, which connects separately run agents, is left out.
 
 **Decision it changes.** The harness library beside go-ai, `go-harness` or `go-agent`: its name
 and its surface. go-ai stays the stateless model client.

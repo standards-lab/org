@@ -4,9 +4,10 @@ What architecture gives an agent harness that embeds in any Go binary, on go-ai 
 interface, configured by its host program and constrained by its environment (the tools, MCP
 servers, and skills it reaches)? Built in layers from Mikoshi's `sdk/agent` (capstone-mikoshi
 `5d2e275`): one store of append-only streams and blobs, with sessions and policy rules on it,
-durability, compaction, tools, skills, MCP, hooks, recursive child agents, and artifacts, exercised
-in a web lab. Decides the harness library, `go-harness` or `go-agent` beside go-ai, its name, and
-its surface; comparison with application harnesses is `harness-conformance`'s.
+durability, compaction, tools, skills, MCP, hooks, child agents, agent files, access per user,
+plugins, and artifacts, exercised in a web lab. Decides the harness library, `go-harness` or
+`go-agent` beside go-ai, its name, and its surface; comparison with application harnesses is
+`harness-conformance`'s.
 '''
 repos = ["spike-go-harness", "web-foundation", "web-components"]
 root = "spike-go-harness"
@@ -31,11 +32,16 @@ order = [
   "artifacts",
   "compaction",
   "skills",
+  "skill-commands",
+  "artifact-types",
   "background-tasks",
   "lab-checkpoint",
   "subagents",
+  "agent-files",
+  "access-policy",
   "mcp",
   "mcp-extensions",
+  "plugins",
   "sandbox-seam",
   "lab-review",
   "toolkit-measurement",
@@ -163,26 +169,46 @@ repos = ["spike-go-harness", "web-components"]
 [tasks.artifacts]
 name = "Artifacts"
 summary = '''
-The artifact store, references in tool results, and the artifact event, shown in the lab. It also
-bounds the memory stored media takes, since an open session now loads every branch's images and
-clips: each image and clip moves into a store blob when stored, its entry keeping a reference, and
-sessions stored inline still read. Done when a test shows an open session's heap doesn't grow with
-its stored media, inverting `TestService_HoldsEveryStoredImageOfASessionWhileItsAnswerRuns`.
+Files that tools save in a session as named versions, shown in the lab, which renders HTML and SVG,
+and all media's bytes in store blobs, so an open session holds none. Released web-components v0.12.0
+and v0.13.0.
 '''
 
 [tasks.compaction]
 name = "Compaction"
 summary = '''
-Token accounting from reported usage, layered compaction (old tool outputs cleared, then summary
-checkpoints), pinned entries, usage per answer and session, and its hook points. It counts image
-tokens, since an inline image is sent again on every model call. Torii serves tokenize only on
-`embedding`, so go-ai's `Tokenize` gets 404 on `agent` and `frontier`: the plan chooses between
-reported usage alone and a tokenize route on `agent`, whose tokenizer wouldn't count for gpt-5.2.
+Token counts from reported usage and an estimate of what came since; old tool outputs cleared, then
+summary checkpoints; pinned entries; usage by model for each answer and session; and the
+`BeforeCompact` hook, shown in the lab. Released web-components v0.14.0.
 '''
 
 [tasks.skills]
 name = "Skills"
-summary = "The Agent Skills format from an `fs.FS`, its catalog, and loading on demand."
+summary = '''
+Agent Skills from sources a host names: a catalog for each answer, pinned loads, reloads of changed
+skills, scripts run from a checked cache, and a person's choice. The lab ships one skill.
+'''
+
+[tasks.skill-commands]
+name = "Skills run as commands"
+summary = '''
+A person runs a skill from the lab's composer, through a picker at 390px and 1280px, on the call
+`skills` built. Adds what that surface lacks: listing skills outside an answer, and skills offered to
+people only. Settings shows the lab's skills. Releases web-components. Begins from
+`docs/architecture.md`, "skill", "Open questions".
+'''
+repos = ["spike-go-harness", "web-components"]
+context = ["spike-go-harness/docs/architecture.md", "spike-go-harness/docs/skills.md"]
+
+[tasks.artifact-types]
+name = "Artifact types and a person's edits"
+summary = '''
+Artifact types a host registers, each with its rules for creating, checking, and showing one, so that
+slides, whiteboards, and the like can be added. A person's own edits save as versions. Shared live
+editing is weighed, not promised. Begins from `docs/architecture.md`, "artifact", "Open questions".
+'''
+repos = ["spike-go-harness", "web-components"]
+context = ["spike-go-harness/docs/architecture.md"]
 
 [tasks.background-tasks]
 name = "Background tasks"
@@ -193,26 +219,71 @@ name = "The lab tried partway"
 summary = '''
 The architect runs the lab by hand with everything built through `background-tasks`, before
 `subagents` adds to its screens. The findings are fixed here, or left to `lab-review` when they can
-wait.
+wait. Begins from `docs/lab.md`, "Known limits", and walks compaction and skills (steps 51 to 56) on
+the live `agent`. Checks `save_artifact`'s description against Azure's 1,024 characters. Fixes a
+flake in `lab/client/test/browser/chat.test.ts`, "the composer's field keeps its height", where
+50.109375 against 50.09375 fails about 1 run in 12. A provisional item must keep its id, or its
+playing clip stops.
 '''
 
 [tasks.subagents]
 name = "Child agents"
 summary = '''
 Child agents in the recursive `agent`: definitions, start, relay, stop, a running limit, a paused
-child's approvals through its parent, lifted from Mikoshi's app code, and its hook points.
+child's approvals through its parent, lifted from Mikoshi's app code, and its hook points. A
+definition is plain data a file can fill in, so `agent-files` fits without rework. Begins from
+`docs/architecture.md`, "agent", "Open questions", and "hook", on how a call that a hook adds is
+stored.
 '''
+
+[tasks.agent-files]
+name = "Agent profiles and AGENTS.md"
+summary = '''
+Agent profiles read from Markdown with frontmatter into `subagents`' definitions, and a project's
+AGENTS.md read into the instructions. No standard defines a profile file, so the plan picks the
+closest convention. Weighs trusting a project before its skills, profiles, and AGENTS.md load.
+'''
+repos = ["spike-go-harness"]
+context = ["spike-go-harness/docs/skills.md"]
+
+[tasks.access-policy]
+name = "Access decided for the current user"
+summary = '''
+One access check, such as SpiceDB's, over all an agent reaches for its user: tools and the resources
+their calls name, skills, child agents, and, as `mcp` adds them, servers and what they offer. Asked
+when something is offered and at each use, it only narrows stored rules. Also rules and file
+permissions per user, and a record of who approved. Proven against a stand-in until spike-spicedb's
+`go-access` exists.
+'''
+repos = ["spike-go-harness"]
 
 [tasks.mcp]
 name = "The MCP module"
 summary = '''
 The `mcp` module on modelcontextprotocol/go-sdk: stdio and streamable HTTP, tools, resources,
-prompts, and elicitation through the policy's ask.
+prompts, and elicitation through the policy's ask, on MCP's 2026-07-28 version. What a server offers
+goes through `access-policy`'s check, and calls carry the user's identity. Begins from
+`docs/architecture.md`, "mcp", "Open questions".
 '''
 
 [tasks.mcp-extensions]
 name = "MCP extensions"
-summary = "Skills over MCP, the extension seam, and Tasks polyfilled by the harness."
+summary = '''
+The extension seam; Skills over MCP (SEP-2640), where a person approves each skill before any command
+runs while following it; and the Tasks extension (SEP-2663), followed rather than polyfilled. Skills
+need a go-sdk release after v1.9.1. Begins from `docs/architecture.md`, "mcp", "Open questions".
+'''
+
+[tasks.plugins]
+name = "Agent Plugins"
+summary = '''
+Agent Plugins (agent-plugins.org, 1.0.0) loaded by the harness: the manifest, `skills/` as a skill
+source, and `mcp.json` through `mcp`. Settles the strategy for hosting our own: where they are
+published, installed, updated, and trusted. Begins from `docs/skills.md`, "How the related standards
+compare".
+'''
+repos = ["spike-go-harness"]
+context = ["spike-go-harness/docs/skills.md"]
 
 [tasks.sandbox-seam]
 name = "The command sandbox as a seam"
@@ -228,7 +299,8 @@ summary = '''
 The architect runs the lab by hand, every feature together in long sessions, from one written
 walk-through, and reviews both what it does and how it looks, at 390px and 1280px, light and dark.
 The plan rounds settle the findings and the task fixes them; one too large becomes its own task
-before `toolkit-measurement`. The measurements and the answer rest on the reviewed harness.
+before `toolkit-measurement`. Weighs a form to add tool rules in the lab, like Mikoshi's Tool rules
+dialog. The measurements and the answer rest on the reviewed harness.
 '''
 
 [tasks.toolkit-measurement]
@@ -243,7 +315,9 @@ name = "Compaction measured"
 summary = '''
 Long sessions on `agent` and `frontier` whose answers must stay correct across repeated compactions,
 and compaction refined from them; and `mise run measure` run again on a recorded lab session, in
-place of the stand-in `storetest/session.jsonl`.
+place of the stand-in `storetest/session.jsonl`. Begins from `docs/compaction.md`, "What isn't shown"
+and "Known limits": the reserve and keep tuned, a retry of a real "too long" refusal weighed, and
+image tokens measured on `frontier`.
 '''
 
 [tasks.answer]
@@ -251,5 +325,7 @@ name = "The answer"
 summary = '''
 The library recommendation: `go-harness` or `go-agent` on go-ai, its name and surface, written
 under "The answer". It weighs the store's slow paths (`docs/store-measurement.md`, "The slow paths")
-and storing a final tool's run success (`docs/hooks.md`, "What is and isn't shown").
+and storing a final tool's run success (`docs/hooks.md`, "What is and isn't shown"). It also weighs
+exporting from `session` two rules that other packages repeat: which items are part of a reply
+(`compact`), and which outputs are cleared (`lab/chat`).
 '''
