@@ -16,6 +16,7 @@ order = [
   "lists",
   "library-design",
   "libraries",
+  "reliable-writes",
   "service",
   "proof",
   "answer",
@@ -50,7 +51,16 @@ summary = "The three libraries' interfaces, from what the first tasks needed and
 
 [tasks.libraries]
 name = "The preliminary libraries"
-summary = "`go-access`, `go-access/spicedb`, and `go-access/postgres` as nested modules, with a conformance suite."
+summary = "`go-access` and `go-access/spicedb` as nested modules, with a conformance suite."
+
+[tasks.reliable-writes]
+name = "Reliable writes"
+summary = '''
+`go-access/postgres`: a change to the tree commits with an outbox event, then the request writes
+SpiceDB from the item's current state under a lock on that item, and a relay repeats it as the
+backstop. Restrict and unrestrict move to it, and go-database sizes the connection pool.
+'''
+proof = "Tests force a stalled request, a late commit, a replay, a race, a late write, and a SpiceDB outage, and SpiceDB matches PostgreSQL after each."
 
 [tasks.service]
 name = "The small service"
