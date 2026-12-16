@@ -34,6 +34,10 @@ order = [
   "skills",
   "skill-commands",
   "artifact-types",
+  "artifact-edits",
+  "artifact-look",
+  "whiteboard-layout",
+  "slides-present",
   "background-tasks",
   "lab-checkpoint",
   "subagents",
@@ -43,6 +47,8 @@ order = [
   "mcp-extensions",
   "plugins",
   "sandbox-seam",
+  "skill-mentions",
+  "whiteboard-editor",
   "lab-review",
   "toolkit-measurement",
   "compaction-measurement",
@@ -192,23 +198,61 @@ skills, scripts run from a checked cache, and a person's choice. The lab ships o
 [tasks.skill-commands]
 name = "Skills run as commands"
 summary = '''
-A person runs a skill from the lab's composer, through a picker at 390px and 1280px, on the call
-`skills` built. Adds what that surface lacks: listing skills outside an answer, and skills offered to
-people only. Settings shows the lab's skills. Releases web-components. Begins from
-`docs/architecture.md`, "skill", "Open questions".
+A person runs a skill from the lab's composer, by `/` or a button, also while an answer runs. A
+skill's file keeps it for people or for the model, `Library.List` lists skills outside an answer, and
+the lab's Settings shows them. Released web-components v0.15.0 (the picker in `sl-composer`, labels
+in `sl-chat-thread`).
 '''
 repos = ["spike-go-harness", "web-components"]
-context = ["spike-go-harness/docs/architecture.md", "spike-go-harness/docs/skills.md"]
 
 [tasks.artifact-types]
-name = "Artifact types and a person's edits"
+name = "Artifact types"
 summary = '''
-Artifact types a host registers, each with its rules for creating, checking, and showing one, so that
-slides, whiteboards, and the like can be added. A person's own edits save as versions. Shared live
-editing is weighed, not promised. Begins from `docs/architecture.md`, "artifact", "Open questions".
+Types a host registers, each with a line for the model, a check, and a page, in the package
+`artifact`: HTML and SVG, Markdown slides, and JSON Canvas whiteboards, shown in the lab. Released
+web-components v0.16.0 (a page the host made, in `sl-artifact-viewer`).
 '''
 repos = ["spike-go-harness", "web-components"]
-context = ["spike-go-harness/docs/architecture.md"]
+
+[tasks.artifact-edits]
+name = "A person's edits to artifacts"
+summary = '''
+A person's edit saved as the next version through one host call that checks it and tells the model. A
+stale save is refused, with a three-way merge and a list of what changed. Forks keep edits. A live
+run on `agent`. Begins from the goal record's Decisions.
+'''
+repos = ["spike-go-harness"]
+context = ["spike-go-harness/docs/architecture.md", "spike-go-harness/docs/artifacts.md"]
+
+[tasks.artifact-look]
+name = "How artifacts look"
+summary = '''
+One look for slides and whiteboards, light and dark, from web-foundation's tokens. `documents` keeps a
+neutral default, and a host may give its own palette. Each hue's fill, ink, and divider are mixed from
+its one value. Slides take the deck's layout rules, so text fills the slide. Begins from
+`~/tau/diagrams/design` and capstone-data-intelligence's `context/presentations.md`.
+'''
+context = ["spike-go-harness/docs/artifacts.md"]
+
+[tasks.whiteboard-layout]
+name = "Whiteboards laid out in Go"
+summary = '''
+The model says what is on a board and roughly where. Go sizes nodes to their text, fits groups, and
+spaces the rest, leaving positions a person set. Also a lab skill on artifact design, for decks,
+whiteboards, and pages, from `~/tau/diagrams`' authoring skill and critique checklist. A live run on
+`agent` judges the boards' layout, and whether the skill helps.
+'''
+repos = ["spike-go-harness"]
+context = ["spike-go-harness/docs/artifacts.md"]
+
+[tasks.slides-present]
+name = "Slides presented and exported"
+summary = '''
+A deck one slide at a time, with navigation and no script; a Present button; a PDF by a print layout.
+Tries the keys in the sealed frame first; weighs PowerPoint. Releases web-components.
+'''
+repos = ["spike-go-harness", "web-components"]
+context = ["spike-go-harness/docs/artifacts.md"]
 
 [tasks.background-tasks]
 name = "Background tasks"
@@ -219,11 +263,9 @@ name = "The lab tried partway"
 summary = '''
 The architect runs the lab by hand with everything built through `background-tasks`, before
 `subagents` adds to its screens. The findings are fixed here, or left to `lab-review` when they can
-wait. Begins from `docs/lab.md`, "Known limits", and walks compaction and skills (steps 51 to 56) on
-the live `agent`. Checks `save_artifact`'s description against Azure's 1,024 characters. Fixes a
-flake in `lab/client/test/browser/chat.test.ts`, "the composer's field keeps its height", where
-50.109375 against 50.09375 fails about 1 run in 12. A provisional item must keep its id, or its
-playing clip stops.
+wait. Walks steps 51 to 70 of `docs/lab.md` on the live `agent`, step 64 on a phone. Begins from its
+"Known limits" and the faults listed in the goal record's Decisions. Finds out whether Azure limits
+an argument's description, as `save_artifact`'s `media_type` is over 1,024 characters.
 '''
 
 [tasks.subagents]
@@ -263,7 +305,8 @@ summary = '''
 The `mcp` module on modelcontextprotocol/go-sdk: stdio and streamable HTTP, tools, resources,
 prompts, and elicitation through the policy's ask, on MCP's 2026-07-28 version. What a server offers
 goes through `access-policy`'s check, and calls carry the user's identity. Begins from
-`docs/architecture.md`, "mcp", "Open questions".
+`docs/architecture.md`, "mcp", "Open questions". A slow tool source delays its own
+session in the lab; settle it with the first networked sources.
 '''
 
 [tasks.mcp-extensions]
@@ -292,6 +335,27 @@ The command sandbox exported as a `toolkit.Sandbox` interface the host chooses a
 designed for a second platform, such as macOS's Seatbelt, too. The Linux implementation moves into
 its own package, and its escape tests become a `sandboxtest` suite every implementation passes.
 '''
+
+[tasks.skill-mentions]
+name = "Several skills from one message"
+summary = '''
+Several skills from one message, named anywhere in it. Changes `Answer.Choose`, which takes one name,
+so it comes before `answer`. Compares, on `agent`, two waiting messages joined in one model call, with
+and without skills, against one message a call, over enough sessions to say why the earlier is left
+out. Begins from `docs/architecture.md`, "skill", "Open questions", and `docs/skills.md`, "The third
+run".
+'''
+repos = ["spike-go-harness", "web-components"]
+context = ["spike-go-harness/docs/architecture.md", "spike-go-harness/docs/skills.md"]
+
+[tasks.whiteboard-editor]
+name = "A drawing editor for whiteboards"
+summary = '''
+An element that takes and gives JSON Canvas text, by mouse, touch, and keyboard. Weighs first whether
+whiteboards were used at `lab-checkpoint`; first to drop.
+'''
+repos = ["spike-go-harness", "web-components"]
+context = ["spike-go-harness/docs/artifacts.md"]
 
 [tasks.lab-review]
 name = "The harness and the lab reviewed whole"
