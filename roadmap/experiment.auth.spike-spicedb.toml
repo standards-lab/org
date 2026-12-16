@@ -18,6 +18,8 @@ order = [
   "libraries",
   "reliable-writes",
   "service",
+  "sharing",
+  "deletes",
   "proof",
   "answer",
 ]
@@ -65,6 +67,21 @@ proof = "Tests force a stalled request, a late commit, a replay, a race, a late 
 [tasks.service]
 name = "The small service"
 summary = "A service over directories and files that uses only those libraries."
+
+[tasks.sharing]
+name = "Sharing"
+summary = '''
+Grants, revokes, nested groups, and an item's access list, through the service. PostgreSQL logs each
+change and records which group is inside which, and the relay finishes what SpiceDB missed.
+'''
+proof = "Tests force a late grant after its revoke, a SpiceDB outage, and two racing nestings; access ends right, and the cap holds."
+
+[tasks.deletes]
+name = "Deletes"
+summary = '''
+Files, directories with everything in them, and groups deleted through the service. A sweeper clears
+their relationships from SpiceDB and retries what either store missed.
+'''
 
 [tasks.proof]
 name = "The proof"
