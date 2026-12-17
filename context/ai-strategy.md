@@ -22,7 +22,7 @@ page](../docs/ai-strategy.md).
 
 | Layer | What it covers | Home |
 |---|---|---|
-| 1 Hosting | The machines serving local models (the Framework desktop and two GB10 workstations): model selection, layout, upgrade evaluation, and a gateway serving the pool as one service, Torii (agentgateway) | `ai-hosting`, plus promoted architecture pages (`ai-hosting.md`) |
+| 1 Hosting | The machines serving local models (the Framework desktop and two GB10 workstations): model selection, layout, upgrade evaluation, and a gateway serving the pool as one service, agentgateway | `ai-hosting`, plus promoted architecture pages (`ai-hosting.md`) |
 | 2 Client | Go primitives over the engines' native APIs (chat with tools and reasoning, vision, embeddings, transcription), the wire format pluggable | `go-ai`'s model-client surface |
 | 3 Processing | Preparing messages, documents, and streams, whole or streamed, for native model capabilities | `docproc` and its system tools (`v1.ai.processing`); `docinfer` (`v1.ai.inference`) |
 | 4 Harness | Agentic sessions driven from Go, and local models taking Claude Code subagent work; lowest priority | `go-ai`'s harness-session surface; claude-plugins (`claude-plugins/context/tool-based-skills.md`) through `v1.harness.local-models` (planned); Kannushi, the planned production harness service, a gateway consumer beside Bunrei |

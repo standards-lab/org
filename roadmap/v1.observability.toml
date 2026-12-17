@@ -17,6 +17,6 @@ context = ["go-observability/context/logs-pipeline.md"]
 [tasks.cross-service-tracing]
 name = "Tracing across services"
 summary = '''
-One trace across Mikoshi, Bunrei, and Torii, through CloudEvents `traceparent`, beyond the capstone's
-event lineage, which needs no tracing. From capstone.data-intelligence (plan, 2026-11-10).
+One trace across Mikoshi, Bunrei, and the model gateway, through CloudEvents `traceparent`, beyond the
+capstone's event lineage, which needs no tracing. From capstone.data-intelligence (plan, 2026-11-10).
 '''
