@@ -118,8 +118,8 @@ Fills the deck's Demonstrations section: pins that image in the root's stack; de
 analysis scenarios (the questions chat answers, the context layers each scenario's sub-agents take,
 such as one per `share` branch or `exercise-quiet-harbor` against the records, and the answer each
 should reach; the tree changes only where a scenario needs it); scripts three beats, the Mikoshi
-walk, Torii through a presenterm `+exec` snippet, and the factory's artifacts; and captures each
-beat in rehearsal as a backup slide.
+walk, the model gateway through a presenterm `+exec` snippet, and the factory's artifacts; and
+captures each beat in rehearsal as a backup slide.
 '''
 proof = "A full timed rehearsal on the pinned image, with every live beat shown, fits in 30–40 minutes."
 context = ["capstone-data-intelligence/context/presentation.md"]

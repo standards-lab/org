@@ -47,6 +47,8 @@ The first is data-intelligence (`data-intelligence.md`): capstone-data-intellige
 capstone-bunrei, and capstone-mikoshi.
 
 Its services take names from Shinto practice: **Bunrei** processes, **Mikoshi** holds the
-knowledge people work in, **Torii** is the workspace's agentgateway deployment in ai-hosting, and
-**Kannushi** is the planned production harness service (`ai-strategy.md`, layer 4). The existing
-system at `~/s2va/athena` keeps the name Athena.
+knowledge people work in, and **Kannushi** is the planned production harness service
+(`ai-strategy.md`, layer 4). The existing system at `~/s2va/athena` keeps the name Athena.
+
+A product the workspace configures keeps its own name: the model gateway is agentgateway. It was
+called Torii until 2026-12-16, and finished tasks and findings keep that name.

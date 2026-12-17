@@ -4,8 +4,8 @@ Liberates the organization's data from binary files on a file share and puts it 
 bounded data contexts. Bunrei, a processing service on go-ai, docproc, and docinfer that never
 knows its caller, emits results as ordered batches closed by a manifest. Mikoshi commits them
 with pgvector into a hierarchy of data contexts that bounds hybrid search, a tool-calling chat,
-and saved analyses, and shows every signal crossing the layers. Torii is the gateway beneath both.
-A live presentation walks the signal flow. Carries spike-ai-pipeline's evidence 7, 8, 10, and 15,
+and saved analyses, and shows every signal crossing the layers. agentgateway is the
+model gateway beneath both. A live presentation walks the signal flow. Carries spike-ai-pipeline's evidence 7, 8, 10, and 15,
 in layer sub-goals run side by side (`data-intelligence.md`).
 '''
 repos = []

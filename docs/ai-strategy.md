@@ -297,7 +297,7 @@ one store of append-only streams and blobs (memory, JSONL, blob, and PostgreSQL 
 and PostgreSQL streams compared), with sessions and policy rules on it, durability, compaction,
 tools, skills, MCP on modelcontextprotocol/go-sdk in a sub-module with an extension seam, lifecycle
 hooks, recursive child agents, agent files, an access check for the current user, plugins, and
-artifacts, each exercised in a web lab against Torii's `agent` and `frontier` aliases.
+artifacts, each exercised in a web lab against the model gateway's `agent` and `frontier` aliases.
 
 **Standards.** It follows four open standards: Agent Skills (`skills`), MCP with its Skills and
 Tasks extensions (`mcp`, `mcp-extensions`), AGENTS.md (`agent-files`), and Agent Plugins (`plugins`).

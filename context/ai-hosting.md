@@ -63,13 +63,13 @@ at 32 streams, 3–4% under (`docs/findings/vision.md#layout`).
 
 ## The gateway
 
-Torii, an agentgateway deployment, fronts the rows from one compose stack on gb10-2. Each alias
-has its own base URL, `/<alias>/v1`. A fifth alias, `frontier`, has no row: it is gpt-5.2 on
-Azure, for Chat Completions and Responses alone, with the agent row behind it. Torii issues the
-consumers' keys (401 without a valid one), each listing the aliases it may use (403 for any other),
-and routes only the eight serving paths to a row. Each key has a priority and a request-rate
-bucket, and embedding is held to 78 requests a second (ai-hosting's
-`docs/gateway.md#limits-and-priority`).
+agentgateway fronts the rows from a Kubernetes cluster beside the hosts. ai-hosting holds its config
+and issues its keys (`docs/gateway.md#deploying-the-config`). Each alias has its own base URL,
+`/<alias>/v1`. A fifth alias, `frontier`, has no row: it is gpt-5.2 on Azure, for Chat Completions
+and Responses alone, with the agent row behind it. Each consumer's key (401 without a valid one)
+lists the aliases it may use (403 for any other), and only the eight serving paths reach a row. Each
+key has a priority and a request-rate bucket, and embedding is held to 78 requests a second
+(ai-hosting's `docs/gateway.md#limits-and-priority`).
 
 Cloud spend is held in Azure, by each deployment's capacity (agent 133, vision 41, audio 30, and
 `frontier` 3,000). Monthly budgets, $50 in all and $20 for `frontier`, only alert. The only cap is
@@ -131,8 +131,8 @@ A particular host's state stays out of tracked files, so the specification and i
 state, kept untracked in ai-hosting's `.agent/state/upgrades/<host>/<UTC date>T<HHMM>Z.md`.
 A measurement is a findings cell in `docs/findings/`, which the profiles' reasons cite.
 
-The upgrade convention moves the vLLM pin to each release once each row's short level and
-`hosting gateway smoke` hold; full re-measurement stays owed and never holds the pin
+The upgrade convention moves the vLLM pin to each release once each row's short level and the
+gateway check hold; full re-measurement stays owed and never holds the pin
 (`docs/upgrades.md#the-pin-moves`).
 
 Architecture's `principles/model-cards.md` and `principles/tool-call-reliability.md` apply; sizing
