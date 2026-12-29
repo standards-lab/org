@@ -2,14 +2,14 @@ name = "Mikoshi's web client beside its native one"
 summary = '''
 Mikoshi's web client offers what its native client showed to work better, on the service's changes
 in capstone-mikoshi#46: chats that stay, with names, a list, and a search, approvals that say where
-they act, and a file's history. It is the first goal run by marathon's autonomous way of working, so
-it tests that as well.
+they act, and a file's history. Every screen follows one set of rules, in the layout `standard` or
+`places`. It is the first goal run by marathon's autonomous way of working, so it tests that as well.
 '''
 repos = ["capstone-mikoshi"]
 root = "capstone-mikoshi"
 remote = "https://github.com/JaimeStill/capstone-mikoshi.git"
 path = "~/capstones/capstone-mikoshi"
-order = ["drawings", "chats", "approvals", "item-details"]
+order = ["drawings", "chats", "places", "approvals", "item-details", "screens"]
 context = ["standards-lab/context/native-client.md"]
 
 [tasks.drawings]
@@ -23,6 +23,14 @@ One list of every chat, with a filter by context, a search, rename, and delete. 
 since chats stay. A message that fails to send is never lost.
 '''
 
+[tasks.places]
+name = "A layout where chats are a place"
+summary = '''
+A setting, Layout, offers `standard`, the default, and `places`, where Contexts and Chats are areas
+in a strip at the left of a wide window and at the bottom of a narrow one. One table says which part
+stands where, and every screen is written once for both.
+'''
+
 [tasks.approvals]
 name = "Approvals that can't be pressed by mistake"
 summary = '''
@@ -33,3 +41,11 @@ second.
 [tasks.item-details]
 name = "A file's details beside it"
 summary = "A file's metadata and its events open beside its content, and are closed until asked for."
+
+[tasks.screens]
+name = "Every screen by the same rules"
+summary = '''
+The header, the lists, a file, and the empty places follow the architecture's interface rules, as the
+native client does: one row style, one bar of actions, a fact shown once, and a next step where a
+place is empty.
+'''
