@@ -34,6 +34,6 @@ summary = "A file's metadata and its events open beside its content, and are clo
 [tasks.archive]
 name = "Archive the experiment"
 summary = '''
-Rust Elemental's six interface rules move to the architecture's principles if they held here, and
+The architecture's page on interfaces takes in what held here and drops what didn't, and
 spike-rust-clients is archived.
 '''

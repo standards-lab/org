@@ -20,8 +20,11 @@ December 2026: a desktop client for Mikoshi in Rust, built by a team of agents o
   until another does.
 - **Phones, signed installers, and daily use on Windows and macOS.** The crates build for
   all of them, and typing on Android's own keyboard never worked in a test.
-- **Whether six rules for interfaces hold on the web too.** They are on a page of Rust Elemental's, and move
-  to the architecture's principles if Mikoshi's web client shows them.
+- **Lessons about interfaces that weren't built, or only begun.** Those that held are a page of the
+  architecture's principles. Mikoshi's web client can try the others: a chat that reads as a page, with the
+  assistant's steps on one line; nothing that scrolls while a person reads; what is said of work, by how long
+  it takes; an empty place that says why it is empty and offers the next step; and one scroll bar where the
+  window is low.
 
 What someone has to know before building on the crates is in the experiment's open issues, labeled
 `known-limit`.
