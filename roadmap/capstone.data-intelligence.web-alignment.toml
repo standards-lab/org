@@ -5,8 +5,11 @@ in capstone-mikoshi#46: chats that stay, with names, a list, and a search, appro
 they act, and a file's history. It is the first goal run by marathon's autonomous way of working, so
 it tests that as well.
 '''
-repos = ["capstone-mikoshi", "spike-rust-clients"]
-order = ["drawings", "chats", "approvals", "item-details", "archive"]
+repos = ["capstone-mikoshi"]
+root = "capstone-mikoshi"
+remote = "https://github.com/JaimeStill/capstone-mikoshi.git"
+path = "~/capstones/capstone-mikoshi"
+order = ["drawings", "chats", "approvals", "item-details"]
 context = ["standards-lab/context/native-client.md"]
 
 [tasks.drawings]
@@ -30,10 +33,3 @@ second.
 [tasks.item-details]
 name = "A file's details beside it"
 summary = "A file's metadata and its events open beside its content, and are closed until asked for."
-
-[tasks.archive]
-name = "Archive the experiment"
-summary = '''
-The architecture's page on interfaces takes in what held here and drops what didn't, and
-spike-rust-clients is archived.
-'''
