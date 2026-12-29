@@ -336,7 +336,7 @@ Asked what foundation a native client needs and which rules Rust code should fol
 client for Mikoshi, built by a team of agents with one person deciding. Answered with 23 crates in nine
 layers, and with rust-elemental, drafted from the rules that held. It didn't show that a second client can
 stand on the crates.
-capstone.data-intelligence.web-alignment archives it.
+It is archived once the web client goal, capstone.data-intelligence.web-alignment, is done.
 
 ### [spike-html-design](https://github.com/JaimeStill/spike-html-design)
 Asked whether one tagged, native baseline of design facets (color, space, and type, each with
