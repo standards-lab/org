@@ -66,6 +66,13 @@ Members, all released: `web-tooling`, `web-foundation`, `web-icons`, `web-compon
 web-tooling 1ff49e4; web-foundation 72e759f, ceaab61, and 309e6b9; web-components a659353,
 3f32a8f, 49f819b, and 6052866; and web-app-sdk fbaba50 and 35d1ab5.
 
+### rust-elemental
+
+The Rust implementation of the Elemental Architecture, a draft for native clients, with the UI
+framework beneath one crate. Defined at
+[standards/rust-elemental](https://github.com/standards-lab/architecture/blob/main/standards/rust-elemental/README.md).
+It has no member repositories: its crates live in spike-rust-clients until a second client uses them.
+
 ## Effort repositories — Standards Lab
 
 ### [claude-plugins](https://github.com/standards-lab/claude-plugins)
@@ -323,6 +330,12 @@ Asked whether Go can drive an external agent harness (Pi, Claude Code, OpenCode)
 infrastructure for agentic work. Answered yes, with a harness-session and a model-client
 surface; experiment.harness's intake archives it. Its `model` client stands in for go-ai in
 spike-model-hosting.
+
+### [spike-rust-clients](https://github.com/JaimeStill/spike-rust-clients)
+Asked what foundation a native client needs and which rules Rust code should follow, on a desktop
+client for Mikoshi, built by a team of agents with one person deciding. Answered with 23 crates in nine
+layers, and with rust-elemental, drafted from the rules that held. It didn't show that a second client can
+stand on the crates. Unarchived until Mikoshi's web client has taken what it needs from it.
 
 ### [spike-html-design](https://github.com/JaimeStill/spike-html-design)
 Asked whether one tagged, native baseline of design facets (color, space, and type, each with

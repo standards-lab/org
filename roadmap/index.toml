@@ -32,6 +32,7 @@ backlog = [
   "model-evaluation",
   "docproc-backlog",
   "web-client-backlog",
+  "native-client-backlog",
   "examples",
   "bunrei-backlog",
   "harness-conformance",

@@ -98,6 +98,7 @@ Beyond the roadmap's goal tree, the ecosystem grows toward:
 - `web-client.md` — the web client stack: its repositories and what each owns, its conventions,
   packaging and release, `NewClient`, browser support, the color profiles, Web Elemental, and the
   reference client, for v1.client.
+- `native-client.md` — spike-rust-clients' answer.
 - `sites.md` — the Pages sites: where HTML is used, the topology, serving and build, the layers
   the sites share, the docs/ guides' conventions, and live Go demos, for `sites` and
   v1.repository-docs.
