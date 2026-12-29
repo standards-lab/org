@@ -50,6 +50,7 @@ order = [
 
 [workspace.paths]
 spike-harness-driver = "~/experiments/spike-harness-driver"
+spike-rust-clients = "~/experiments/spike-rust-clients"
 capstone-data-intelligence = "~/capstones/capstone-data-intelligence"
 capstone-bunrei = "~/capstones/capstone-bunrei"
 capstone-mikoshi = "~/capstones/capstone-mikoshi"

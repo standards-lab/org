@@ -8,6 +8,7 @@ active = [
 planned = [
   "experiment.auth.spike-identity",
   "capstone.data-intelligence.mikoshi",
+  "capstone.data-intelligence.web-alignment",
   "capstone.data-intelligence.showcase",
   "sites.training.foundation",
   "sites.status-reports",
@@ -32,6 +33,7 @@ backlog = [
   "model-evaluation",
   "docproc-backlog",
   "web-client-backlog",
+  "native-client-backlog",
   "examples",
   "bunrei-backlog",
   "harness-conformance",

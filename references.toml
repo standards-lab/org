@@ -12,6 +12,12 @@ architecture = "elemental-architecture"
 definition = "https://github.com/standards-lab/architecture/blob/main/standards/web-elemental/README.md"
 status = "draft"
 
+[standards.rust-elemental]
+description = "The Rust implementation of the Elemental Architecture, a draft for native clients, with the UI framework beneath one crate"
+architecture = "elemental-architecture"
+definition = "https://github.com/standards-lab/architecture/blob/main/standards/rust-elemental/README.md"
+status = "draft"
+
 [repos.claude-plugins]
 remote = "https://github.com/standards-lab/claude-plugins.git"
 
@@ -143,6 +149,9 @@ archived = true
 
 [repos.spike-harness-driver]
 remote = "https://github.com/JaimeStill/spike-harness-driver.git"
+
+[repos.spike-rust-clients]
+remote = "https://github.com/JaimeStill/spike-rust-clients.git"
 
 [repos.spike-html-design]
 remote = "https://github.com/JaimeStill/spike-html-design.git"

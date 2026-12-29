@@ -1,7 +1,7 @@
 name = "After v1.0"
 summary = "Directions for after the reference architecture reaches v1.0, none of which v1.0 needs."
 repos = []
-order = ["dotnet-mirror", "sql-meta-language", "api-versioning"]
+order = ["dotnet-mirror", "sql-meta-language", "api-versioning", "task-compute", "machine-states"]
 
 [tasks.dotnet-mirror]
 name = "The .NET mirror"
@@ -25,4 +25,20 @@ After go-web-service's v1.0.0, its public API changes by version rather than in 
 and each event's type and data, which before v1 change freely with no version suffix (messaging.md,
 "Which commands emit events"). The outcome holds when a breaking change to either ships beside the
 version it replaces.
+'''
+
+[tasks.task-compute]
+name = "Compute for tasks"
+summary = '''
+A platform that ties one task to one machine: what runs, on which version of the code, within what
+time and memory, and what it leaves behind. In Go or Rust. spike-rust-clients'
+`context/follow-on-compute.md` holds the idea, from agents that waited for one laptop.
+'''
+
+[tasks.machine-states]
+name = "Machine states"
+summary = '''
+A server moves between declared states, each with its packages, services, containers, and data, while
+its base system and its connection stay as they are. An experiment first. spike-rust-clients'
+`context/follow-on-machine-states.md` holds the idea and what the experiment must find out.
 '''
