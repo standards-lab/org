@@ -3,7 +3,7 @@ summary = '''
 What spike-rust-clients leaves for a later effort: a second client on its crates, which decides
 whether Rust Elemental becomes active and where its crates live.
 '''
-repos = []
+repos = ["spike-rust-clients", "architecture"]
 order = ["second-client"]
 context = ["standards-lab/context/native-client.md"]
 

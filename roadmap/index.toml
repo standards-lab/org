@@ -8,6 +8,7 @@ active = [
 planned = [
   "experiment.auth.spike-identity",
   "capstone.data-intelligence.mikoshi",
+  "capstone.data-intelligence.web-alignment",
   "capstone.data-intelligence.showcase",
   "sites.training.foundation",
   "sites.status-reports",

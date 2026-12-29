@@ -335,7 +335,8 @@ spike-model-hosting.
 Asked what foundation a native client needs and which rules Rust code should follow, on a desktop
 client for Mikoshi, built by a team of agents with one person deciding. Answered with 23 crates in nine
 layers, and with rust-elemental, drafted from the rules that held. It didn't show that a second client can
-stand on the crates. Unarchived until Mikoshi's web client has taken what it needs from it.
+stand on the crates.
+capstone.data-intelligence.web-alignment archives it.
 
 ### [spike-html-design](https://github.com/JaimeStill/spike-html-design)
 Asked whether one tagged, native baseline of design facets (color, space, and type, each with

@@ -18,7 +18,8 @@ December 2026: a desktop client for Mikoshi in Rust, built by a team of agents o
 
 - **A second client on the same crates.** Only Mikoshi's stands on them, and Rust Elemental stays a draft
   until another does.
-- **Phones, signed installers, and daily use on Windows and macOS.** The crates build for all of them.
+- **Phones, signed installers, and daily use on Windows and macOS.** The crates build for
+  all of them, and typing on Android's own keyboard never worked in a test.
 - **Whether six rules for interfaces hold on the web too.** They are on a page of Rust Elemental's, and move
   to the architecture's principles if Mikoshi's web client shows them.
 
