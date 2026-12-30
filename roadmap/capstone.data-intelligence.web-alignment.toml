@@ -5,16 +5,26 @@ in capstone-mikoshi#46: chats that stay, with names, a list, and a search, appro
 they act, and a file's history. Every screen follows one set of rules, in the layout `standard` or
 `places`. It is the first goal run by marathon's autonomous way of working, so it tests that as well.
 '''
-repos = ["capstone-mikoshi"]
+repos = ["capstone-mikoshi", "web-components"]
 root = "capstone-mikoshi"
 remote = "https://github.com/JaimeStill/capstone-mikoshi.git"
 path = "~/capstones/capstone-mikoshi"
-order = ["drawings", "chats", "places", "approvals", "item-details", "screens"]
+order = ["drawings", "library", "chats", "places", "approvals", "item-details", "screens"]
 context = ["standards-lab/context/native-client.md"]
 
 [tasks.drawings]
 name = "The screens as drawings"
 summary = "Each changed screen drawn so that it can be tried, at three widths, before it is built."
+
+[tasks.library]
+name = "The components as drawn"
+summary = '''
+web-components takes on what the architect chose on the drawings, so that the client uses it from the
+start: the native client's row in every list, a marked frame and a tag on a call that acts elsewhere,
+a chat thread that shows a given turn, a composer whose field takes the focus, and a stage that was
+partly done. Releases web-components v0.17.0.
+'''
+repos = ["web-components"]
 
 [tasks.chats]
 name = "All chats in one list"
