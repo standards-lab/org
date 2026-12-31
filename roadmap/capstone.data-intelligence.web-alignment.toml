@@ -9,7 +9,7 @@ repos = ["capstone-mikoshi", "web-components"]
 root = "capstone-mikoshi"
 remote = "https://github.com/JaimeStill/capstone-mikoshi.git"
 path = "~/capstones/capstone-mikoshi"
-order = ["drawings", "library", "chats", "places", "approvals", "item-details", "screens"]
+order = ["drawings", "library", "chats", "places", "approvals", "item-details", "screens", "settings-row", "sound"]
 context = ["standards-lab/context/native-client.md"]
 
 [tasks.drawings]
@@ -59,3 +59,21 @@ The header, the lists, a file, and the empty places follow the architecture's in
 native client does: one row style, one bar of actions, a fact shown once, and a next step where a
 place is empty.
 '''
+
+[tasks.settings-row]
+name = "Layout among the settings"
+summary = '''
+`sl-settings` takes an app's own rows, drawn and stepped as its others, and Mikoshi's Layout is one,
+where the native client has it. Released in web-components v0.18.0, with `sound`.
+'''
+repos = ["web-components", "capstone-mikoshi"]
+
+[tasks.sound]
+name = "A sound shows itself as it plays"
+summary = '''
+web-components' file viewer shows a sound as the architect chose on the drawing "Seeing a sound play"
+(the native client's D28): a wave that passes a line in the middle, with bars, a line, a ring, and a
+spectrogram to choose from, over a slider whose track has the shape of the whole recording. Releases
+web-components v0.18.0, which Mikoshi takes.
+'''
+repos = ["web-components", "capstone-mikoshi"]
