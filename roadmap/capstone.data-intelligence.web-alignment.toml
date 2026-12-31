@@ -5,11 +5,11 @@ in capstone-mikoshi#46: chats that stay, with names, a list, and a search, appro
 they act, and a file's history. Every screen follows one set of rules, in the layout `standard` or
 `places`. It is the first goal run by marathon's autonomous way of working, so it tests that as well.
 '''
-repos = ["capstone-mikoshi", "web-components"]
+repos = ["capstone-mikoshi", "web-components", "capstone-data-intelligence"]
 root = "capstone-mikoshi"
 remote = "https://github.com/JaimeStill/capstone-mikoshi.git"
 path = "~/capstones/capstone-mikoshi"
-order = ["drawings", "library", "chats", "places", "approvals", "item-details", "screens", "settings-row", "sound"]
+order = ["drawings", "library", "chats", "places", "approvals", "item-details", "screens", "settings-row", "sound", "release"]
 context = ["standards-lab/context/native-client.md"]
 
 [tasks.drawings]
@@ -77,3 +77,15 @@ spectrogram to choose from, over a slider whose track has the shape of the whole
 web-components v0.18.0, which Mikoshi takes.
 '''
 repos = ["web-components", "capstone-mikoshi"]
+
+[tasks.release]
+name = "The image, ready for the home lab"
+summary = '''
+Mikoshi's service image is released as `image/v0.3.0`, with all this goal built, once the architect
+has accepted it. The upgrade from v0.2.0 is tried before on a throwaway stack that holds data, since
+the first start migrates the database and v0.2.0 can't start on it afterwards. The data-intelligence
+stack takes the new pin, and the architect gets the home lab's change with the steps to run, check,
+and undo it.
+'''
+repos = ["capstone-mikoshi", "capstone-data-intelligence"]
+proof = "A stack that ran v0.2.0 with files and chats starts on v0.3.0 and shows them."
